@@ -36,7 +36,7 @@ describe('このサイトについて', () => {
   it('記録がないときのトップに、英語の一文と issue へのリンクを英語のまま出す', async () => {
     const { html } = await get('/')
     expect(html).toContain(
-      '<p lang="en">This site currently reads Japanese LibreView CSV exports only. For other countries, see <a href="https://github.com/harapeko/cat-glucose-log-viewer/issues/1">this issue on GitHub</a>.</p>',
+      '<p lang="en">This site currently reads Japanese LibreView CSV exports only. For other countries, see <a href="https://github.com/harapeko/cat-glucose-log-viewer/issues/2">this issue on GitHub</a>.</p>',
     )
   })
 })
