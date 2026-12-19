@@ -1,9 +1,12 @@
 import { css, cx, Style } from 'hono/css'
 import { jsxRenderer } from 'hono/jsx-renderer'
 import { ABOUT_PATH } from '../../features/about/links'
+import { PeekingCats } from '../cats/Banners'
+import { FaceIcon } from '../cats/Pictures'
 import type { Dictionary } from '../i18n/dictionary'
 import { Head } from './Head'
 import { Nav } from './Nav'
+import { BRAND_CAT, isEmergency } from './navItems'
 import { globalStyles } from './theme'
 
 declare module 'hono' {
@@ -13,6 +16,7 @@ declare module 'hono' {
 }
 
 const headerClass = css`
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -42,17 +46,14 @@ const brandLinkClass = css`
   color: var(--ink);
   text-decoration: none;
 `
-const markClass = css`
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--accent), var(--band-in-range));
-`
 const ownerClass = css`
   color: var(--muted);
   font-size: 14px;
 `
+// 短いページでも、板を画面のいちばん下に置く
 const mainClass = css`
+  flex: 1;
+  width: 100%;
   max-width: 1040px;
   margin: 0 auto;
   padding: 8px 20px 24px;
@@ -61,12 +62,26 @@ const mainClass = css`
     padding: 0;
   }
 `
+const peekClass = css`
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 20px 0;
+`
+// 上のふちは、猫が手をかける所
+const floorClass = css`
+  border-top: 3px solid var(--wood-edge);
+  background: var(--wood);
+  @media print {
+    border-top: 1px solid var(--line);
+    background: none;
+  }
+`
 const footerClass = css`
   max-width: 1040px;
   margin: 0 auto;
-  padding: 12px 20px 32px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  padding: 14px 20px 32px;
+  color: var(--ink);
   font-size: 12px;
   & p {
     margin: 0;
@@ -97,7 +112,7 @@ export const layout = jsxRenderer(({ children, title }, c) => {
         <header class={headerClass}>
           <div class={brandClass}>
             <a href="/" class={cx(brandLinkClass, 'no-print')}>
-              <span class={markClass} aria-hidden="true" />
+              <FaceIcon cat={BRAND_CAT} scale={2} />
               {brand}
             </a>
             {records.kind === 'ok' && <span class={ownerClass}>{ownerRecords(records.owner)}</span>}
@@ -107,12 +122,19 @@ export const layout = jsxRenderer(({ children, title }, c) => {
           </div>
         </header>
         <main class={mainClass}>{children}</main>
-        <footer class={footerClass}>
-          <p>{footer}</p>
-          <p class="no-print">
-            <a href={ABOUT_PATH}>{about.link}</a>
-          </p>
-        </footer>
+        {!isEmergency(c.req.path) && (
+          <div class={cx(peekClass, 'no-print')}>
+            <PeekingCats />
+          </div>
+        )}
+        <div class={floorClass}>
+          <footer class={footerClass}>
+            <p>{footer}</p>
+            <p class="no-print">
+              <a href={ABOUT_PATH}>{about.link}</a>
+            </p>
+          </footer>
+        </div>
       </body>
     </html>
   )

@@ -1,5 +1,6 @@
 import { css } from 'hono/css'
 import { CARE_GUIDE } from '../../content/care-guide'
+import { Scene } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import { Card } from '../../shared/ui/Card'
 import { PageHeader } from '../../shared/ui/PageHeader'
@@ -41,7 +42,7 @@ const gridClass = css`
   gap: 14px;
 `
 const categoryTitleClass = css`
-  margin: 0 0 4px;
+  margin: 8px 0 4px;
   font-size: 17px;
 `
 
@@ -73,6 +74,7 @@ export const GuideTopPage = () => {
         <div class={gridClass}>
           {CARE_GUIDE.map((category) => (
             <Card>
+              <Scene name={category.id} />
               <h2 class={categoryTitleClass}>
                 <a href={categoryHref(category)}>{category.title}</a>
               </h2>

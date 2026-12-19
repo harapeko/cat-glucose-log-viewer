@@ -62,6 +62,6 @@ describe('履歴', () => {
 
   it('ナビの「履歴」を選んでいることを示す', async () => {
     const { html } = await get('/history')
-    expect(html).toMatch(/<a href="\/history" class="[^"]+" aria-current="page">履歴<\/a>/)
+    expect(html).toMatch(/<a href="\/history" class="[^"]+" aria-current="page"><svg .+?<\/svg>履歴<\/a>/)
   })
 })

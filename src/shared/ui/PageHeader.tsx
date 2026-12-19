@@ -1,5 +1,8 @@
 import { css, cx } from 'hono/css'
 import type { Child } from 'hono/jsx'
+import { useRequestContext } from 'hono/jsx-renderer'
+import { FaceIcon } from '../cats/Pictures'
+import { catOf, isEmergency } from '../layout/navItems'
 
 const headerClass = css`
   display: flex;
@@ -8,6 +11,11 @@ const headerClass = css`
   justify-content: space-between;
   gap: 12px;
   margin: 8px 0 16px;
+`
+const headingClass = css`
+  display: flex;
+  align-items: center;
+  gap: 12px;
 `
 const titleClass = css`
   margin: 0;
@@ -30,19 +38,25 @@ const actionsClass = css`
 
 type Props = { title: string; subtitle?: Child; children?: Child }
 
-/** ページ見出し。右側にタブなどの操作を置く（印刷しない） */
-export const PageHeader = ({ title, subtitle, children }: Props) => (
-  <header class={headerClass}>
-    <div>
-      <h1 class={titleClass} aria-describedby={subtitle ? 'page-subtitle' : undefined}>
-        {title}
-      </h1>
-      {subtitle && (
-        <p id="page-subtitle" class={subtitleClass}>
-          {subtitle}
-        </p>
-      )}
-    </div>
-    {children && <div class={cx(actionsClass, 'no-print')}>{children}</div>}
-  </header>
-)
+/** ページ見出し。左にそのページの猫、右側にタブなどの操作を置く（どちらも印刷しない） */
+export const PageHeader = ({ title, subtitle, children }: Props) => {
+  const { path } = useRequestContext().req
+  return (
+    <header class={headerClass}>
+      <div class={headingClass}>
+        {!isEmergency(path) && <FaceIcon cat={catOf(path)} scale={3} />}
+        <div>
+          <h1 class={titleClass} aria-describedby={subtitle ? 'page-subtitle' : undefined}>
+            {title}
+          </h1>
+          {subtitle && (
+            <p id="page-subtitle" class={subtitleClass}>
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+      {children && <div class={cx(actionsClass, 'no-print')}>{children}</div>}
+    </header>
+  )
+}

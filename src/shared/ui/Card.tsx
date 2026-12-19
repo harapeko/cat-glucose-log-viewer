@@ -1,5 +1,6 @@
 import { css, cx } from 'hono/css'
 import type { Child } from 'hono/jsx'
+import { PawMark } from '../cats/Pictures'
 
 const cardClass = css`
   background: var(--surface);
@@ -28,6 +29,11 @@ const headClass = css`
     margin-bottom: 4px;
   }
 `
+const titleRowClass = css`
+  display: flex;
+  align-items: center;
+  gap: 7px;
+`
 const titleClass = css`
   margin: 0;
   font-size: 15px;
@@ -44,7 +50,12 @@ export const Card = ({ title, note, allowPageBreak, children }: Props) => (
   <section class={allowPageBreak ? cx(cardClass, splitClass) : cardClass}>
     {(title || note) && (
       <div class={headClass}>
-        {title && <h2 class={titleClass}>{title}</h2>}
+        {title && (
+          <div class={titleRowClass}>
+            <PawMark />
+            <h2 class={titleClass}>{title}</h2>
+          </div>
+        )}
         {note && <span class={noteClass}>{note}</span>}
       </div>
     )}

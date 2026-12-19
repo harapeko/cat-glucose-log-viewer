@@ -48,7 +48,7 @@ describe('ケアガイドの画面', () => {
     expect(html).toContain('<title>ケアガイド | ねこ血糖ログビューア（cat-glucose-log-viewer）</title>')
     expect(html).toContain('緊急時の対応')
     for (const title of ['毎日のお世話', '通院・獣医師との相談', '糖尿病を学ぶ']) expect(html).toContain(title)
-    expect(html).toMatch(/<a href="\/care" class="[^"]+" aria-current="page">ケアガイド<\/a>/)
+    expect(html).toMatch(/<a href="\/care" class="[^"]+" aria-current="page"><svg .+?<\/svg>ケアガイド<\/a>/)
   })
 
   it('記事には結論・出典の番号と一覧・照らし合わせた日・注意書きを出す', async () => {

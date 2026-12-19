@@ -1,4 +1,5 @@
 import { css, cx } from 'hono/css'
+import { Scene } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import type { LibreProblem } from '../../shared/libre/export'
 import { primaryButtonClass, secondaryButtonClass } from '../../shared/ui/buttons'
@@ -7,8 +8,15 @@ import { PageHeader } from '../../shared/ui/PageHeader'
 import { DownloadSteps } from './DownloadSteps'
 import { CLEAR_PATH, IMPORT_PATH } from './paths'
 
-const leadClass = css`
-  margin: 0 0 12px;
+const introClass = css`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  & p {
+    margin: 0;
+  }
 `
 const formClass = css`
   display: flex;
@@ -91,7 +99,10 @@ export const ImportPage = ({ error, stored }: Props) => {
     <>
       <PageHeader title={t.title} />
       <Card>
-        <p class={leadClass}>{t.lead}</p>
+        <div class={introClass}>
+          <p>{t.lead}</p>
+          <Scene name="load" scale={2} />
+        </div>
         <form method="post" action={IMPORT_PATH} enctype="multipart/form-data" class={cx(formClass, 'no-print')}>
           <label>
             {t.file} <input type="file" name="csv" accept=".csv,text/csv" required />

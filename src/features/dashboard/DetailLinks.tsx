@@ -1,5 +1,7 @@
 import { css } from 'hono/css'
+import { FaceIcon } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
+import { catOf } from '../../shared/layout/navItems'
 import { Card } from '../../shared/ui/Card'
 
 const listClass = css`
@@ -9,6 +11,11 @@ const listClass = css`
   padding: 0;
   list-style: none;
   font-size: 14px;
+  & li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   & a {
     font-weight: 700;
   }
@@ -28,10 +35,13 @@ export const DetailLinks = ({ links }: { links: readonly DetailLink[] }) => {
   return (
     <Card title={t.detailTitle} note={t.detailNote}>
       <ul class={listClass}>
-        {links.map((link) => (
+        {links.map((link, index) => (
           <li>
-            <a href={link.href}>{link.label}</a>
-            <span>{link.description}</span>
+            <FaceIcon cat={catOf(link.href.replace(/\?.*/, ''))} scale={2} delay={index} />
+            <div>
+              <a href={link.href}>{link.label}</a>
+              <span>{link.description}</span>
+            </div>
           </li>
         ))}
       </ul>

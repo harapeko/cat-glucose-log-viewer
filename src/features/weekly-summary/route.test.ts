@@ -58,6 +58,8 @@ describe('週別サマリ', () => {
   })
 
   it('ナビの「週別サマリ」を選んでいることを示す', async () => {
-    expect(await get('/weekly')).toMatch(/<a href="\/weekly" class="[^"]+" aria-current="page">週別サマリ<\/a>/)
+    expect(await get('/weekly')).toMatch(
+      /<a href="\/weekly" class="[^"]+" aria-current="page"><svg .+?<\/svg>週別サマリ<\/a>/,
+    )
   })
 })

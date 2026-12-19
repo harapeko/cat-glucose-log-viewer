@@ -1,3 +1,4 @@
+import type { CatName } from '../cats/coats'
 import type { Dictionary } from '../i18n/dictionary'
 
 /** ナビゲーションの項目の名前（辞書の nav.items のキー） */
@@ -5,28 +6,31 @@ export type NavItemKey = keyof Dictionary['nav']['items']
 /** ナビゲーションのグループの名前（辞書の nav.groups のキー） */
 export type NavGroupKey = keyof Dictionary['nav']['groups']
 
+/** ナビゲーションの項目。cat は、そのページの見出しとリンクに出す猫（README の表と同じ） */
+type NavItem = { href: string; key: NavItemKey; cat: CatName }
+
 /** ナビゲーションのグループと項目。毎日見るもの・振り返るもの・記録の読み込みに分ける（作ったページから足す） */
-export const NAV_GROUPS: readonly { key: NavGroupKey; items: readonly { href: string; key: NavItemKey }[] }[] = [
+export const NAV_GROUPS: readonly { key: NavGroupKey; items: readonly NavItem[] }[] = [
   {
     key: 'daily',
     items: [
-      { href: '/', key: 'dashboard' },
-      { href: '/history', key: 'history' },
-      { href: '/daily', key: 'daily' },
+      { href: '/', key: 'dashboard', cat: 'chatora' },
+      { href: '/history', key: 'history', cat: 'siam' },
+      { href: '/daily', key: 'daily', cat: 'kuro' },
     ],
   },
   {
     key: 'review',
     items: [
-      { href: '/pattern', key: 'pattern' },
-      { href: '/weekly', key: 'weekly' },
-      { href: '/monthly', key: 'monthly' },
-      { href: '/doses', key: 'doses' },
-      { href: '/time-in-range', key: 'timeInRange' },
+      { href: '/pattern', key: 'pattern', cat: 'shiro' },
+      { href: '/weekly', key: 'weekly', cat: 'mike' },
+      { href: '/monthly', key: 'monthly', cat: 'mike' },
+      { href: '/doses', key: 'doses', cat: 'hachiware' },
+      { href: '/time-in-range', key: 'timeInRange', cat: 'saba' },
     ],
   },
-  { key: 'care', items: [{ href: '/care', key: 'care' }] },
-  { key: 'records', items: [{ href: '/import', key: 'importCsv' }] },
+  { key: 'care', items: [{ href: '/care', key: 'care', cat: 'cream' }] },
+  { key: 'records', items: [{ href: '/import', key: 'importCsv', cat: 'hachiware' }] },
 ]
 
 const segmentPrefix = (href: string, path: string) => path === href || path.startsWith(`${href}/`)
@@ -37,3 +41,17 @@ export const activeHref = (path: string): string | null => {
   const matches = hrefs.filter((href) => (href === '/' ? path === '/' : segmentPrefix(href, path)))
   return matches.toSorted((a, b) => b.length - a.length)[0] ?? null
 }
+
+/** サイトの顔。どの項目にも当たらないページにも出す */
+export const BRAND_CAT: CatName = 'chatora'
+
+/** そのページの猫 */
+export const catOf = (path: string): CatName => {
+  const href = activeHref(path)
+  return NAV_GROUPS.flatMap((g) => g.items).find((item) => item.href === href)?.cat ?? BRAND_CAT
+}
+
+/** 緊急時の対応のページ。急いで読む人の目を引かないよう、見出しとページの下に猫を出さない */
+const EMERGENCY_PATH = '/care/daily/emergency'
+
+export const isEmergency = (path: string): boolean => segmentPrefix(EMERGENCY_PATH, path)

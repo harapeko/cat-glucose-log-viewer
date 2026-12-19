@@ -55,7 +55,7 @@ describe('目標範囲内であった時間', () => {
 
   it('ナビの「目標範囲内の時間」を選んでいることを示す', async () => {
     expect(await get('/time-in-range')).toMatch(
-      /<a href="\/time-in-range" class="[^"]+" aria-current="page">目標範囲内の時間<\/a>/,
+      /<a href="\/time-in-range" class="[^"]+" aria-current="page"><svg .+?<\/svg>目標範囲内の時間<\/a>/,
     )
   })
 })

@@ -19,7 +19,7 @@ describe('ダッシュボード', () => {
   it('何も選んでいなければ最後の14日間をふりかえる。ナビの「ダッシュボード」を選んでいることを示す', async () => {
     const html = await get('/')
     expect(html).toContain('2026年3月28日〜4月10日（14日間）')
-    expect(html).toMatch(/<a href="\/" class="[^"]+" aria-current="page">ダッシュボード<\/a>/)
+    expect(html).toMatch(/<a href="\/" class="[^"]+" aria-current="page"><svg .+?<\/svg>ダッシュボード<\/a>/)
   })
 
   it('期間のまとめに、平均と件数（自動の記録）・範囲内の割合・最高と最低（スキャンも）を出す', async () => {

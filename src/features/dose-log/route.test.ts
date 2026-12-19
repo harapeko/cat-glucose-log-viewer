@@ -52,6 +52,6 @@ describe('投与と食事の記録', () => {
   it('列の幅はクラスで付け、style 属性を使わない。ナビの「投与と食事の記録」を選んでいることを示す', async () => {
     const html = await get('/doses')
     expect(html).not.toContain(' style=')
-    expect(html).toMatch(/<a href="\/doses" class="[^"]+" aria-current="page">投与と食事の記録<\/a>/)
+    expect(html).toMatch(/<a href="\/doses" class="[^"]+" aria-current="page"><svg .+?<\/svg>投与と食事の記録<\/a>/)
   })
 })

@@ -20,6 +20,7 @@ import { ja } from './shared/i18n/ja'
 import { layout } from './shared/layout/Layout'
 import type { CsvStore } from './shared/store/csvStore'
 import { createRecordLoader } from './shared/store/records'
+import { MissingPage, WelcomePage } from './shared/ui/PlainPages'
 
 /**
  * アプリ本体を組み立てる。テストでは app.request で確かめる。
@@ -48,13 +49,13 @@ export const createApp = ({ store }: { store: CsvStore }) => {
       const dates = records.kind === 'ok' ? recordDatesOf(records.readings) : undefined
       if (records.kind === 'ok' && dates !== undefined) return renderDashboard(c, records.readings, dates)
       return c.render(
-        <>
+        <WelcomePage>
           <p>{records.kind === 'unreadable' ? dictionary.unreadableRecords : dictionary.noRecords}</p>
           <p>
             <a href={IMPORT_PATH}>{dictionary.importCsv.link}</a>
           </p>
           <EnglishNote words={dictionary.about.english} />
-        </>,
+        </WelcomePage>,
       )
     })
     .route('/history', historyRoute)
@@ -70,12 +71,12 @@ export const createApp = ({ store }: { store: CsvStore }) => {
     .notFound((c) => {
       c.status(404)
       return c.render(
-        <>
+        <MissingPage>
           <p>{c.var.dictionary.notFound}</p>
           <p>
             <a href="/">{c.var.dictionary.brand}</a>
           </p>
-        </>,
+        </MissingPage>,
       )
     })
 }

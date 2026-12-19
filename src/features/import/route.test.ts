@@ -41,7 +41,7 @@ describe('CSV を読み込む画面', () => {
     )
     expect(html).toContain('右上の「グルコースデータのダウンロード」を押します。')
     expect(html).toContain('「ダウンロード」を押します。CSV ファイルが保存されます。')
-    expect(html.match(/<svg [^>]*aria-hidden="true"/g)).toHaveLength(3)
+    expect(html.match(/<svg [^>]*viewBox="0 0 240 140" aria-hidden="true"/g)).toHaveLength(3)
   })
 
   it('読める CSV なら、元の CSV をそのまま残し（前のものは置き換える）、303 でトップへ移る', async () => {

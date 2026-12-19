@@ -62,7 +62,7 @@ describe('月別サマリ', () => {
 
   it('ナビの「月別サマリ」を選んでいることを示し、style 属性を使わない', async () => {
     const html = await get('/monthly')
-    expect(html).toMatch(/<a href="\/monthly" class="[^"]+" aria-current="page">月別サマリ<\/a>/)
+    expect(html).toMatch(/<a href="\/monthly" class="[^"]+" aria-current="page"><svg .+?<\/svg>月別サマリ<\/a>/)
     expect(html).not.toContain(' style=')
   })
 })

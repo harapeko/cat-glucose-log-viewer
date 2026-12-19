@@ -62,6 +62,6 @@ describe('日内パターン', () => {
   it('ナビの「振り返る」の「日内パターン」を選んでいることを示す', async () => {
     const html = await get('/pattern')
     expect(html).toContain('aria-label="振り返る"')
-    expect(html).toMatch(/<a href="\/pattern" class="[^"]+" aria-current="page">日内パターン<\/a>/)
+    expect(html).toMatch(/<a href="\/pattern" class="[^"]+" aria-current="page"><svg .+?<\/svg>日内パターン<\/a>/)
   })
 })

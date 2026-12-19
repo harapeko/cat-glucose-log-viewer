@@ -34,8 +34,34 @@ describe('外枠', () => {
   it('ナビは今のページの項目を選んでいることを示し、印刷しない', async () => {
     const page = await html('/daily', TEXT)
     expect(page).toMatch(/<div class="no-print"><nav class="[^"]+" aria-label="ページ">/)
-    expect(page).toMatch(/<a href="\/daily" class="[^"]+" aria-current="page">日内グラフ<\/a>/)
-    expect(page).toMatch(/<a href="\/import" class="[^"]+">CSV を読み込む<\/a>/)
+    expect(page).toMatch(/<a href="\/daily" class="[^"]+" aria-current="page"><svg .+?<\/svg>日内グラフ<\/a>/)
+    expect(page).toMatch(/<a href="\/import" class="[^"]+"><svg .+?<\/svg>CSV を読み込む<\/a>/)
+  })
+
+  it.each([
+    ['/', undefined],
+    ['/', TEXT],
+    ['/care', undefined],
+    ['/import', undefined],
+    ['/no-such-page', undefined],
+  ])('%s の猫の絵は、読み上げず、印刷しない', async (path, text) => {
+    const pictures = (await html(path, text)).match(/<svg [^>]*shape-rendering="crispEdges"[^>]*>/g) ?? []
+    expect(pictures.length).toBeGreaterThan(10)
+    for (const picture of pictures) {
+      expect(picture).toContain('aria-hidden="true"')
+      expect(picture).toMatch(/class="[^"]*\bno-print\b/)
+    }
+  })
+
+  it('見出しとページの下に猫を出す。緊急時の対応のページには出さない', async () => {
+    const heading = /<header class="[^"]+"><div class="[^"]+"><svg /
+    const below = /<\/main><div class="[^"]+ no-print"><svg /
+    const usual = await html('/care/daily/insulin')
+    expect(usual).toMatch(heading)
+    expect(usual).toMatch(below)
+    const emergency = await html('/care/daily/emergency/hypoglycemia')
+    expect(emergency).not.toMatch(heading)
+    expect(emergency).not.toMatch(below)
   })
 
   it('ないページは、外枠の中に日本語で 404 を返す', async () => {

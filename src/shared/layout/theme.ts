@@ -6,12 +6,16 @@ export const globalStyles = css`
     :root {
       --ink: #1f2a30;
       --muted: #58666e;
-      --line: #e2e5e7;
-      --grid: #eceff1;
-      --bg: #f5f4ef;
+      --line: #eadfd2;
+      --grid: #f0ebe4;
+      --bg: #fdf8ef;
       --surface: #ffffff;
       --accent: #2d6a66;
       --accent-soft: #e3efed;
+      /* ページの下の、猫が手をかける板。README の絵と同じ色 */
+      --wood: #f9e8cf;
+      --wood-edge: #d7a56c;
+      --paw: #b98a6a;
       --band-high: #d4622c;
       --band-in-range: #4c9a67;
       --band-low: #e6b13a;
@@ -32,7 +36,7 @@ export const globalStyles = css`
       --pattern-outer: rgba(62, 96, 160, 0.16);
       --pattern-inner: rgba(62, 96, 160, 0.34);
       --pattern-line: #2f4f8c;
-      --radius: 12px;
+      --radius: 16px;
       --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
     }
     *,
@@ -44,6 +48,9 @@ export const globalStyles = css`
       -webkit-text-size-adjust: 100%;
     }
     body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
       margin: 0;
       background: var(--bg);
       color: var(--ink);
@@ -72,6 +79,8 @@ export const globalStyles = css`
     }
     @media print {
       body {
+        display: block;
+        min-height: 0;
         background: #fff;
         font-size: 12px;
         -webkit-print-color-adjust: exact;

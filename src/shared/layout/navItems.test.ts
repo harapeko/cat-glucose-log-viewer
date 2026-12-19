@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import { activeHref, NAV_GROUPS } from './navItems'
+import { emergencyArticles } from '../../features/care-guide/navigation'
+import { activeHref, catOf, isEmergency, NAV_GROUPS } from './navItems'
 
 describe('activeHref', () => {
   it.each([
@@ -19,4 +20,23 @@ describe('NAV_GROUPS', () => {
     const hrefs = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.href))
     expect(new Set(hrefs).size).toBe(hrefs.length)
   })
+})
+
+describe('catOf', () => {
+  it.each([
+    ['/', 'chatora'],
+    ['/daily', 'kuro'],
+    ['/care/daily/insulin', 'cream'],
+    ['/about', 'chatora'],
+  ])('%s の猫は %s', (path, cat) => expect(catOf(path)).toBe(cat as ReturnType<typeof catOf>))
+})
+
+describe('isEmergency', () => {
+  it('ケアガイドの緊急時の記事は、どれも当たる', () => {
+    const links = emergencyArticles()
+    expect(links.length).toBeGreaterThan(0)
+    expect(links.filter((link) => !isEmergency(link.href))).toStrictEqual([])
+  })
+
+  it.each(['/', '/care', '/care/daily/insulin'])('%s は当たらない', (path) => expect(isEmergency(path)).toBe(false))
 })

@@ -21,6 +21,7 @@
 - 元の CSV と置き換え待ちの CSV はタブのメモリだけに置く（`memoryCsvStore`）。日付を含むリンクの行き先もタブ内だけで扱う。再読み込みや別タブで復元しない
 - CSP は `src/shared/http/csp.ts` の1か所に書き、置き場所の `_headers`（ビルドで作る）と Hono のレスポンスの両方に付ける。表示画面では `connect-src` と `form-action` を両方とも `'none'` にする。`'unsafe-inline'` は使わない
 - CSS は `hono/css` で書く。外枠の `<style>` にはレスポンスごとに作る nonce を付け、CSP の `style-src` でそれだけを許す。`style` 属性は CSP で止まるので使わない（クラスにする）
+- 猫のドット絵は `src/shared/cats/` の文字の絵から SVG を描く（画像ファイルは CSP で読めない）。飾りなので `aria-hidden` と `no-print` を付け、グラフと表の中には置かない。ケアガイドの緊急時の対応のページでは、見出しとページの下に出さない。ページごとの猫は `navItems.ts` で決め、README の表と合わせる
 - 型は3つに分けて調べる: `tsconfig.json`（Bun・テスト・アプリ）、`tsconfig.sw.json`（Service Worker）、`tsconfig.page.json`（登録と各タブの表示用スクリプト）
 - 決まった数の理由はその定数のそばのコメントに1行で書く
 - `src/content/care-guide/` にはケアガイドの文章のデータだけを置く。LICENSE でこのフォルダを MIT の対象外にしているので、型や描く仕組みなどのコードは別の所に置く
