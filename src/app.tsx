@@ -1,11 +1,9 @@
 import { Hono } from 'hono'
 import { AboutPage } from './features/about/AboutPage'
-import { EnglishNote } from './features/about/EnglishNote'
 import { ABOUT_PATH } from './features/about/links'
 import { careGuideRoute } from './features/care-guide/route'
 import { dailyGraphRoute } from './features/daily-graph/route'
 import { renderDashboard } from './features/dashboard/route'
-import { DemoButton } from './features/demo/DemoButton'
 import { DEMO_PATH } from './features/demo/paths'
 import { createDemoRoute } from './features/demo/route'
 import { doseLogRoute } from './features/dose-log/route'
@@ -15,6 +13,7 @@ import { timeInRangeRoute } from './features/time-in-range/route'
 import { monthlySummaryRoute, weeklySummaryRoute } from './features/weekly-summary/route'
 import { IMPORT_PATH } from './features/import/paths'
 import { createImportRoute } from './features/import/route'
+import { WelcomePage } from './features/import/WelcomePage'
 import { createNonce, pagePolicy } from './shared/http/csp'
 import { recordDatesOf } from './shared/http/params'
 import type { AppEnv } from './shared/http/env'
@@ -23,7 +22,7 @@ import { ja } from './shared/i18n/ja'
 import { layout } from './shared/layout/Layout'
 import type { CsvStore } from './shared/store/csvStore'
 import { createRecordLoader } from './shared/store/records'
-import { MissingPage, WelcomePage } from './shared/ui/PlainPages'
+import { MissingPage } from './shared/ui/PlainPages'
 
 /**
  * アプリ本体を組み立てる。テストでは app.request で確かめる。
@@ -47,20 +46,11 @@ export const createApp = ({ store }: { store: CsvStore }) => {
     })
     .use('*', layout)
     .get('/', (c) => {
-      const { records, dictionary } = c.var
+      const { records } = c.var
       // 血糖値の記録があれば、ダッシュボード（リブレ期間のふりかえり）を出す
       const dates = records.kind === 'ok' ? recordDatesOf(records.readings) : undefined
       if (records.kind === 'ok' && dates !== undefined) return renderDashboard(c, records.readings, dates)
-      return c.render(
-        <WelcomePage>
-          <p>{records.kind === 'unreadable' ? dictionary.unreadableRecords : dictionary.noRecords}</p>
-          <p>
-            <a href={IMPORT_PATH}>{dictionary.importCsv.link}</a>
-          </p>
-          <DemoButton />
-          <EnglishNote words={dictionary.about.english} />
-        </WelcomePage>,
-      )
+      return c.render(<WelcomePage records={records.kind} />)
     })
     .route('/history', historyRoute)
     .route('/daily', dailyGraphRoute)

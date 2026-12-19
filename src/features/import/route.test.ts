@@ -20,6 +20,9 @@ const withFile = (text: string) => {
   return body
 }
 
+/** この CSV を置いたときの（なければ記録がないときの）トップの HTML */
+const top = async (text?: string) => (await createApp({ store: memoryCsvStore(text) }).request('/')).text()
+
 describe('CSV を読み込む画面', () => {
   it('決めた文言と、CSV を選んで送るフォームを出す', async () => {
     const res = await createApp({ store: memoryCsvStore() }).request('/import')
@@ -42,6 +45,13 @@ describe('CSV を読み込む画面', () => {
     expect(html).toContain('右上の「グルコースデータのダウンロード」を押します。')
     expect(html).toContain('「ダウンロード」を押します。CSV ファイルが保存されます。')
     expect(html.match(/<svg [^>]*viewBox="0 0 240 140" aria-hidden="true"/g)).toHaveLength(3)
+  })
+
+  it('記録がないときのトップにも、同じフォームとダウンロードの手順を出す。記録があれば出さない', async () => {
+    const empty = await top()
+    expect(empty).toMatch(/<form method="post" action="\/import" enctype="multipart\/form-data"/)
+    expect(empty).toContain('CSV のダウンロードのしかた')
+    expect(await top(NEW)).not.toContain('action="/import"')
   })
 
   it('読める CSV なら、元の CSV をそのまま残し（前のものは置き換える）、303 でトップへ移る', async () => {

@@ -1,6 +1,5 @@
 import { css } from 'hono/css'
 import type { Child } from 'hono/jsx'
-import { CatBanner } from '../cats/Banners'
 import { Scene } from '../cats/Pictures'
 import { Card } from './Card'
 
@@ -17,16 +16,6 @@ const missingClass = css`
   align-items: center;
   gap: 16px;
 `
-
-/** 記録がないときのトップ */
-export const WelcomePage = ({ children }: { children: Child }) => (
-  <>
-    <CatBanner />
-    <Card>
-      <div class={messageClass}>{children}</div>
-    </Card>
-  </>
-)
 
 /** ないページ */
 export const MissingPage = ({ children }: { children: Child }) => (

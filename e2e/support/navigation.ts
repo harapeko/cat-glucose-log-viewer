@@ -19,5 +19,6 @@ export const openLink = async (page: Page, path: string) => {
 
 export const openImport = async (page: Page) => {
   await page.getByRole('navigation', { name: 'ページ' }).getByRole('link', { name: 'CSV を読み込む' }).click()
-  await expect(page.getByLabel('CSV ファイル')).toBeVisible()
+  // ファイルを選ぶ欄はトップにもあるので、この画面にだけある見出しを待つ
+  await expect(page.getByRole('heading', { name: 'CSV を読み込む', level: 1 })).toBeVisible()
 }

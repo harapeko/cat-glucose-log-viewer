@@ -37,7 +37,7 @@ test('CSV の取り込みと日内グラフの表示はタブ内で完結し、�
   })
 
   await page.goto('/')
-  await page.getByRole('main').getByRole('link', { name: 'CSV を読み込む' }).click()
+  await openImport(page)
   await expect(
     page.getByText(
       '再読み込みしたりタブを閉じたりすると、表示は消えます。続けて見るには、もう一度 CSV を選んでください。',

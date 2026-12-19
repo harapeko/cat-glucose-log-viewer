@@ -24,7 +24,6 @@ export const importCsv: Dictionary['importCsv'] = {
   lead: 'LibreView からダウンロードした CSV を選んでください。読み込んだ記録は、このブラウザの中で表示するだけで、外部へは送りません。',
   file: 'CSV ファイル',
   submit: '読み込む',
-  link: 'CSV を読み込む',
   noFile: 'CSV ファイルを選んでください。',
   failed: '次の理由で、この CSV を読み込めませんでした。前に読み込んだ記録は、そのまま残っています。',
   problem,

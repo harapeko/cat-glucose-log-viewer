@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { CONTENT_SECURITY_POLICY, pagePolicy } from '../src/shared/http/csp'
+import { openImport } from './support/navigation'
 
 test('CSP は最初のページと Service Worker のページの両方に付き、nonce の付いた CSS だけを使い、ほかのサイトへの送信を止める', async ({
   page,
@@ -20,8 +21,7 @@ test('CSP は最初のページと Service Worker のページの両方に付き
   const nonce = String(await page.evaluate("document.querySelector('style#hono-css').nonce"))
   expect(nonce).toBeTruthy()
   expect(policies).toEqual([CONTENT_SECURITY_POLICY, pagePolicy(nonce)])
-  await page.getByRole('main').getByRole('link', { name: 'CSV を読み込む' }).click()
-  await expect(page.getByLabel('CSV ファイル')).toBeVisible()
+  await openImport(page)
   expect(await page.evaluate("document.querySelector('style#hono-css').nonce")).toBe(nonce)
   expect(violations).toEqual([])
   // nonce で許した CSS が効いている

@@ -18,9 +18,8 @@ describe('createApp', () => {
     expect(html).toContain('<meta charset="utf-8"/>')
     expect(html).toContain('<meta name="viewport" content="width=device-width, initial-scale=1"/>')
     expect(html).toContain('<title>ねこ血糖ログビューア（cat-glucose-log-viewer）</title>')
-    expect(html).toMatch(
-      /<main class="[^"]+">.+<p>まだ記録がありません<\/p><p><a href="\/import">CSV を読み込む<\/a><\/p><form method="post" action="\/demo".+<\/form><p lang="en">/,
-    )
+    expect(html).toMatch(/<main class="[^"]+">.+<h2 class="[^"]+">CSV を読み込む<\/h2>.+<p>まだ記録がありません<\/p>/)
+    expect(html).toContain('<p lang="en">')
   })
 
   it('CSS は1つの <style> に書き、CSP と同じ nonce を付ける。nonce はレスポンスごとに変わり、style 属性は使わない', async () => {

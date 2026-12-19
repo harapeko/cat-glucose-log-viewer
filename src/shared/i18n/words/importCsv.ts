@@ -9,8 +9,6 @@ export type ImportCsvWords = {
   /** ファイルを選ぶ欄の名前と、読み込むボタン */
   file: string
   submit: string
-  /** ほかのページからこの画面へのリンク */
-  link: string
   /** ファイルを選ばずに送ったとき */
   noFile: string
   /** 読めなかったときの前置きと、読めない理由。出しきれない分は more で数だけ書く */
