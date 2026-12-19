@@ -1,0 +1,10 @@
+// Service Worker の型で調べる（入口と、そこから読むファイル）
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "WebWorker"],
+    "types": []
+  },
+  "include": ["src/sw/sw.ts"],
+  "exclude": []
+}

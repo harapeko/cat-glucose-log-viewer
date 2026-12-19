@@ -1,0 +1,14 @@
+// Cloudflare の置き場所の設定（Workers の静的アセット。Worker のスクリプトはない）。置くのは bun run build で作る dist/ だけ。
+// 公開（wrangler deploy・ドメインのつなぎ）は、使う人が確かめてから行う。
+{
+  "name": "cat-glucose-log-viewer",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    // dist/_headers（ビルドで作る CSP）は、ファイルとしては配られず、ヘッダーとして付く
+    "directory": "./dist/",
+    // ないファイルの URL には、最初のページ（index.html）を 200 で返す。最初のページが Service Worker を登録して開き直す
+    "not_found_handling": "single-page-application",
+  },
+  // ドメインを変えるときは、最初のページの正式な URL（src/first-page/paths.ts の SITE_URL）も変える
+  "routes": [{ "pattern": "cat-glucose-log-viewer.harapeko.dev", "custom_domain": true }],
+}

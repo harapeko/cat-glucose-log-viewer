@@ -1,0 +1,6 @@
+# issue は上のひな形だけで受ける（PR は受けない）
+blank_issues_enabled: false
+contact_links:
+  - name: ほかの国・言語の CSV / CSV exports from other countries
+    url: https://github.com/harapeko/cat-glucose-log-viewer/issues/1
+    about: 日本以外の LibreView の CSV への対応はこちら / Support for LibreView CSV exports from other countries

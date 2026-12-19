@@ -1,0 +1,35 @@
+{
+  "name": "cat-glucose-log-viewer",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test",
+    "check:full": "bun run check && CI=1 bun run e2e",
+    "quality": "bun scripts/quality.ts",
+    "typecheck": "bun check --no-script && bun check --no-script -p tsconfig.sw.json && bun check --no-script -p tsconfig.page.json",
+    "lint": "oxlint && biome lint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test",
+    "build": "bun scripts/build.ts",
+    "dev": "bun scripts/dev.ts",
+    "e2e": "playwright test",
+    "e2e:compat": "E2E_COMPAT=1 playwright test e2e/compat.e2e.ts",
+    "mutation": "stryker run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.65.1",
+    "@stryker-mutator/core": "10.1.1",
+    "@types/bun": "1.5.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "@hono/service-worker": "1.0.1",
+    "hono": "5.0.3"
+  }
+}

@@ -1,0 +1,40 @@
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
+import { mkdtemp, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { renderFirstPage } from '../src/first-page/firstPage'
+import { CONTENT_SECURITY_POLICY } from '../src/shared/http/csp'
+import { ja } from '../src/shared/i18n/ja'
+import { build } from './build'
+
+describe('build（サイトを作る）', () => {
+  let outdir = ''
+  beforeAll(async () => {
+    outdir = await mkdtemp(join(tmpdir(), 'cat-glucose-log-viewer-build-'))
+    await build(outdir)
+  })
+  afterAll(() => rm(outdir, { recursive: true, force: true }))
+
+  it('置くのは最初のページ・登録のスクリプト・Service Worker と、ヘッダーの設定だけで、どれも直下に置く', async () => {
+    expect((await readdir(outdir)).toSorted()).toEqual(['_headers', 'index.html', 'register.js', 'sw.js'])
+  })
+
+  it('ヘッダーの設定（_headers）は、どの URL にも CSP を付ける', async () => {
+    expect(await Bun.file(join(outdir, '_headers')).text()).toBe(
+      `/*\n  Content-Security-Policy: ${CONTENT_SECURITY_POLICY}\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n`,
+    )
+  })
+
+  it('最初のページは日本語の辞書から作る', async () => {
+    expect(await Bun.file(join(outdir, 'index.html')).text()).toBe(await renderFirstPage(ja))
+  })
+
+  it.each(['sw.js', 'register.js'])(
+    '%s は import も export もない1つのスクリプト（type: module なしで読める）',
+    async (name) => {
+      const { imports, exports } = new Bun.Transpiler({ loader: 'js' }).scan(await Bun.file(join(outdir, name)).text())
+      expect(imports).toEqual([])
+      expect(exports).toEqual([])
+    },
+  )
+})

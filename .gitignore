@@ -1,0 +1,16 @@
+# この PC だけの指示（Claude Code が読む。公開しない）
+CLAUDE.local.md
+
+.idea
+
+# bun install で入る依存
+node_modules/
+
+# bun run build・bun run dev で作るサイト
+dist/
+
+# bun run e2e の結果（Playwright のレポート・失敗したときのトレースと画面）
+reports/
+
+# bun run mutation（Stryker）の作業場所
+.stryker-tmp/

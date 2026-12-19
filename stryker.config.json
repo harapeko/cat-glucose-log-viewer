@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "計算と読み方のコードに小さなバグ（ミュータント）を埋め込み、テストが見つけられるかを測る。check には入れず、仕上げのときに回す。画面の部品（.tsx）と辞書の文言は対象にしない",
+  "tsconfigFile_comment": "Stryker の tsconfig の書き換えは TypeScript の JavaScript の API を使い、TypeScript 7 では動かない。bun test は tsconfig を読み直さないので、ない名前にして書き換えを止める",
+  "tsconfigFile": "stryker-skips-tsconfig.json",
+  "testRunner": "command",
+  "commandRunner": { "command": "bun test --bail" },
+  "coverageAnalysis": "off",
+  "mutate": [
+    "src/shared/**/*.ts",
+    "src/features/**/*.ts",
+    "!src/**/*.test.ts",
+    "!src/shared/i18n/**",
+    "!src/shared/http/env.ts",
+    "!src/shared/readings/types.ts",
+    "!src/features/care-guide/model.ts",
+    "!src/features/care-guide/components/styles.ts",
+    "!src/shared/ui/buttons.ts"
+  ],
+  "reporters": ["clear-text", "html", "json"],
+  "htmlReporter": { "fileName": "reports/mutation/index.html" },
+  "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
+  "thresholds": { "high": 90, "low": 80, "break": null },
+  "tempDirName": ".stryker-tmp",
+  "cleanTempDir": "always"
+}

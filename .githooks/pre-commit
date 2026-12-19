@@ -1,0 +1,4 @@
+#!/bin/sh
+# コミットの前に、型・lint・整形・テストを確かめる（bun run check）。
+# 失敗したら飛ばさずに原因を直す。整形だけなら bun run format で直る。
+exec bun run check

@@ -1,0 +1,10 @@
+// 最初のページと記録の表示画面で動くスクリプトを、画面（DOM）の型で調べる
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "types": []
+  },
+  "include": ["src/first-page/register.ts", "src/page/viewer.ts"],
+  "exclude": []
+}
