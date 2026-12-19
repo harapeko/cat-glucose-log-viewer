@@ -38,6 +38,12 @@ describe('外枠', () => {
     expect(page).toMatch(/<a href="\/import" class="[^"]+"><svg .+?<\/svg>CSV を読み込む<\/a>/)
   })
 
+  it('「メニューへ戻る」は隠して描き、印刷しない（下へスクロールしたときだけ出す）', async () => {
+    expect(await html('/history', TEXT)).toMatch(
+      /<button type="button" class="[^"]+ no-print" data-to-menu="[^"]*" hidden=""><span aria-hidden="true">↑ <\/span>メニューへ戻る<\/button><\/body>/,
+    )
+  })
+
   it.each([
     ['/', undefined],
     ['/', TEXT],

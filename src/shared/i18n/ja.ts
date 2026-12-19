@@ -31,6 +31,7 @@ export const ja: Dictionary = {
   notFound: 'このページはありません。',
   nav: {
     label: 'ページ',
+    backToMenu: 'メニューへ戻る',
     groups: { daily: '毎日見る', review: '振り返る', care: 'ケア', records: '記録' },
     items: {
       dashboard: 'ダッシュボード',

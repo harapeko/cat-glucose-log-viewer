@@ -9,6 +9,7 @@ import { Head } from './Head'
 import { Nav } from './Nav'
 import { BRAND_CAT, isEmergency, showsRecords } from './navItems'
 import { globalStyles } from './theme'
+import { ToMenu } from './ToMenu'
 
 declare module 'hono' {
   interface ContextRenderer {
@@ -138,6 +139,7 @@ export const layout = jsxRenderer(({ children, title }, c) => {
             </p>
           </footer>
         </div>
+        <ToMenu />
       </body>
     </html>
   )

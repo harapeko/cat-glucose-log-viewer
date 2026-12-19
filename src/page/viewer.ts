@@ -3,6 +3,7 @@ import { createApp } from '../app'
 import { CLEAR_PATH, CONFIRM_PATH } from '../features/import/paths'
 import { ja } from '../shared/i18n/ja'
 import { memoryCsvStore } from '../shared/store/csvStore'
+import { unwatchMenu, watchMenu } from './toMenu'
 
 const store = memoryCsvStore()
 let app: ReturnType<typeof createApp> | undefined = createApp({ store })
@@ -53,6 +54,7 @@ const paint = (html: string, status: number) => {
   tables.disconnect()
   document.body.replaceWith(page.body)
   for (const table of document.querySelectorAll('[data-scroll-table]')) tables.observe(table)
+  watchMenu()
 }
 
 const request = (url: URL, body?: FormData) => {
@@ -149,6 +151,7 @@ window.addEventListener('pagehide', () => {
   // app が持つ CSV の解析キャッシュも一緒に手放す。
   app = undefined
   tables.disconnect()
+  unwatchMenu()
   store.close()
   paths.clear()
   destinations = new WeakMap()

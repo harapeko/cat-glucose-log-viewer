@@ -39,6 +39,8 @@ export type Dictionary = {
   /** ページの切り替え（読み上げ用の名前、グループ、項目） */
   nav: {
     label: string
+    /** 長いページの下のほうで出す、メニューへ戻るボタン */
+    backToMenu: string
     groups: { daily: string; review: string; care: string; records: string }
     items: {
       dashboard: string
