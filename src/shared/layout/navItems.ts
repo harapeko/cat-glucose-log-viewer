@@ -55,3 +55,9 @@ export const catOf = (path: string): CatName => {
 const EMERGENCY_PATH = '/care/daily/emergency'
 
 export const isEmergency = (path: string): boolean => segmentPrefix(EMERGENCY_PATH, path)
+
+/** 記録を扱うページか。ケアガイドと「このサイトについて」の文章は、読み込んだ記録によらない */
+export const showsRecords = (path: string): boolean => {
+  const href = activeHref(path)
+  return href !== null && href !== '/care'
+}

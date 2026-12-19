@@ -27,6 +27,7 @@ describe('createRecordLoader（置き場所の CSV から記録を読む）', ()
     const text = csv(auto('2026-04-10 07:15', '182'), scan('2026-04-10 07:20', '175'), memo('2026-04-10 08:00', '缶詰'))
     expect(await createRecordLoader(memoryCsvStore(text))()).toStrictEqual({
       kind: 'ok',
+      demo: false,
       owner: OWNER,
       readings: [
         { date: '2026-04-10', time: '07:15', value: 182, kind: 'auto' },

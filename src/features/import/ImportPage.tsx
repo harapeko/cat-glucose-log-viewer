@@ -2,9 +2,11 @@ import { css, cx } from 'hono/css'
 import { Scene } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import type { LibreProblem } from '../../shared/libre/export'
+import type { Records } from '../../shared/store/records'
 import { primaryButtonClass, secondaryButtonClass } from '../../shared/ui/buttons'
 import { Card } from '../../shared/ui/Card'
 import { PageHeader } from '../../shared/ui/PageHeader'
+import { DemoButton } from '../demo/DemoButton'
 import { DownloadSteps } from './DownloadSteps'
 import { CLEAR_PATH, IMPORT_PATH } from './paths'
 
@@ -28,6 +30,11 @@ const noteClass = css`
   margin: 16px 0 0;
   color: var(--muted);
   font-size: 13px;
+`
+const demoClass = css`
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 `
 const clearClass = css`
   display: flex;
@@ -88,12 +95,12 @@ const ErrorBox = ({ error }: { error: ImportError }) => {
 type Props = {
   /** 読み込めなかった理由 */
   error?: ImportError | undefined
-  /** CSV を残してあるか（あれば「全部消す」を出す） */
-  stored: boolean
+  /** 今の記録。CSV を残してあれば「全部消す」を、読めた記録がなければ DEMO のボタンを出す */
+  records: Records['kind']
 }
 
 /** CSV を選んで読み込む画面。フォームはこのタブの中で処理する */
-export const ImportPage = ({ error, stored }: Props) => {
+export const ImportPage = ({ error, records }: Props) => {
   const t = useDictionary().importCsv
   return (
     <>
@@ -113,9 +120,14 @@ export const ImportPage = ({ error, stored }: Props) => {
         </form>
         {error && <ErrorBox error={error} />}
         <p class={noteClass}>{t.storageNote}</p>
+        {records !== 'ok' && (
+          <div class={demoClass}>
+            <DemoButton />
+          </div>
+        )}
         <div class={clearClass}>
           <p>{t.clearHint}</p>
-          {stored && (
+          {records !== 'none' && (
             <form method="post" action={CLEAR_PATH}>
               <button type="submit" class={secondaryButtonClass}>
                 {t.clear}

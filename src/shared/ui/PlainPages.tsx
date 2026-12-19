@@ -5,11 +5,10 @@ import { Scene } from '../cats/Pictures'
 import { Card } from './Card'
 
 const messageClass = css`
+  display: grid;
+  gap: 12px;
   & p {
     margin: 0;
-  }
-  & p + p {
-    margin-top: 10px;
   }
 `
 const missingClass = css`

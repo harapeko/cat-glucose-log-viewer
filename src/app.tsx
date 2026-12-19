@@ -5,6 +5,9 @@ import { ABOUT_PATH } from './features/about/links'
 import { careGuideRoute } from './features/care-guide/route'
 import { dailyGraphRoute } from './features/daily-graph/route'
 import { renderDashboard } from './features/dashboard/route'
+import { DemoButton } from './features/demo/DemoButton'
+import { DEMO_PATH } from './features/demo/paths'
+import { createDemoRoute } from './features/demo/route'
 import { doseLogRoute } from './features/dose-log/route'
 import { glucosePatternRoute } from './features/glucose-pattern/route'
 import { historyRoute } from './features/history/route'
@@ -54,6 +57,7 @@ export const createApp = ({ store }: { store: CsvStore }) => {
           <p>
             <a href={IMPORT_PATH}>{dictionary.importCsv.link}</a>
           </p>
+          <DemoButton />
           <EnglishNote words={dictionary.about.english} />
         </WelcomePage>,
       )
@@ -68,6 +72,7 @@ export const createApp = ({ store }: { store: CsvStore }) => {
     .get(ABOUT_PATH, (c) => c.render(<AboutPage />, { title: c.var.dictionary.about.title }))
     .route('/time-in-range', timeInRangeRoute)
     .route(IMPORT_PATH, createImportRoute(store))
+    .route(DEMO_PATH, createDemoRoute(store))
     .notFound((c) => {
       c.status(404)
       return c.render(

@@ -10,7 +10,7 @@ import { replaceChecks } from './replace'
 /** 読み込む画面を描く（読み込めなかったときは 400 と理由） */
 const renderImport = (c: Context<AppEnv>, error?: ImportError) => {
   if (error) c.status(400)
-  return c.render(<ImportPage error={error} stored={c.var.records.kind !== 'none'} />, {
+  return c.render(<ImportPage error={error} records={c.var.records.kind} />, {
     title: c.var.dictionary.importCsv.title,
   })
 }
@@ -44,7 +44,8 @@ export const createImportRoute = (store: CsvStore) => {
       if (upload.kind !== 'ok') return renderImport(c, upload)
       const { text, records } = upload
       const current = c.var.records
-      const checks = current.kind === 'ok' ? replaceChecks(current, records) : []
+      // DEMO の記録は、確かめずに置き換える
+      const checks = current.kind === 'ok' && !current.demo ? replaceChecks(current, records) : []
       if (checks.length > 0) {
         await store.save(text, 'pending')
         return c.render(<ConfirmReplacePage checks={checks} />, { title: c.var.dictionary.importCsv.confirmTitle })

@@ -21,6 +21,17 @@ export type Dictionary = {
   brand: string
   /** 外枠に出す、生成者（LibreView のアカウントの名前）の記録であること */
   ownerRecords: (owner: string) => string
+  /** 作り物の記録で画面を試す DEMO */
+  demo: {
+    /** ボタンと、その横の説明 */
+    button: string
+    lead: string
+    /** 生成者の名前の代わりに出す文（印刷にも出す） */
+    badge: string
+    /** 記録を出す画面の上の文と、DEMO を終わるボタン */
+    notice: string
+    end: string
+  }
   /** 各ページのいちばん下の文（印刷にも出す。使う人が決めた文言） */
   footer: string
   /** ないページの文 */

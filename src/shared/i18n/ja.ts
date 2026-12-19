@@ -19,6 +19,13 @@ export const ja: Dictionary = {
   pageTitle: (page, site) => `${page} | ${site}`,
   brand: 'ねこ血糖ログビューア',
   ownerRecords: (owner) => `${owner}さんの記録`,
+  demo: {
+    button: 'DEMO',
+    lead: 'CSV がなくても、作り物の記録で画面を試せます。',
+    badge: 'DEMO（作り物の記録）',
+    notice: 'DEMO を表示しています。記録はすべて作り物で、治療の目安にはなりません。',
+    end: 'DEMO を終わる',
+  },
   footer:
     '作者が自分の猫の記録を見返すために作ったものを公開しています。医療機器ではなく、病気の診断・治療・予防を目的としたものではありません。治療についての判断は、かかりつけの獣医師にご相談ください。',
   notFound: 'このページはありません。',

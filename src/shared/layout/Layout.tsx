@@ -1,12 +1,13 @@
 import { css, cx, Style } from 'hono/css'
 import { jsxRenderer } from 'hono/jsx-renderer'
 import { ABOUT_PATH } from '../../features/about/links'
+import { DemoNotice } from '../../features/demo/DemoNotice'
 import { PeekingCats } from '../cats/Banners'
 import { FaceIcon } from '../cats/Pictures'
 import type { Dictionary } from '../i18n/dictionary'
 import { Head } from './Head'
 import { Nav } from './Nav'
-import { BRAND_CAT, isEmergency } from './navItems'
+import { BRAND_CAT, isEmergency, showsRecords } from './navItems'
 import { globalStyles } from './theme'
 
 declare module 'hono' {
@@ -101,7 +102,7 @@ const footerClass = css`
  * CSS は hono/css が <style> に集めて書き、CSP で許すためにレスポンスごとの nonce を付ける
  */
 export const layout = jsxRenderer(({ children, title }, c) => {
-  const { lang, siteName, pageTitle, brand, ownerRecords, footer, about }: Dictionary = c.var.dictionary
+  const { lang, siteName, pageTitle, brand, ownerRecords, demo, footer, about }: Dictionary = c.var.dictionary
   const records = c.var.records
   return (
     <html lang={lang}>
@@ -115,13 +116,18 @@ export const layout = jsxRenderer(({ children, title }, c) => {
               <FaceIcon cat={BRAND_CAT} scale={2} />
               {brand}
             </a>
-            {records.kind === 'ok' && <span class={ownerClass}>{ownerRecords(records.owner)}</span>}
+            {records.kind === 'ok' && (
+              <span class={ownerClass}>{records.demo ? demo.badge : ownerRecords(records.owner)}</span>
+            )}
           </div>
           <div class="no-print">
             <Nav currentPath={c.req.path} />
           </div>
         </header>
-        <main class={mainClass}>{children}</main>
+        <main class={mainClass}>
+          {records.kind === 'ok' && records.demo && showsRecords(c.req.path) && <DemoNotice />}
+          {children}
+        </main>
         {!isEmergency(c.req.path) && (
           <div class={cx(peekClass, 'no-print')}>
             <PeekingCats />

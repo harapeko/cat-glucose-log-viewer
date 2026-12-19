@@ -14,6 +14,7 @@ test('複数端末で年をまたぐ記録を、測定器の日時のまま読�
   )
   expect(recordsFromText(text)).toStrictEqual({
     kind: 'ok',
+    demo: false,
     owner: OWNER,
     readings: [
       { date: '2025-12-31', time: '23:56', value: 172, kind: 'auto' },

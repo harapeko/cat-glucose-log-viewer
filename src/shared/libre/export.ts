@@ -38,7 +38,7 @@ export type LibreExportResult = { ok: true; value: LibreExport } | { ok: false; 
 const OWNER_LABEL = '生成者'
 
 // 列は見出しの名前で探す（列の順番が変わっても読めるように）
-const COLUMNS = {
+export const COLUMNS = {
   timestamp: 'タイムスタンプ測定器',
   type: '記録タイプ',
   auto: '過去のグルコース値 mg/dL',

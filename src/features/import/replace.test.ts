@@ -6,7 +6,7 @@ import { latestOf, replaceChecks } from './replace'
 
 const note = (date: string, time: string): Note => ({ date, time, insulin: [], meals: [], memos: ['x'] })
 const ok = (owner: string, readings = [autoReading('2026-04-10', '07:00', 100)], notes: Note[] = []) =>
-  ({ kind: 'ok', owner, readings, notes }) satisfies Records
+  ({ kind: 'ok', demo: false, owner, readings, notes }) satisfies Records
 
 describe('latestOf', () => {
   it('血糖値と値のない記録のうち、遅いほうの日時', () => {

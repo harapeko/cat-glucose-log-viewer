@@ -1,4 +1,5 @@
 import type { LibreProblem } from '../libre/export'
+import { isDemoCsv } from '../libre/demoCsv'
 import { readLibreExport } from '../libre/export'
 import { notesFromLibre, readingsFromLibre } from '../libre/toReadings'
 import { sortReadings } from '../readings/query'
@@ -9,15 +10,21 @@ import type { CsvStore } from './csvStore'
 export type Records =
   | { kind: 'none' }
   | { kind: 'unreadable'; problems: LibreProblem[] }
-  | { kind: 'ok'; owner: string; readings: Reading[]; notes: Note[] }
-// readings と notes は日時の順
+  | { kind: 'ok'; demo: boolean; owner: string; readings: Reading[]; notes: Note[] }
+// readings と notes は日時の順。demo は、DEMO の作り物の記録か
 
 /** CSV の中身を読んで記録にする */
 export const recordsFromText = (text: string): Exclude<Records, { kind: 'none' }> => {
   const result = readLibreExport(text)
   if (!result.ok) return { kind: 'unreadable', problems: result.problems }
   const { owner, records } = result.value
-  return { kind: 'ok', owner, readings: sortReadings(readingsFromLibre(records)), notes: notesFromLibre(records) }
+  return {
+    kind: 'ok',
+    demo: isDemoCsv(text),
+    owner,
+    readings: sortReadings(readingsFromLibre(records)),
+    notes: notesFromLibre(records),
+  }
 }
 
 /**
