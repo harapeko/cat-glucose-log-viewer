@@ -54,17 +54,12 @@ test('失敗・確認・取消・印刷・置換・消去で記録を送信せ�
   await openImport(page)
   await chooseCsv(page, csv(auto(BAD, '180')))
   await expect(page.getByRole('alert')).toContainText(BAD)
-  await page.getByLabel('CSV ファイル').setInputFiles({
-    name: 'sample-pending.csv',
-    mimeType: 'text/csv',
-    buffer: Buffer.from(replacement),
-  })
   await page.emulateMedia({ media: 'print' })
   await expect(page.getByText(BAD, { exact: false })).toBeHidden()
   await expect(page.locator('input[type="file"]')).toBeHidden()
   await page.emulateMedia({ media: 'screen' })
   await checkMetadata(page)
-  await page.getByRole('button', { name: '読み込む' }).click()
+  await chooseCsv(page, replacement)
   await expect(page.getByText(SECOND, { exact: false })).toBeVisible()
   await page.emulateMedia({ media: 'print' })
   await expect(page.getByText(SECOND, { exact: false })).toBeHidden()

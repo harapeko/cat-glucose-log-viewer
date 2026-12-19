@@ -1,6 +1,6 @@
 import { css } from 'hono/css'
 
-/** 主な操作のボタン（読み込む・置き換える） */
+/** 主な操作のボタン（DEMO・置き換える） */
 export const primaryButtonClass = css`
   padding: 6px 16px;
   border: 1px solid var(--accent);

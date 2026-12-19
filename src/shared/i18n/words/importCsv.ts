@@ -6,9 +6,8 @@ export type ImportCsvWords = {
   title: string
   /** CSV を選ぶ所の文（使う人が決めた文言） */
   lead: string
-  /** ファイルを選ぶ欄の名前と、読み込むボタン */
+  /** ファイルを選ぶ欄の名前 */
   file: string
-  submit: string
   /** ファイルを選ばずに送ったとき */
   noFile: string
   /** 読めなかったときの前置きと、読めない理由。出しきれない分は more で数だけ書く */

@@ -26,12 +26,11 @@ const rowsOfDay = (day: number) => {
 /** 14日分の CSV */
 export const FORTNIGHT = csv(...Array.from({ length: 14 }, (_, i) => rowsOfDay(i + 1)).flat())
 
-/** 今開いている読み込み画面で CSV を選ぶ（確認画面やエラーになる場合もある） */
+/** 今開いている画面で CSV を選ぶ。選ぶとすぐに読み込む（確認画面やエラーになる場合もある） */
 export const chooseCsv = async (page: Page, text: string) => {
   await page
     .getByLabel('CSV ファイル')
     .setInputFiles({ name: 'glucose.csv', mimeType: 'text/csv', buffer: Buffer.from(text) })
-  await page.getByRole('button', { name: '読み込む' }).click()
 }
 
 /** 新しいタブで CSV を読み込み、トップ（ダッシュボード）に移るまで待つ */

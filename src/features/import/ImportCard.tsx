@@ -4,7 +4,7 @@ import { Scene } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import type { LibreProblem } from '../../shared/libre/export'
 import type { Records } from '../../shared/store/records'
-import { primaryButtonClass, secondaryButtonClass } from '../../shared/ui/buttons'
+import { secondaryButtonClass } from '../../shared/ui/buttons'
 import { Card } from '../../shared/ui/Card'
 import { DemoButton } from '../demo/DemoButton'
 import { CLEAR_PATH, IMPORT_PATH } from './paths'
@@ -22,11 +22,20 @@ const introClass = css`
     margin-top: 8px;
   }
 `
-const formClass = css`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+/** ファイルを選ぶボタン（ブラウザが出すもの）を、主な操作のボタンと同じ見た目にする */
+const fileClass = css`
+  max-width: 100%;
+  font: inherit;
+  &::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    cursor: pointer;
+  }
 `
 const noteClass = css`
   margin: 16px 0 0;
@@ -113,7 +122,7 @@ type Props = {
   children?: Child
 }
 
-/** CSV を選んで読み込むカード。読み込む画面と、記録がないときのトップに出す。フォームはこのタブの中で処理する */
+/** CSV を選んで読み込むカード。読み込む画面と、記録がないときのトップに出す。選ぶとすぐに、このタブの中で読み込む（src/page/viewer.ts） */
 export const ImportCard = ({ title, status, error, records, children }: Props) => {
   const t = useDictionary().importCsv
   return (
@@ -125,13 +134,10 @@ export const ImportCard = ({ title, status, error, records, children }: Props) =
         </div>
         <Scene name="load" scale={2} />
       </div>
-      <form method="post" action={IMPORT_PATH} enctype="multipart/form-data" class={cx(formClass, 'no-print')}>
+      <form method="post" action={IMPORT_PATH} enctype="multipart/form-data" class="no-print">
         <label>
-          {t.file} <input type="file" name="csv" accept=".csv,text/csv" required />
+          {t.file} <input type="file" name="csv" accept=".csv,text/csv" required class={fileClass} />
         </label>
-        <button type="submit" class={primaryButtonClass}>
-          {t.submit}
-        </button>
       </form>
       {error && <ErrorBox error={error} />}
       <p class={noteClass}>{t.storageNote}</p>

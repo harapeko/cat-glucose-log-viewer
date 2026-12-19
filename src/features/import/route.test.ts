@@ -33,7 +33,7 @@ describe('CSV を読み込む画面', () => {
       'LibreView からダウンロードした CSV を選んでください。読み込んだ記録は、このブラウザの中で表示するだけで、外部へは送りません。',
     )
     expect(html).toMatch(/<form method="post" action="\/import" enctype="multipart\/form-data"/)
-    expect(html).toContain('<input type="file" name="csv" accept=".csv,text/csv" required=""/>')
+    expect(html).toContain('<input type="file" name="csv" accept=".csv,text/csv" required="" class="')
   })
 
   it('LibreView から CSV をダウンロードする手順を、別のタブで開くリンクと図つきで出す', async () => {

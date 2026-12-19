@@ -136,6 +136,12 @@ document.addEventListener('submit', (event) => {
   }
 })
 
+// CSV は、選んだらすぐに読み込む。選ぶのをやめたときは何もしない。
+document.addEventListener('change', (event) => {
+  const input = event.target
+  if (input instanceof HTMLInputElement && input.type === 'file' && input.files?.length) input.form?.requestSubmit()
+})
+
 const restore = () => openPage({ url: new URL(paths.get(history.state) ?? location.href), replace: true })
 window.addEventListener('popstate', restore)
 // 戻る・進むキャッシュから以前の表示が復活しないよう、文書を離れるときに空にする。
