@@ -4,6 +4,7 @@ import type { LibreProblem } from '../../shared/libre/export'
 import { primaryButtonClass, secondaryButtonClass } from '../../shared/ui/buttons'
 import { Card } from '../../shared/ui/Card'
 import { PageHeader } from '../../shared/ui/PageHeader'
+import { DownloadSteps } from './DownloadSteps'
 import { CLEAR_PATH, IMPORT_PATH } from './paths'
 
 const leadClass = css`
@@ -112,6 +113,7 @@ export const ImportPage = ({ error, stored }: Props) => {
           )}
         </div>
       </Card>
+      <DownloadSteps />
     </>
   )
 }

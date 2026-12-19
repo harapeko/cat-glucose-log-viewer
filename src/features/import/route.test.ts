@@ -33,6 +33,17 @@ describe('CSV を読み込む画面', () => {
     expect(html).toContain('<input type="file" name="csv" accept=".csv,text/csv" required=""/>')
   })
 
+  it('LibreView から CSV をダウンロードする手順を、別のタブで開くリンクと図つきで出す', async () => {
+    const html = await (await createApp({ store: memoryCsvStore() }).request('/import')).text()
+    expect(html).toContain('CSV のダウンロードのしかた')
+    expect(html).toContain(
+      '<a href="https://www.libreview.com/" target="_blank" rel="noopener noreferrer">LibreView</a> にログインします。',
+    )
+    expect(html).toContain('右上の「グルコースデータのダウンロード」を押します。')
+    expect(html).toContain('「ダウンロード」を押します。CSV ファイルが保存されます。')
+    expect(html.match(/<svg [^>]*aria-hidden="true"/g)).toHaveLength(3)
+  })
+
   it('読める CSV なら、元の CSV をそのまま残し（前のものは置き換える）、303 でトップへ移る', async () => {
     const store = memoryCsvStore(OLD)
     const res = await createApp({ store }).request(post(withFile(NEW)))

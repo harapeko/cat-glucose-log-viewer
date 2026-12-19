@@ -29,4 +29,13 @@ export type ImportCsvWords = {
   clearHint: string
   /** 再読み込みやタブを閉じたときに、記録の表示が消えることの説明 */
   storageNote: string
+  /** LibreView から CSV をダウンロードする手順。図の中の言葉は figure */
+  download: {
+    title: string
+    login: { link: string; after: string }
+    open: string
+    save: string
+    note: string
+    figure: { login: string; download: string; notRobot: string; save: string }
+  }
 }
