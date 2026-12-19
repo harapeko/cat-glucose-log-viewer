@@ -13,8 +13,13 @@ const stackClass = css`
   }
 `
 const bodyClass = css`
-  margin: 0;
   overflow-wrap: anywhere;
+  & p {
+    margin: 0;
+  }
+  & p + p {
+    margin-top: 10px;
+  }
 `
 
 /** このサイトについて。文言は決めたもの。ケアガイドの資料を照らし合わせた日を入れる */
@@ -28,7 +33,11 @@ export const AboutPage = () => {
       <div class={stackClass}>
         {t.sections.map((section) => (
           <Card title={section.title}>
-            <p class={bodyClass}>{section.body(checkedOn)}</p>
+            <div class={bodyClass}>
+              {[section.body(checkedOn)].flat().map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
           </Card>
         ))}
       </div>

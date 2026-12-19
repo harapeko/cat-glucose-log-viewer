@@ -2,8 +2,8 @@
 
 export type AboutWords = {
   title: string
-  /** 見出しと本文。ケアガイドの本文は、資料を照らし合わせた日を書いたものを受け取る */
-  sections: readonly { title: string; body: (checkedOn: string) => string }[]
+  /** 見出しと本文（段落が2つ以上なら配列）。ケアガイドの本文は、資料を照らし合わせた日を書いたものを受け取る */
+  sections: readonly { title: string; body: (checkedOn: string) => string | readonly string[] }[]
   /** 外枠のいちばん下からのリンク */
   link: string
   /** トップと最初のページの英語の一文（英語のまま出す）。link の部分を issue へのリンクにする */
