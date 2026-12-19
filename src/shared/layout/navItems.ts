@@ -9,10 +9,14 @@ export type NavGroupKey = keyof Dictionary['nav']['groups']
 /** ナビゲーションの項目。cat は、そのページの見出しとリンクに出す猫（README の表と同じ） */
 type NavItem = { href: string; key: NavItemKey; cat: CatName }
 
-/** ナビゲーションのグループと項目。毎日見るもの・振り返るもの・記録の読み込みに分ける（作ったページから足す） */
-export const NAV_GROUPS: readonly { key: NavGroupKey; items: readonly NavItem[] }[] = [
+/** ナビゲーションのグループ。viewsRecords は、記録を見るページの集まり（1つずつ行を分け、ほかのグループはその下に置く） */
+type NavGroup = { key: NavGroupKey; viewsRecords: boolean; items: readonly NavItem[] }
+
+/** ナビゲーションのグループと項目。毎日見るもの・振り返るもの・ケア・記録の読み込みに分ける（作ったページから足す） */
+export const NAV_GROUPS: readonly NavGroup[] = [
   {
     key: 'daily',
+    viewsRecords: true,
     items: [
       { href: '/', key: 'dashboard', cat: 'chatora' },
       { href: '/history', key: 'history', cat: 'siam' },
@@ -21,6 +25,7 @@ export const NAV_GROUPS: readonly { key: NavGroupKey; items: readonly NavItem[] 
   },
   {
     key: 'review',
+    viewsRecords: true,
     items: [
       { href: '/pattern', key: 'pattern', cat: 'shiro' },
       { href: '/weekly', key: 'weekly', cat: 'mike' },
@@ -29,8 +34,8 @@ export const NAV_GROUPS: readonly { key: NavGroupKey; items: readonly NavItem[] 
       { href: '/time-in-range', key: 'timeInRange', cat: 'saba' },
     ],
   },
-  { key: 'care', items: [{ href: '/care', key: 'care', cat: 'cream' }] },
-  { key: 'records', items: [{ href: '/import', key: 'importCsv', cat: 'hachiware' }] },
+  { key: 'care', viewsRecords: false, items: [{ href: '/care', key: 'care', cat: 'cream' }] },
+  { key: 'records', viewsRecords: false, items: [{ href: '/import', key: 'importCsv', cat: 'hachiware' }] },
 ]
 
 const segmentPrefix = (href: string, path: string) => path === href || path.startsWith(`${href}/`)

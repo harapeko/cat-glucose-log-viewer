@@ -18,11 +18,8 @@ declare module 'hono' {
 
 const headerClass = css`
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  gap: 10px;
   max-width: 1040px;
   margin: 0 auto;
   padding: 16px 20px 8px;
