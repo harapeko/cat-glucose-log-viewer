@@ -4,4 +4,8 @@ import { createOnFetch } from './handler'
 declare const VIEWER_SOURCE: string
 declare const PAGE_PATHS: string[]
 declare const self: ServiceWorkerGlobalScope
+
+// 前の版のタブが残っていても待たずに切り替え、入れ替わったあとの再読み込みから新しい版を返す。
+// 開いているタブは読み込み済みのスクリプトだけで動くので、途中で画面は変わらない。
+self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()))
 self.addEventListener('fetch', createOnFetch(VIEWER_SOURCE, PAGE_PATHS))

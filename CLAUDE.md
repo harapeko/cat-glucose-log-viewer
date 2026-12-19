@@ -38,7 +38,7 @@
 - `bun run format`: 整形する
 - `bun test`: テストだけ走らせる
 - `bun run build`: `dist/` にサイトを作る
-- `bun run dev`: 開発サーバー（http://localhost:3100/）。`src` を書き換えると作り直す。前の Service Worker は、そのサイトのタブを全部閉じるまで、作り直す前の画面を返し続ける（DevTools の Application → Service Workers の「Update on reload」を使うと、開き直すたびに切り替わる）
+- `bun run dev`: 開発サーバー（http://localhost:3100/）。`src` を書き換えると作り直す。作り直した直後は前の画面が出て、その裏で Service Worker が入れ替わり（数秒かかることがある）、そのあとの再読み込みから新しい画面になる（DevTools の Application → Service Workers の「Update on reload」を使うと、1回目から切り替わる）
 - `bun run e2e`: Chromium で、Service Worker を通したサイトを確かめる（Playwright。開発サーバーを 3200 で動かす）。テストのファイルは `e2e/*.e2e.ts`（`*.spec.ts` にすると `bun test` が拾う）
 - `bun run e2e:compat` は CSV・日付操作・印刷・再読み込みを Chromium、WebKit、iPhone・Android 相当で確認。初回は `bunx playwright install chromium webkit`。WebKit の印刷は CSS の表示までで、A4 の PDF と改ページは `check:full` の Chromium で確認する
 - `bun run check:full` は `check` と E2E を順に実行。前段が失敗したら E2E は未実施。既存サーバーは再利用しない。表示・印刷・CSV・保存・通信・ルーティング・配信・依存・E2E 自体を変えたらレビュー前に使う。直前に同じ検査を重ねない
