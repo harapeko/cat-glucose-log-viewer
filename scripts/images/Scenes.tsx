@@ -111,13 +111,13 @@ const Phone = ({ x, y }: { x: number; y: number }) => (
 /** 印刷した記録。グラフの下に、文字の代わりの線を引く */
 const Print = ({ x, y }: { x: number; y: number }) => (
   <>
-    <rect x={x} y={y} width={36} height={38} fill="var(--outline)" />
-    <rect x={x + 1} y={y + 1} width={34} height={36} fill="#ffffff" />
+    <rect x={x} y={y} width={36} height={30} fill="var(--outline)" />
+    <rect x={x + 1} y={y + 1} width={34} height={28} fill="#ffffff" />
     <path
       fill="var(--line)"
-      d={`M${x + 4} ${y + 4}h14v1h-14zM${x + 4} ${y + 29}h28v1h-28zM${x + 4} ${y + 32}h20v1h-20z`}
+      d={`M${x + 4} ${y + 3}h14v1h-14zM${x + 4} ${y + 23}h28v1h-28zM${x + 4} ${y + 26}h20v1h-20z`}
     />
-    <Chart x={x + 4} y={y + 7} width={28} height={19} />
+    <Chart x={x + 4} y={y + 6} width={28} height={15} />
   </>
 )
 
@@ -133,41 +133,45 @@ const CatWithSensor = ({ x, y }: { x: number; y: number }) => (
   </>
 )
 
-/** 画像ごとの、猫と物の置き方。名前は images.ts の eyeCatch と同じ */
+/**
+ * 画像ごとの、猫と物の置き方。名前は images.ts の eyeCatch と同じ。
+ * Slack などはまん中を正方形に切り取るので、主な絵は x が 36〜114 の間に置く
+ */
 export const SCENES: Readonly<Record<string, Child>> = {
   [SITE_IMAGE.name]: (
     <>
-      <Board x={46} y={34} width={58} height={29} />
-      <Sleeping cat="saba" x={2} y={63} />
-      <Sitting cat="chatora" x={27} y={55} />
-      <Item rows={YARN} x={68} y={65} />
-      <Item rows={HEART} x={112} y={50} />
-      <Sitting cat="cream" x={107} y={55} smile />
-      <Boxed cat="hachiware" x={127} y={53} />
+      <Sleeping cat="saba" x={8} y={63} />
+      <Sitting cat="chatora" x={37} y={55} />
+      <Board x={54} y={41} width={42} height={23} />
+      <Sitting cat="cream" x={97} y={55} smile />
+      <Item rows={HEART} x={103} y={50} />
+      <Boxed cat="hachiware" x={122} y={53} />
     </>
   ),
   curve: (
     <>
-      <Board x={38} y={32} width={74} height={32} lowest />
-      <Sitting cat="siam" x={17} y={55} />
-      <Sitting cat="mike" x={117} y={55} />
-      <Item rows={FISH} x={136} y={66} />
+      <Item rows={YARN} x={13} y={65} />
+      <Sitting cat="siam" x={37} y={55} />
+      <Board x={54} y={33} width={42} height={30} lowest />
+      <Sitting cat="mike" x={97} y={55} />
+      <Item rows={FISH} x={123} y={66} />
     </>
   ),
   libre: (
     <>
-      <CatWithSensor x={28} y={35} />
+      <Item rows={YARN} x={12} y={65} />
+      <CatWithSensor x={36} y={35} />
       <Phone x={88} y={32} />
-      <Sleeping cat="kuro" x={118} y={62} />
-      <Item rows={YARN} x={8} y={65} />
+      <Sleeping cat="kuro" x={120} y={62} />
     </>
   ),
   glucose: (
     <>
-      <Print x={57} y={32} />
-      <Boxed cat="chatora" x={28} y={53} />
-      <Sitting cat="saba" x={102} y={55} />
-      <Item rows={YARN} x={126} y={64} />
+      <Item rows={YARN} x={12} y={65} />
+      <Boxed cat="chatora" x={36} y={53} />
+      <Print x={58} y={42} />
+      <Sitting cat="saba" x={96} y={55} />
+      <Sleeping cat="shiro" x={120} y={62} />
     </>
   ),
 }

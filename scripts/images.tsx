@@ -24,12 +24,17 @@ const bodyClass = css`
   }
   & p {
     position: relative;
-    margin: 58px 0 0;
-    font: 700 84px/1.2 var(--title-font);
+    /* Slack などが切り取る、まん中の正方形（630px）に収める。長い題は、言葉の切れ目で2行に分ける */
+    width: 620px;
+    margin: 44px auto 0;
+    font: 700 76px/1.2 var(--title-font);
+    white-space: pre-line;
+    word-break: auto-phrase;
+    text-wrap: balance;
   }
   & p + p {
-    margin: 18px 0 0;
-    font-size: 40px;
+    margin-top: 12px;
+    font-size: 30px;
   }
 `
 
@@ -80,7 +85,7 @@ const shootEyeCatch = (name: string, title: string, line: string) =>
   shoot(name, SITE_IMAGE.width, SITE_IMAGE.height, <EyeCatch name={name} title={title} line={line} />)
 
 await shoot(ICON.name, ICON.size, ICON.size, <Icon />)
-await shootEyeCatch(SITE_IMAGE.name, ja.brand, ja.firstPage.title)
+await shootEyeCatch(SITE_IMAGE.name, ja.brand.replace('ログ', '\nログ'), ja.firstPage.title)
 for (const { article } of searchArticles())
-  await shootEyeCatch(articleImage(article).name, article.title, `${ja.careGuide.searchName}｜${ja.brand}`)
+  await shootEyeCatch(articleImage(article).name, article.title, ja.careGuide.searchName)
 await browser.close()
