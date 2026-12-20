@@ -10,9 +10,9 @@ describe('CONTENT_SECURITY_POLICY', () => {
 })
 
 describe('pagePolicy', () => {
-  it('記録を見るページでは、画像も含めて通信とフォーム送信を禁止し、nonce の付いた <style> だけを許す', () => {
+  it('記録を見るページでは、画像も含めて通信とフォーム送信を禁止し、nonce の付いた <style> と埋め込みの画像だけを許す', () => {
     expect(pagePolicy('abc')).toBe(
-      "default-src 'none'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; style-src 'nonce-abc'",
+      "default-src 'none'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; style-src 'nonce-abc'; img-src data:",
     )
   })
 })

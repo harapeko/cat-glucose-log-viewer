@@ -28,6 +28,9 @@ const pagePaths = () => {
   return [...paths, ...allGuideHrefs()]
 }
 
+// 中身を読んで渡す。ファイルのままコピーすると、元の画像にも書き換えの知らせが出て、開発サーバーが作り直し続ける
+const readImage = (name: string) => Bun.file(join(ROOT, `src/first-page/images/${name}.png`)).bytes()
+
 /** outdir を消して作り直す */
 export const build = async (outdir: string): Promise<void> => {
   await rm(outdir, { recursive: true, force: true })
@@ -40,7 +43,11 @@ export const build = async (outdir: string): Promise<void> => {
   const [script] = viewer.outputs
   if (!script || viewer.outputs.length !== 1) throw new Error('表示用スクリプトを1つにまとめられませんでした')
   await Bun.build({
-    define: { VIEWER_SOURCE: JSON.stringify(await script.text()), PAGE_PATHS: JSON.stringify(pagePaths()) },
+    define: {
+      VIEWER_SOURCE: JSON.stringify(await script.text()),
+      PAGE_PATHS: JSON.stringify(pagePaths()),
+      ICON_URL: JSON.stringify(`data:image/png;base64,${(await readImage(ICON.name)).toBase64()}`),
+    },
     entrypoints: [join(ROOT, 'src/sw/sw.ts'), join(ROOT, 'src/first-page/register.ts')],
     outdir,
     target: 'browser',
@@ -53,12 +60,8 @@ export const build = async (outdir: string): Promise<void> => {
   // 置き場所は、.html を付けない URL にこのファイルを返す
   for (const place of searchArticles())
     await Bun.write(join(outdir, `${place.href}.html`), await renderSearchPage(ja, place))
-  // 中身を読んでから書く。ファイルのままコピーすると、元の画像にも書き換えの知らせが出て、開発サーバーが作り直し続ける
   for (const { name } of [SITE_IMAGE, ICON, ...searchArticles().map(({ article }) => articleImage(article))])
-    await Bun.write(
-      join(outdir, imagePath(name)),
-      await Bun.file(join(ROOT, `src/first-page/images/${name}.png`)).bytes(),
-    )
+    await Bun.write(join(outdir, imagePath(name)), await readImage(name))
   await Bun.write(join(outdir, '_headers'), HEADERS_FILE)
 }
 

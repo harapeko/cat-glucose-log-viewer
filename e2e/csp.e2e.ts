@@ -34,6 +34,18 @@ test('CSP は最初のページと Service Worker のページの両方に付き
   })`)
   expect(local).toBe('connect-src')
 
+  // 画像は、HTML に埋め込んだタブのアイコンだけを許す。自分のサイトの画像も読ませない（URL に記録を付けて送れてしまうため）
+  const images = await page.evaluate(`(async () => {
+    const load = (src) => new Promise((resolve) => {
+      const image = new Image()
+      image.onload = () => resolve('読めた')
+      image.onerror = () => resolve('止めた')
+      image.src = src
+    })
+    return [await load(document.querySelector('link[rel="icon"]').href), await load('/images/icon.png')]
+  })()`)
+  expect(images).toEqual(['読めた', '止めた'])
+
   // ほかのサイトへの fetch は、ブラウザが CSP で止める（通信の前に止まるので、どこへも届かない）
   const violated = await page.evaluate(`new Promise((resolve) => {
     document.addEventListener('securitypolicyviolation', (event) => resolve(event.effectiveDirective), { once: true })

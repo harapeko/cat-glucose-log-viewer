@@ -14,8 +14,8 @@ export const COMMON_HEADERS = {
 
 export const STATIC_HEADERS = { 'Content-Security-Policy': CONTENT_SECURITY_POLICY, ...COMMON_HEADERS }
 
-/** ページを開くたびに発行する nonce を持つ CSS だけを許す。 */
-export const pagePolicy = (nonce: string): string => `${policy("'none'")}; style-src 'nonce-${nonce}'`
+/** 記録を見る画面。ページを開くたびに発行する nonce を持つ CSS と、HTML に埋め込んだ画像（タブのアイコン。通信しない）だけを許す。 */
+export const pagePolicy = (nonce: string): string => `${policy("'none'")}; style-src 'nonce-${nonce}'; img-src data:`
 
 /** nonce に使う乱数のバイト数（128 ビット） */
 const NONCE_BYTES = 16

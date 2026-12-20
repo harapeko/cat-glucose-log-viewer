@@ -2,7 +2,7 @@ import { describe, expect, it, spyOn } from 'bun:test'
 import { createOnFetch } from './handler'
 
 const policy = (response: Response) => response.headers.get('Content-Security-Policy')
-const onFetch = createOnFetch('/* viewer */', ['/'])
+const onFetch = createOnFetch('/* viewer */', ['/'], 'data:image/png;base64,AAAA')
 type FetchEvent = Parameters<typeof onFetch>[0]
 
 const respond = (path: string, method = 'GET', accept = 'text/html') =>
@@ -24,6 +24,13 @@ describe('Service Worker は表示用のファイルだけを返す', () => {
     expect(policy(page)).toContain("connect-src 'none'")
     expect(await page.text()).toContain('src="/viewer.js"')
     expect(await (await respond('/viewer.js')).text()).toBe('/* viewer */')
+  })
+
+  it('どのページにも、タブのアイコンを埋め込む（取りに行かせない）', async () => {
+    for (const path of ['/', '/missing'])
+      expect(await (await respond(path)).text()).toContain(
+        '<link rel="icon" type="image/png" href="data:image/png;base64,AAAA">',
+      )
   })
 
   it.each(['/', '/viewer.js', '/missing'])('%s では参照元を渡さず、宣言した MIME 型を使う', async (path) => {

@@ -1,5 +1,5 @@
-// リンクを貼ったときの画像と、検索結果に出るアイコン。絵は scripts/images.tsx で描いておき、ビルドが images/ から置く。
-// ページの中には出さない（アイコンのほかは、検索と SNS のロボットだけが取りにくる）
+// リンクを貼ったときの画像と、検索結果とタブに出るアイコン。絵は scripts/images.tsx で描いておき、ビルドが images/ から置く。
+// ページの中には出さない（アイコンのほかは、検索と SNS のロボットだけが取りにくる）。記録を見る画面のアイコンは、ビルドで Service Worker に埋め込む
 import { SITE_URL } from './paths'
 
 /** Facebook が勧める大きさ。X と LINE でも大きく出る */
@@ -18,5 +18,5 @@ export const SITE_IMAGE = eyeCatch('site')
 /** 検索から開ける記事の画像。名前は記事の slug と同じ */
 export const articleImage = (article: { slug: string }) => eyeCatch(article.slug)
 
-/** Google の検索結果に出るアイコン。SVG は使えず、48px より大きい正方形が勧められている */
+/** Google の検索結果とタブに出るアイコン。SVG は使えず、48px より大きい正方形が勧められている */
 export const ICON = { name: 'icon', size: 192 }
