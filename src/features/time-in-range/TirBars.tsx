@@ -30,7 +30,6 @@ const trackClass = css`
   display: block;
   width: 100%;
   height: 26px;
-  border-radius: 6px;
   background: var(--grid);
   @media print {
     height: 14px;
@@ -65,7 +64,7 @@ export const TirBars = ({ result }: { result: TimeInRange }) => {
         <>
           <span class={labelClass}>{stepLabel(step, dictionary)}</span>
           <svg class={trackClass} aria-hidden="true">
-            <rect width={`${percent}%`} height="100%" rx="6" fill={stepColor(step)} />
+            <rect width={`${percent}%`} height="100%" fill={stepColor(step)} />
           </svg>
           <span class={valueClass}>
             <span class={percentClass}>{t.percent(percent)}</span>

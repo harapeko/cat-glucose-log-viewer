@@ -13,7 +13,7 @@ import { WeeklyTirBars } from './WeeklyTirBars'
 
 const stackClass = css`
   display: grid;
-  gap: 16px;
+  gap: var(--section-gap);
   @media print {
     gap: 8px;
   }

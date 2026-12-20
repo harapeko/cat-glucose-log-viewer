@@ -22,18 +22,36 @@ const introClass = css`
     margin-top: 8px;
   }
 `
-/** ファイルを選ぶボタン（ブラウザが出すもの）を、主な操作のボタンと同じ見た目にする */
+/**
+ * ファイルを選ぶボタン（ブラウザが出すもの）を、主な操作のボタンと同じ見た目にする。
+ * Safari はこのボタンの外の余白を読まず、影の縁だと隣の文字に付くので、線を引いて四隅を切る
+ */
 const fileClass = css`
   max-width: 100%;
   font: inherit;
   &::file-selector-button {
-    margin-right: 10px;
-    padding: 6px 16px;
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--surface);
+    margin: 0 10px 0 0;
+    padding: 6px 16px 10px;
+    border: 2px solid var(--outline);
+    border-radius: 0;
+    background: linear-gradient(var(--button-shade) 0 0) 0 100% / 100% 4px no-repeat var(--button);
+    clip-path: polygon(
+      2px 0,
+      calc(100% - 2px) 0,
+      calc(100% - 2px) 2px,
+      100% 2px,
+      100% calc(100% - 2px),
+      calc(100% - 2px) calc(100% - 2px),
+      calc(100% - 2px) 100%,
+      2px 100%,
+      2px calc(100% - 2px),
+      0 calc(100% - 2px),
+      0 2px,
+      2px 2px
+    );
+    color: var(--ink);
     font: inherit;
+    font-weight: 700;
     cursor: pointer;
   }
 `
@@ -68,8 +86,7 @@ const clearClass = css`
 const errorClass = css`
   margin: 16px 0 0;
   padding: 10px 14px;
-  border: 1px solid var(--band-hypo);
-  border-radius: 8px;
+  border: 2px solid var(--band-hypo);
   & p,
   & ul {
     margin: 0;

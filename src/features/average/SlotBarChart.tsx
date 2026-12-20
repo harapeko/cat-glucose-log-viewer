@@ -53,7 +53,6 @@ export const SlotBarChart = ({ slots, compact = false }: Props) => {
               y={y(s.average)}
               width={slotWidth - BAR_GAP}
               height={y0 - y(s.average)}
-              rx="3"
               fill={BAND_COLORS[bandOf(s.average)]}
             >
               <title>

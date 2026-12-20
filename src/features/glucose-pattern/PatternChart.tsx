@@ -20,7 +20,7 @@ const VALUE_STEP = 50
 const MIN_Y_MAX = 350
 const CARE_ROWS: readonly { kind: CareKind; offset: number; color: string }[] = [
   { kind: 'meal', offset: 46, color: 'var(--band-low)' },
-  { kind: 'insulin', offset: 68, color: 'var(--accent)' },
+  { kind: 'insulin', offset: 68, color: 'var(--mark)' },
 ]
 
 type Props = {

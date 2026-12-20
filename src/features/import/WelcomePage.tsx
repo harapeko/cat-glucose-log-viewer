@@ -1,4 +1,3 @@
-import { CatBanner } from '../../shared/cats/Banners'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import type { Records } from '../../shared/store/records'
 import { EnglishNote } from '../about/EnglishNote'
@@ -10,7 +9,6 @@ export const WelcomePage = ({ records }: { records: Records['kind'] }) => {
   const t = useDictionary()
   return (
     <>
-      <CatBanner />
       <ImportCard
         title={t.importCsv.title}
         status={records === 'unreadable' ? t.unreadableRecords : t.noRecords}

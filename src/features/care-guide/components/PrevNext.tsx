@@ -6,18 +6,19 @@ const navClass = css`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 24px;
 `
 const linkClass = css`
   display: block;
   padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin: 2px;
   background: var(--surface);
+  box-shadow: var(--dot-edge);
+  color: var(--ink);
   text-decoration: none;
   overflow-wrap: anywhere;
   &:hover {
-    border-color: var(--accent);
+    background: var(--notice);
   }
 `
 const nextClass = css`

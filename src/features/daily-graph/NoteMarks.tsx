@@ -23,8 +23,8 @@ export const NoteMarks = ({ notes, xOf, y0, y1, range }: Props) => {
         const x = xOf(n)
         return (
           <g data-note-mark>
-            <line x1={x} x2={x} y1={y1} y2={y0} stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3" />
-            <circle cx={x} cy={y1} r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5">
+            <line x1={x} x2={x} y1={y1} y2={y0} stroke="var(--mark)" stroke-width="1" stroke-dasharray="2 3" />
+            <circle cx={x} cy={y1} r="5" fill="var(--surface)" stroke="var(--mark)" stroke-width="1.5">
               <title>{`${timeInWindow(n, range, dictionary)}  ${noteText(n, dictionary)}`}</title>
             </circle>
           </g>

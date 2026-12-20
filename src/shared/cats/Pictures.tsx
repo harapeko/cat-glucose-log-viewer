@@ -2,7 +2,7 @@ import { css, cx } from 'hono/css'
 import type { Child } from 'hono/jsx'
 import { Boxed, Face, Item, Sitting, Sleeping } from './Cat'
 import type { CatName } from './coats'
-import { CLOCK, CUP, HEART, PAPER, PAWPRINT, QUESTION, STEAM } from './items'
+import { CLOCK, CUP, HEART, PAPER, QUESTION, STEAM } from './items'
 import { firstClass } from './motion'
 
 // 画面の中に置く小さな絵。飾りなので読み上げず、印刷もしない。
@@ -33,91 +33,84 @@ export const FaceIcon = ({ cat, scale, delay }: { cat: CatName; scale: number; d
   </Picture>
 )
 
-/** カードの題の前に置く足あと */
-export const PawMark = () => (
-  <Picture width={7} height={6} scale={2} class={fixedClass}>
-    <Item rows={PAWPRINT} />
-  </Picture>
-)
-
-/** 小さな絵の場面と、その背景の色（README の絵と同じ） */
+/** 小さな絵の場面。どの猫も、下の草（SCENE.grass）に座らせる */
 const SCENES = {
   /** 箱の猫と CSV */
-  load: {
-    color: '#e9f3e3',
-    body: (
-      <>
-        <Boxed cat="hachiware" x={20} y={9} delay={1} />
-        <Item rows={PAPER} x={5} y={4} />
-      </>
-    ),
-  },
+  load: (
+    <>
+      <Boxed cat="hachiware" x={20} y={9} delay={1} />
+      <Item rows={PAPER} x={5} y={4} />
+    </>
+  ),
   /** 毎日のお世話 */
-  daily: {
-    color: '#fdeedd',
-    body: (
-      <>
-        <Sitting cat="chatora" x={6} y={11} delay={0.4} smile />
-        <Item rows={HEART} x={29} y={8} />
-        <Item rows={HEART} x={34} y={14} />
-      </>
-    ),
-  },
+  daily: (
+    <>
+      <Sitting cat="chatora" x={6} y={11} delay={0.4} smile />
+      <Item rows={HEART} x={29} y={8} />
+      <Item rows={HEART} x={34} y={14} />
+    </>
+  ),
   /** 通院・獣医師との相談 */
-  vet: {
-    color: '#e4ebf7',
-    body: (
-      <>
-        <Sitting cat="siam" x={6} y={11} delay={2} />
-        <Item rows={CLOCK} x={29} y={8} />
-      </>
-    ),
-  },
+  vet: (
+    <>
+      <Sitting cat="siam" x={6} y={11} delay={2} />
+      <Item rows={CLOCK} x={29} y={8} />
+    </>
+  ),
   /** 糖尿病を学ぶ */
-  learn: {
-    color: '#f3ecfa',
-    body: (
-      <>
-        <Sitting cat="kuro" x={6} y={11} delay={3.2} />
-        <Item rows={PAPER} x={28} y={9} />
-      </>
-    ),
-  },
+  learn: (
+    <>
+      <Sitting cat="kuro" x={6} y={11} delay={3.2} />
+      <Item rows={PAPER} x={28} y={9} />
+    </>
+  ),
   /** 見つからない */
-  lost: {
-    color: '#f3ecfa',
-    body: (
-      <>
-        <Sitting cat="cream" x={6} y={11} delay={1.4} />
-        <Item rows={QUESTION} x={26} y={4} />
-      </>
-    ),
-  },
+  lost: (
+    <>
+      <Sitting cat="cream" x={6} y={11} delay={1.4} />
+      <Item rows={QUESTION} x={26} y={4} />
+    </>
+  ),
   /** ひと休み */
-  rest: {
-    color: '#f3ecfa',
-    body: (
-      <>
-        <Sleeping cat="saba" x={3} y={17} delay={0.3} />
-        <Item rows={CUP} x={31} y={20} />
-        <g class={firstClass(1.6)}>
-          <Item rows={STEAM} x={33} y={15} />
-        </g>
-      </>
-    ),
-  },
-} satisfies Record<string, { color: string; body: Child }>
+  rest: (
+    <>
+      <Sleeping cat="saba" x={3} y={17} delay={0.3} />
+      <Item rows={CUP} x={31} y={20} />
+      <g class={firstClass(1.6)}>
+        <Item rows={STEAM} x={33} y={15} />
+      </g>
+    </>
+  ),
+} satisfies Record<string, Child>
 
 export type SceneName = keyof typeof SCENES
 
-const sceneClass = css`
-  flex: none;
-  border-radius: 10px;
+/** 場面の大きさと、草の始まる高さ（ドット） */
+const SCENE = { width: 44, height: 30, grass: 27 }
+/** 横に広げたときに、草が続く幅（ドット）。3倍で、本文の幅（1000px）を覆う */
+const GRASS_WIDTH = 340
+
+const wideClass = css`
+  display: block;
+  width: 100%;
 `
-/** 背景のついた小さな絵（44×30 ドット） */
-export const Scene = ({ name, scale = 3 }: { name: SceneName; scale?: number }) => (
-  <Picture width={44} height={30} scale={scale} class={sceneClass}>
-    <rect width="44" height="30" fill={SCENES[name].color} />
-    {SCENES[name].body}
-  </Picture>
+const tufts = Array.from({ length: Math.ceil(GRASS_WIDTH / 6) }, (_, i) => `M${i * 6} ${SCENE.grass + 1}h2v1h-2z`).join(
+  '',
+)
+
+/** 草の上の小さな絵（44×30 ドット）。wide では、草を親の幅まで伸ばす */
+export const Scene = ({ name, scale = 3, wide = false }: { name: SceneName; scale?: number; wide?: boolean }) => (
+  <svg
+    class={cx(wide ? wideClass : fixedClass, 'no-print')}
+    width={SCENE.width * scale}
+    height={SCENE.height * scale}
+    viewBox={`0 0 ${SCENE.width} ${SCENE.height}`}
+    preserveAspectRatio="xMinYMax meet"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    <rect y={SCENE.grass} width={GRASS_WIDTH} height={SCENE.height - SCENE.grass} fill="var(--grass)" />
+    <path fill="var(--grass-dark)" d={`M0 ${SCENE.grass}h${GRASS_WIDTH}v1h-${GRASS_WIDTH}z${tufts}`} />
+    {SCENES[name]}
+  </svg>
 )

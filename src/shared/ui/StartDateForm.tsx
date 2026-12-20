@@ -1,5 +1,6 @@
 import { css } from 'hono/css'
 import { useDictionary } from '../i18n/useDictionary'
+import { dateInputClass, smallButtonClass } from './buttons'
 
 const formClass = css`
   display: inline-flex;
@@ -15,25 +16,6 @@ const labelClass = css`
   font-size: 14px;
   white-space: nowrap;
 `
-const inputClass = css`
-  padding: 3px 6px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-`
-const buttonClass = css`
-  padding: 3px 10px;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--accent);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-`
-
 /** 「いつから」の欄の中身 */
 export type StartDate = {
   /** フォームの送信先（今のページのパス） */
@@ -61,9 +43,9 @@ export const StartDateForm = ({ action, value, min, max, keep }: StartDate) => {
       ))}
       <label class={labelClass}>
         {dictionary.period.since}
-        <input type="date" name="start" value={value} min={min} max={max} class={inputClass} />
+        <input type="date" name="start" value={value} min={min} max={max} class={dateInputClass} />
       </label>
-      <button type="submit" class={buttonClass}>
+      <button type="submit" class={smallButtonClass}>
         {dictionary.show}
       </button>
     </form>

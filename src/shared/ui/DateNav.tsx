@@ -1,5 +1,6 @@
 import { css } from 'hono/css'
 import { useDictionary } from '../i18n/useDictionary'
+import { dateInputClass, smallButtonClass } from './buttons'
 
 const navClass = css`
   display: inline-flex;
@@ -24,39 +25,9 @@ const navClass = css`
     }
   }
 `
-const stepClass = css`
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 14px;
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-`
 const formClass = css`
   display: inline-flex;
-  gap: 4px;
-`
-const inputClass = css`
-  padding: 3px 6px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font: inherit;
-  font-size: 14px;
-`
-const buttonClass = css`
-  padding: 3px 10px;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--accent);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
+  gap: 6px;
 `
 
 type Props = {
@@ -78,19 +49,19 @@ export const DateNav = ({ action, date, prevHref, nextHref, keep = {} }: Props) 
   const t = dictionary.daily
   return (
     <div class={navClass}>
-      <a href={prevHref} class={stepClass} aria-label={t.prevDay}>
+      <a href={prevHref} class={smallButtonClass} aria-label={t.prevDay}>
         {t.prevDayLink}
       </a>
       <form action={action} method="get" class={formClass}>
         {Object.entries(keep).map(([name, value]) => (
           <input type="hidden" name={name} value={value} />
         ))}
-        <input type="date" name="date" value={date} class={inputClass} aria-label={t.pickDate} />
-        <button type="submit" class={buttonClass}>
+        <input type="date" name="date" value={date} class={dateInputClass} aria-label={t.pickDate} />
+        <button type="submit" class={smallButtonClass}>
           {dictionary.show}
         </button>
       </form>
-      <a href={nextHref} class={stepClass} aria-label={t.nextDay}>
+      <a href={nextHref} class={smallButtonClass} aria-label={t.nextDay}>
         {t.nextDayLink}
       </a>
     </div>

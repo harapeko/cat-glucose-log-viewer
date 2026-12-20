@@ -12,7 +12,7 @@ import { HistoryTable } from './HistoryTable'
 
 const daysClass = css`
   display: grid;
-  gap: 14px;
+  gap: var(--section-gap);
 `
 // この件数を超える日だけ、幅に合わせて隣の列に続ける（少ない行を何列にも散らさない）
 const ONE_COLUMN_MAX_ROWS = 12

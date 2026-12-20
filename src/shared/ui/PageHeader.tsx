@@ -10,7 +10,10 @@ const headerClass = css`
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin: 8px 0 16px;
+  margin: 8px 0 24px;
+  @media print {
+    margin: 8px 0;
+  }
 `
 const headingClass = css`
   display: flex;
@@ -19,7 +22,8 @@ const headingClass = css`
 `
 const titleClass = css`
   margin: 0;
-  font-size: 24px;
+  font-family: var(--title-font);
+  font-size: 26px;
   line-height: 1.3;
   @media print {
     font-size: 18px;

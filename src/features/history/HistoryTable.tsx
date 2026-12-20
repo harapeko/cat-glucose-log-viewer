@@ -48,7 +48,6 @@ const dotClass = css`
   width: 9px;
   height: 9px;
   margin-right: 6px;
-  border-radius: 50%;
   vertical-align: 1px;
 `
 const unitClass = css`
@@ -58,7 +57,6 @@ const unitClass = css`
   font-weight: 400;
 `
 const memoClass = css`
-  color: var(--accent);
   font-size: 13px;
   overflow-wrap: anywhere;
 `

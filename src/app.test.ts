@@ -30,7 +30,7 @@ describe('createApp', () => {
     expect(nonceOf(second)).not.toBe(nonce)
     const html = await first.text()
     expect(html).toContain(`<style id="hono-css" nonce="${nonce}">`)
-    expect(html).toContain('background:var(--bg)')
+    expect(html).toContain('background:var(--surface)')
     expect(html.match(/<style/g)).toHaveLength(1)
     expect(html).not.toContain(' style=')
   })

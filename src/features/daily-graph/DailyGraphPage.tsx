@@ -27,7 +27,6 @@ const swatchClass = css`
   height: 12px;
   margin-right: 6px;
   vertical-align: -1px;
-  border-radius: 3px;
   border: 1px solid var(--band-in-range);
 `
 // 色はクラスで付ける（style 属性は CSP で止まる）

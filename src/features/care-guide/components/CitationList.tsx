@@ -14,7 +14,7 @@ const listClass = css`
     margin-top: 4px;
   }
   & > li:target {
-    background: var(--accent-soft);
+    background: var(--notice);
   }
 `
 const numberClass = css`

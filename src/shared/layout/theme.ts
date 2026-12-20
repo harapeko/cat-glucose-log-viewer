@@ -4,18 +4,25 @@ import { css } from 'hono/css'
 export const globalStyles = css`
   :-hono-global {
     :root {
-      --ink: #1f2a30;
-      --muted: #58666e;
-      --line: #eadfd2;
-      --grid: #f0ebe4;
-      --bg: #fdf8ef;
+      /* 文字と線は、猫の絵の目と輪郭の茶色にそろえる */
+      --ink: #33272a;
+      --muted: #6b5750;
+      --outline: #4a3a33;
+      --line: #ded5cf;
+      --grid: #ece7e3;
+      --shade: #f6f2ef;
       --surface: #ffffff;
-      --accent: #2d6a66;
-      --accent-soft: #e3efed;
-      /* ページの下の、猫が手をかける板。README の絵と同じ色 */
-      --wood: #f9e8cf;
-      --wood-edge: #d7a56c;
-      --paw: #b98a6a;
+      --link: #1f5f8b;
+      /* ページの上の空と、猫がいる草の地面 */
+      --sky: #cfe9f5;
+      --grass: #bfdeb1;
+      --grass-dark: #7fb56c;
+      /* 主なボタン（茶トラの毛としま）と、知らせの地 */
+      --button: #f4a64b;
+      --button-shade: #d97f27;
+      --notice: #ffe9b0;
+      /* グラフのインスリンとメモの印。画面の文に「緑」と書いてある */
+      --mark: #2d6a66;
       --band-high: #d4622c;
       --band-in-range: #4c9a67;
       --band-low: #e6b13a;
@@ -36,7 +43,16 @@ export const globalStyles = css`
       --pattern-outer: rgba(62, 96, 160, 0.16);
       --pattern-inner: rgba(62, 96, 160, 0.34);
       --pattern-line: #2f4f8c;
-      --radius: 16px;
+      /* ドット絵の縁。四隅が1ドット欠けるよう、上下左右にだけ影を置く */
+      --dot-edge: 0 -2px var(--outline), 0 2px var(--outline), -2px 0 var(--outline), 2px 0 var(--outline);
+      /* 地面の上のふち。濃い草が4ドットごとに下がる */
+      --ground:
+        linear-gradient(var(--grass-dark) 0 0) 0 0 / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, var(--grass-dark) 0 8px, transparent 8px 24px) 0 4px / 100% 4px no-repeat,
+        var(--grass);
+      /* ページの中のまとまりの間 */
+      --section-gap: 36px;
+      --title-font: 'Hiragino Maru Gothic ProN', var(--font);
       --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
     }
     *,
@@ -52,7 +68,7 @@ export const globalStyles = css`
       flex-direction: column;
       min-height: 100vh;
       margin: 0;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
       font-family: var(--font);
       font-size: 15px;
@@ -60,10 +76,11 @@ export const globalStyles = css`
       font-feature-settings: 'palt';
     }
     a {
-      color: var(--accent);
+      color: var(--link);
+      text-underline-offset: 3px;
     }
     [data-scroll-table]:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--link);
       outline-offset: -2px;
     }
     table {
@@ -78,6 +95,9 @@ export const globalStyles = css`
       margin: 10mm;
     }
     @media print {
+      :root {
+        --section-gap: 14px;
+      }
       body {
         display: block;
         min-height: 0;

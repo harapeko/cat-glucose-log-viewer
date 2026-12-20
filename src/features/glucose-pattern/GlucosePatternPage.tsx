@@ -14,7 +14,7 @@ import { WeeklyPatterns } from './WeeklyPatterns'
 
 const stackClass = css`
   display: grid;
-  gap: 16px;
+  gap: var(--section-gap);
   @media print {
     gap: 8px;
     /* 14日分が3週にまたがっても見出しと注記を同じ紙に収め、期間全体と週別の縮尺をそろえる。 */

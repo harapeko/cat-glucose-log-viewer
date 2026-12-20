@@ -42,7 +42,7 @@ const tableClass = css`
     font-size: 13px;
   }
   & .total td {
-    background: var(--accent-soft);
+    background: var(--shade);
     font-weight: 700;
   }
   & .times {

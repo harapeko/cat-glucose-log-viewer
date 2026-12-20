@@ -39,7 +39,7 @@ const tableClass = css`
     margin-top: 4px;
   }
   & tbody tr:nth-child(even) td {
-    background: var(--surface-muted, rgba(0, 0, 0, 0.025));
+    background: var(--shade);
   }
   & .head {
     font-size: 14px;
@@ -61,7 +61,7 @@ const tableClass = css`
   }
   & th.morning,
   & th.evening {
-    background: var(--surface-muted, rgba(0, 0, 0, 0.04));
+    background: var(--shade);
   }
   @media print {
     min-width: 0;

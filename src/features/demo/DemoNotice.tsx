@@ -9,11 +9,10 @@ const noticeClass = css`
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin-bottom: 16px;
-  padding: 10px 14px;
-  border: 2px dashed var(--wood-edge);
-  border-radius: var(--radius);
-  background: var(--wood);
+  margin: 2px 2px 18px;
+  padding: 8px 14px;
+  background: var(--notice);
+  box-shadow: var(--dot-edge);
   & p {
     flex: 1 1 240px;
     margin: 0;

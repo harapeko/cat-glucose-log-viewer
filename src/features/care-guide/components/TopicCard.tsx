@@ -6,7 +6,8 @@ import { listClass, mutedClass } from './styles'
 
 const titleClass = css`
   margin: 0 0 2px;
-  font-size: 16px;
+  font-family: var(--title-font);
+  font-size: 17px;
 `
 const summaryClass = css`
   margin: 0 0 8px;

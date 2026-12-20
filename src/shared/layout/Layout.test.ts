@@ -59,14 +59,17 @@ describe('外枠', () => {
     }
   })
 
-  it('見出しとページの下に猫を出す。緊急時の対応のページには出さない', async () => {
+  it('メニューの横・見出し・ページの下に猫を出す。緊急時の対応のページには出さない', async () => {
     const heading = /<header class="[^"]+"><div class="[^"]+"><svg /
+    const besideMenu = /<\/nav><\/div><svg /
     const below = /<\/main><div class="[^"]+ no-print"><svg /
     const usual = await html('/care/daily/insulin')
     expect(usual).toMatch(heading)
+    expect(usual).toMatch(besideMenu)
     expect(usual).toMatch(below)
     const emergency = await html('/care/daily/emergency/hypoglycemia')
     expect(emergency).not.toMatch(heading)
+    expect(emergency).not.toMatch(besideMenu)
     expect(emergency).not.toMatch(below)
   })
 

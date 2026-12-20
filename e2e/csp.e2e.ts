@@ -25,7 +25,7 @@ test('CSP は最初のページと Service Worker のページの両方に付き
   expect(await page.evaluate("document.querySelector('style#hono-css').nonce")).toBe(nonce)
   expect(violations).toEqual([])
   // nonce で許した CSS が効いている
-  expect(await page.evaluate('getComputedStyle(document.body).backgroundColor')).toBe('rgb(253, 248, 239)')
+  expect(await page.evaluate('getComputedStyle(document.body).backgroundColor')).toBe('rgb(255, 255, 255)')
 
   // CSV を選べる画面では同じサイトへの fetch も禁止する
   const local = await page.evaluate(`new Promise((resolve) => {

@@ -22,6 +22,10 @@ const stroll = keyframes`
   from { transform: translate(-26px, 0); }
   to { transform: translate(262px, 0); }
 `
+const strollFar = keyframes`
+  from { transform: translate(-216px, 0); }
+  to { transform: translate(452px, 0); }
+`
 
 /** 目を閉じた顔。ときどき重ねて、まばたきにする */
 export const blinkClass = (delay: number) => css`
@@ -53,10 +57,13 @@ export const floatClass = (delay: number) => css`
     animation: none;
   }
 `
-/** 見出しの絵（幅 260）を横切って歩く */
+/** 野原の絵で、猫が並ぶ所（幅 260）を横切って歩く。それより広い画面では、絵のはしからはしまで同じ速さで歩く */
 export const strollClass = css`
   transform: translate(30px, 0);
   animation: ${stroll} 44s steps(288) -9s infinite;
+  @media (min-width: 1041px) {
+    animation: ${strollFar} 102s steps(668) -38s infinite;
+  }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

@@ -1,6 +1,7 @@
 import { css } from 'hono/css'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import { HYPO_THRESHOLD, TARGET_RANGE } from '../../shared/readings/bands'
+import { smallButtonClass } from '../../shared/ui/buttons'
 import { Card } from '../../shared/ui/Card'
 import { PageHeader } from '../../shared/ui/PageHeader'
 import { MonthCalendarTable } from './MonthCalendarTable'
@@ -9,19 +10,6 @@ import type { DayRow, Figures } from './weeklySummary'
 const navClass = css`
   display: inline-flex;
   gap: 6px;
-`
-const stepClass = css`
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 14px;
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
 `
 const noteClass = css`
   margin: 8px 0 0;
@@ -51,10 +39,10 @@ export const MonthlySummaryPage = ({ month, weeks, rows, total, prevHref, nextHr
     <>
       <PageHeader title={t.monthlyTitle} subtitle={dictionary.dates.month(month)}>
         <nav class={navClass} aria-label={t.monthNav}>
-          <a href={prevHref} class={stepClass}>
+          <a href={prevHref} class={smallButtonClass}>
             {t.prevMonth}
           </a>
-          <a href={nextHref} class={stepClass}>
+          <a href={nextHref} class={smallButtonClass}>
             {t.nextMonth}
           </a>
         </nav>

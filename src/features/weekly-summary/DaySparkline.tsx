@@ -11,7 +11,7 @@ const FRAME: Frame = { width: 320, height: 60, top: 12, right: 2, bottom: 2, lef
 const HOUR_LINES = [6, 12, 18] as const
 const MARKS = [
   { key: 'mealTimes', color: 'var(--band-low)', label: 'meal' },
-  { key: 'insulinTimes', color: 'var(--accent)', label: 'insulin' },
+  { key: 'insulinTimes', color: 'var(--mark)', label: 'insulin' },
 ] as const
 
 type Props = { day: DayRow; yMax: number }

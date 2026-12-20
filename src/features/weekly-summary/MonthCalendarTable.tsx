@@ -27,7 +27,7 @@ const tableClass = css`
     vertical-align: top;
   }
   & td.out {
-    background: var(--bg);
+    background: var(--shade);
   }
   & .day {
     color: var(--muted);

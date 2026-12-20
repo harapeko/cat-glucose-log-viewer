@@ -1,19 +1,11 @@
 import { css, cx } from 'hono/css'
 import type { Child } from 'hono/jsx'
-import { PawMark } from '../cats/Pictures'
 
 const cardClass = css`
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
   min-width: 0;
   break-inside: avoid;
-  @media print {
-    padding: 8px 12px;
-  }
 `
-// 長い表や週ごとのグラフは、カード全体を次の紙に送らず中で改ページする。
+// 長い表や週ごとのグラフは、まとまり全体を次の紙に送らず中で改ページする。
 const splitClass = css`
   @media print {
     break-inside: auto;
@@ -21,23 +13,36 @@ const splitClass = css`
 `
 const headClass = css`
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 0 12px;
+  margin-bottom: 12px;
   @media print {
     margin-bottom: 4px;
   }
 `
-const titleRowClass = css`
-  display: flex;
-  align-items: center;
-  gap: 7px;
+/** 題の下に、草のふちと同じ形の線を引く */
+const titledClass = css`
+  padding-bottom: 12px;
+  background:
+    linear-gradient(var(--grass) 0 0) 0 100% / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--grass) 0 4px, transparent 4px 12px) 0 calc(100% - 4px) / 100% 4px no-repeat;
+  @media print {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+    background: none;
+  }
 `
 const titleClass = css`
   margin: 0;
-  font-size: 15px;
+  font-family: var(--title-font);
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.4;
+  @media print {
+    font-size: 14px;
+  }
 `
 const noteClass = css`
   color: var(--muted);
@@ -46,16 +51,12 @@ const noteClass = css`
 
 type Props = { title?: string; note?: Child; allowPageBreak?: boolean; children: Child }
 
+/** ページの中のひとまとまり。枠で囲まず、題と余白で分ける */
 export const Card = ({ title, note, allowPageBreak, children }: Props) => (
   <section class={allowPageBreak ? cx(cardClass, splitClass) : cardClass}>
     {(title || note) && (
-      <div class={headClass}>
-        {title && (
-          <div class={titleRowClass}>
-            <PawMark />
-            <h2 class={titleClass}>{title}</h2>
-          </div>
-        )}
+      <div class={title ? cx(headClass, titledClass) : headClass}>
+        {title && <h2 class={titleClass}>{title}</h2>}
         {note && <span class={noteClass}>{note}</span>}
       </div>
     )}

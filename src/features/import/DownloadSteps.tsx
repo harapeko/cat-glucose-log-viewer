@@ -6,7 +6,7 @@ import { LoginFigure, OpenFigure, SaveFigure } from './DownloadFigures'
 import { LIBREVIEW_URL } from './paths'
 
 const wrapClass = css`
-  margin-top: 16px;
+  margin-top: var(--section-gap);
 `
 const listClass = css`
   display: grid;

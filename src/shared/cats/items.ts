@@ -142,13 +142,3 @@ VVV
 .V.
 VVV
 `)
-
-/** 足あと */
-export const PAWPRINT = grid(`
-..D.D..
-D.D.D.D
-D.....D
-..DDD..
-.DDDDD.
-.DD.DD.
-`)

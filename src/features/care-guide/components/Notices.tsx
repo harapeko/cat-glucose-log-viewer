@@ -3,10 +3,9 @@ import { useDictionary } from '../../../shared/i18n/useDictionary'
 import { mutedClass } from './styles'
 
 const emergencyClass = css`
-  margin: 0 0 14px;
+  margin: 0 0 24px;
   padding: 10px 14px;
   border: 2px solid var(--band-hypo);
-  border-radius: var(--radius);
   background: #fbeaec;
   font-weight: 700;
 `

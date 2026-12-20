@@ -3,11 +3,10 @@ import { jsxRenderer } from 'hono/jsx-renderer'
 import { ABOUT_PATH } from '../../features/about/links'
 import { DemoNotice } from '../../features/demo/DemoNotice'
 import { PeekingCats } from '../cats/Banners'
-import { FaceIcon } from '../cats/Pictures'
 import type { Dictionary } from '../i18n/dictionary'
 import { Head } from './Head'
-import { Nav } from './Nav'
-import { BRAND_CAT, isEmergency, showsRecords } from './navItems'
+import { isEmergency, showsRecords } from './navItems'
+import { SiteHeader } from './SiteHeader'
 import { globalStyles } from './theme'
 import { ToMenu } from './ToMenu'
 
@@ -17,45 +16,13 @@ declare module 'hono' {
   }
 }
 
-const headerClass = css`
-  width: 100%;
-  display: grid;
-  gap: 10px;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 16px 20px 8px;
-  @media print {
-    max-width: none;
-    padding: 0 0 8px;
-  }
-`
-const brandClass = css`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-`
-const brandLinkClass = css`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  text-decoration: none;
-`
-const ownerClass = css`
-  color: var(--muted);
-  font-size: 14px;
-`
-// 短いページでも、板を画面のいちばん下に置く
+// 短いページでも、下の地面を画面のいちばん下に置く
 const mainClass = css`
   flex: 1;
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 8px 20px 24px;
+  padding: 16px 20px 32px;
   @media print {
     max-width: none;
     padding: 0;
@@ -69,8 +36,7 @@ const peekClass = css`
 `
 // 上のふちは、猫が手をかける所
 const floorClass = css`
-  border-top: 3px solid var(--wood-edge);
-  background: var(--wood);
+  background: var(--ground);
   @media print {
     border-top: 1px solid var(--line);
     background: none;
@@ -79,9 +45,9 @@ const floorClass = css`
 const footerClass = css`
   max-width: 1040px;
   margin: 0 auto;
-  padding: 14px 20px 32px;
+  padding: 20px 20px 32px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   & p {
     margin: 0;
   }
@@ -100,7 +66,7 @@ const footerClass = css`
  * CSS は hono/css が <style> に集めて書き、CSP で許すためにレスポンスごとの nonce を付ける
  */
 export const layout = jsxRenderer(({ children, title }, c) => {
-  const { lang, siteName, pageTitle, brand, ownerRecords, demo, footer, about }: Dictionary = c.var.dictionary
+  const { lang, siteName, pageTitle, footer, about }: Dictionary = c.var.dictionary
   const records = c.var.records
   return (
     <html lang={lang}>
@@ -108,20 +74,7 @@ export const layout = jsxRenderer(({ children, title }, c) => {
         <Style nonce={c.var.nonce} />
       </Head>
       <body class={globalStyles}>
-        <header class={headerClass}>
-          <div class={brandClass}>
-            <a href="/" class={cx(brandLinkClass, 'no-print')}>
-              <FaceIcon cat={BRAND_CAT} scale={2} />
-              {brand}
-            </a>
-            {records.kind === 'ok' && (
-              <span class={ownerClass}>{records.demo ? demo.badge : ownerRecords(records.owner)}</span>
-            )}
-          </div>
-          <div class="no-print">
-            <Nav currentPath={c.req.path} />
-          </div>
-        </header>
+        <SiteHeader path={c.req.path} records={records} />
         <main class={mainClass}>
           {records.kind === 'ok' && records.demo && showsRecords(c.req.path) && <DemoNotice />}
           {children}

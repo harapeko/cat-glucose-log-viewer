@@ -1,4 +1,4 @@
-import { css } from 'hono/css'
+import { css, cx } from 'hono/css'
 import { CARE_GUIDE } from '../../content/care-guide'
 import { Scene } from '../../shared/cats/Pictures'
 import { useDictionary } from '../../shared/i18n/useDictionary'
@@ -11,11 +11,11 @@ import { categoryHref, emergencyArticles, topicHref } from './navigation'
 const emergencyClass = css`
   padding: 14px 18px;
   border: 2px solid var(--band-hypo);
-  border-radius: var(--radius);
   background: #fbeaec;
   & h2 {
     margin: 0 0 6px;
-    font-size: 17px;
+    font-family: var(--title-font);
+    font-size: 18px;
     color: #8f2233;
   }
 `
@@ -29,7 +29,6 @@ const emergencyLinksClass = css`
   & a {
     display: inline-block;
     padding: 6px 14px;
-    border-radius: 999px;
     background: var(--band-hypo);
     color: #fff;
     font-weight: 700;
@@ -39,11 +38,15 @@ const emergencyLinksClass = css`
 const gridClass = css`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  gap: 28px;
 `
 const categoryTitleClass = css`
-  margin: 8px 0 4px;
-  font-size: 17px;
+  margin: 10px 0 4px;
+  font-family: var(--title-font);
+  font-size: 18px;
+`
+const summaryClass = css`
+  margin-bottom: 10px;
 `
 
 const EmergencyBox = () => {
@@ -74,11 +77,11 @@ export const GuideTopPage = () => {
         <div class={gridClass}>
           {CARE_GUIDE.map((category) => (
             <Card>
-              <Scene name={category.id} />
+              <Scene name={category.id} wide />
               <h2 class={categoryTitleClass}>
                 <a href={categoryHref(category)}>{category.title}</a>
               </h2>
-              <p class={mutedClass}>{category.summary}</p>
+              <p class={cx(mutedClass, summaryClass)}>{category.summary}</p>
               <ul class={listClass}>
                 {category.topics.map((topic) => (
                   <li>

@@ -15,11 +15,9 @@ const figureClass = css`
 /** 画面の枠 */
 const Figure = ({ children }: { children: Child }) => (
   <svg class={figureClass} viewBox="0 0 240 140" aria-hidden="true">
-    <rect x="1" y="1" width="238" height="138" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="2" />
-    <path d="M1 18V9a8 8 0 0 1 8-8h222a8 8 0 0 1 8 8v9z" fill="var(--line)" />
-    <circle cx="12" cy="10" r="3" fill="var(--surface)" />
-    <circle cx="22" cy="10" r="3" fill="var(--surface)" />
-    <circle cx="32" cy="10" r="3" fill="var(--surface)" />
+    <rect x="1" y="1" width="238" height="138" fill="var(--surface)" stroke="var(--outline)" stroke-width="2" />
+    <path d="M2 2h236v15H2z" fill="var(--grid)" />
+    <path d="M9 7h5v5H9zM18 7h5v5h-5zM27 7h5v5h-5z" fill="var(--muted)" />
     {children}
   </svg>
 )
@@ -29,7 +27,7 @@ type ButtonProps = { x: number; y: number; width: number; label: string }
 /** 押すボタン */
 const Button = ({ x, y, width, label }: ButtonProps) => (
   <>
-    <rect x={x} y={y} width={width} height="24" rx="5" fill="var(--accent)" />
+    <rect x={x} y={y} width={width} height="24" fill="var(--link)" />
     <text x={x + width / 2} y={y + 16} text-anchor="middle" font-size="11" font-weight="700" fill="var(--surface)">
       {label}
     </text>
@@ -55,8 +53,8 @@ export const LoginFigure = () => {
       <text x="120" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">
         {t.login.link}
       </text>
-      <rect x="60" y="54" width="120" height="14" rx="3" fill="var(--grid)" />
-      <rect x="60" y="74" width="120" height="14" rx="3" fill="var(--grid)" />
+      <rect x="60" y="54" width="120" height="14" fill="var(--grid)" />
+      <rect x="60" y="74" width="120" height="14" fill="var(--grid)" />
       <Button x={60} y={96} width={120} label={t.figure.login} />
       <Paw x={158} y={110} />
     </Figure>
@@ -85,9 +83,9 @@ export const SaveFigure = () => {
   const t = useDictionary().importCsv.download
   return (
     <Figure>
-      <rect x="22" y="34" width="196" height="34" rx="4" fill="var(--bg)" stroke="var(--line)" />
-      <rect x="32" y="44" width="14" height="14" rx="2" fill="var(--surface)" stroke="var(--muted)" />
-      <path d="M35 51l3 4 6-8" fill="none" stroke="var(--accent)" stroke-width="2.5" />
+      <rect x="22" y="34" width="196" height="34" fill="var(--shade)" stroke="var(--line)" />
+      <rect x="32" y="44" width="14" height="14" fill="var(--surface)" stroke="var(--muted)" />
+      <path d="M35 51l3 4 6-8" fill="none" stroke="var(--link)" stroke-width="2.5" />
       <text x="54" y="55" font-size="11" fill="var(--ink)">
         {t.figure.notRobot}
       </text>

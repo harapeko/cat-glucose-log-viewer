@@ -9,7 +9,7 @@ export const readableClass = css`
 `
 export const stackClass = css`
   display: grid;
-  gap: 14px;
+  gap: var(--section-gap);
   @media print {
     gap: 8px;
   }

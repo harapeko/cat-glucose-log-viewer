@@ -21,6 +21,7 @@
 - 元の CSV と置き換え待ちの CSV はタブのメモリだけに置く（`memoryCsvStore`）。日付を含むリンクの行き先もタブ内だけで扱う。再読み込みや別タブで復元しない
 - CSP は `src/shared/http/csp.ts` の1か所に書き、置き場所の `_headers`（ビルドで作る）と Hono のレスポンスの両方に付ける。表示画面では `connect-src` と `form-action` を両方とも `'none'` にする。`'unsafe-inline'` は使わない
 - CSS は `hono/css` で書く。外枠の `<style>` にはレスポンスごとに作る nonce を付け、CSP の `style-src` でそれだけを許す。`style` 属性は CSP で止まるので使わない（クラスにする）
+- 部品の見た目は猫のドット絵にそろえる。角丸・ぼかした影・枠で囲んだカードを使わない。押せる所は `--dot-edge` の縁（`src/shared/ui/buttons.ts`）、まとまりは題の下の草の線（`Card.tsx`）で示す
 - 猫のドット絵は `src/shared/cats/` の文字の絵から SVG を描く（画像ファイルは CSP で読めない）。飾りなので `aria-hidden` と `no-print` を付け、グラフと表の中には置かない。ケアガイドの緊急時の対応のページでは、見出しとページの下に出さない。ページごとの猫は `navItems.ts` で決め、README の表と合わせる
 - DEMO の記録は `src/shared/libre/demoCsv.ts` の計算だけで作る。実際の記録を使わない。DEMO 中は、生成者の名前の所（印刷にも出る）と、記録を扱う画面の上に、作り物だと必ず出す。自分の CSV を読み込んであるときは、DEMO で置き換えない
 - 型は3つに分けて調べる: `tsconfig.json`（Bun・テスト・アプリ）、`tsconfig.sw.json`（Service Worker）、`tsconfig.page.json`（登録と各タブの表示用スクリプト）

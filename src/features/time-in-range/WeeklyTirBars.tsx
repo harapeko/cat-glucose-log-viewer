@@ -27,7 +27,6 @@ const barClass = css`
   display: block;
   width: 100%;
   height: 20px;
-  border-radius: 4px;
   background: var(--grid);
   overflow: hidden;
   @media print {
@@ -102,7 +101,7 @@ export const WeeklyTirBars = ({ weeks }: Props) => {
         {order.map((step) => (
           <li>
             <svg class={swatchClass} aria-hidden="true">
-              <rect width="100%" height="100%" rx="2" fill={stepColor(step)} />
+              <rect width="100%" height="100%" fill={stepColor(step)} />
             </svg>
             {stepLabel(step, dictionary)}
           </li>

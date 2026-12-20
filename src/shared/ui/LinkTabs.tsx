@@ -2,21 +2,29 @@ import { css, cx } from 'hono/css'
 
 const groupClass = css`
   display: inline-flex;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--line);
+  margin: 2px;
+  background: var(--surface);
+  box-shadow: var(--dot-edge);
 `
 const tabClass = css`
   padding: 4px 12px;
-  border-radius: 8px;
   color: var(--ink);
   text-decoration: none;
   font-size: 14px;
+  & + & {
+    border-left: 2px solid var(--outline);
+  }
+  &:hover {
+    background: var(--notice);
+  }
 `
 const activeClass = css`
-  background: var(--surface);
+  background: var(--outline);
+  color: var(--surface);
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  &:hover {
+    background: var(--outline);
+  }
 `
 
 type Props<T extends number> = {

@@ -6,7 +6,7 @@ import { PageHeader } from '../../shared/ui/PageHeader'
 
 const stackClass = css`
   display: grid;
-  gap: 14px;
+  gap: var(--section-gap);
   max-width: 760px;
   @media print {
     gap: 8px;

@@ -25,7 +25,7 @@ import { SummaryStats } from './SummaryStats'
 const gridClass = css`
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
-  gap: 14px;
+  gap: var(--section-gap);
   @media screen and (max-width: 720px) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -36,7 +36,7 @@ const wideClass = css`
 const columnClass = css`
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: var(--section-gap);
   @media screen and (max-width: 720px) {
     display: contents;
   }

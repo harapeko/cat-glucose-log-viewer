@@ -6,16 +6,20 @@ import { activeHref, NAV_GROUPS } from './navItems'
 const navClass = css`
   --nav-line: 1.6;
   display: grid;
-  gap: 4px;
+  gap: 6px;
 `
 /** 記録を見るページと分ける、ケアと読み込みの行 */
 const othersClass = css`
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 6px 20px;
   margin-top: 2px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  border-top: 2px solid var(--surface);
+  /* 右に猫が座る幅では、線を猫の手前で止める（HeaderScene） */
+  @media (min-width: 1001px) {
+    margin-right: 310px;
+  }
 `
 const groupClass = css`
   display: flex;
@@ -28,35 +32,32 @@ const groupLabelClass = css`
   /* 項目が2行になっても、1行目の項目と高さをそろえる */
   padding: 5px 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: calc(14px * var(--nav-line));
-  letter-spacing: 0.04em;
 `
 const rowLabelClass = css`
-  width: 46px;
+  width: 48px;
 `
 const itemsClass = css`
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px 2px;
 `
 const linkClass = css`
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 5px 6px;
-  border-radius: 999px;
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
   font-size: 14px;
   line-height: var(--nav-line);
   &:hover {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--surface);
   }
   /* スマホでは、ナビの行が増えて本文が下がらないよう、今のページの猫だけを出す */
   @media (max-width: 640px) {
-    padding: 5px 10px;
+    padding: 5px 8px;
     &:not([aria-current]) svg {
       display: none;
     }
@@ -70,12 +71,8 @@ const linkClass = css`
   }
 `
 const activeClass = css`
-  background: var(--accent);
-  color: #fff;
-  &:hover {
-    background: var(--accent);
-    color: #fff;
-  }
+  background: var(--surface);
+  box-shadow: var(--dot-edge);
 `
 
 type Group = (typeof NAV_GROUPS)[number]
