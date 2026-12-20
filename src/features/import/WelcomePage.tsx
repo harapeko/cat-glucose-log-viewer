@@ -3,6 +3,7 @@ import type { Records } from '../../shared/store/records'
 import { EnglishNote } from '../about/EnglishNote'
 import { DownloadSteps } from './DownloadSteps'
 import { ImportCard } from './ImportCard'
+import { InputExamples } from './InputExamples'
 
 /** 記録がないときのトップ。ページを移らなくても、ここで CSV を選んで読み込める */
 export const WelcomePage = ({ records }: { records: Records['kind'] }) => {
@@ -17,6 +18,7 @@ export const WelcomePage = ({ records }: { records: Records['kind'] }) => {
         <EnglishNote words={t.about.english} />
       </ImportCard>
       <DownloadSteps />
+      <InputExamples />
     </>
   )
 }

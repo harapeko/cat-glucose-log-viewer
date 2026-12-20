@@ -8,6 +8,7 @@ import { EmptyState } from '../../shared/ui/EmptyState'
 import { PageHeader } from '../../shared/ui/PageHeader'
 import { PeriodTabs } from '../../shared/ui/PeriodTabs'
 import type { StartDate } from '../../shared/ui/StartDateForm'
+import { EXAMPLES_PATH } from '../import/paths'
 import { HistoryTable } from './HistoryTable'
 
 const daysClass = css`
@@ -73,7 +74,12 @@ export const HistoryPage = ({ period, days, averageOf, hrefFor, startDate }: Pro
       <PageHeader title={t.title} subtitle={periodLabel(period, dictionary)}>
         <PeriodTabs current={period.option} hrefFor={hrefFor} startDate={startDate} />
       </PageHeader>
-      <p class={sourceClass}>{t.source(NEAREST_AUTO_MINUTES)}</p>
+      <p class={sourceClass}>
+        {t.source(NEAREST_AUTO_MINUTES)}{' '}
+        <a class="no-print" href={EXAMPLES_PATH}>
+          {dictionary.importCsv.examples.title}
+        </a>
+      </p>
       {days.length === 0 ? (
         <Card>
           <EmptyState>{dictionary.daily.noRecordsPeriod}</EmptyState>

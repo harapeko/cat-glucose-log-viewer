@@ -1,4 +1,4 @@
-import { css } from 'hono/css'
+import { css, cx } from 'hono/css'
 import { periodLabel } from '../../shared/http/periodQuery'
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import type { Period, PeriodDays } from '../../shared/readings/period'
@@ -7,6 +7,7 @@ import { EmptyState } from '../../shared/ui/EmptyState'
 import { PageHeader } from '../../shared/ui/PageHeader'
 import { PeriodTabs } from '../../shared/ui/PeriodTabs'
 import type { StartDate } from '../../shared/ui/StartDateForm'
+import { EXAMPLES_PATH } from '../import/paths'
 import { BEFORE_MINUTES, type DoseDay, EVENING_FROM, LOWEST_FROM_MINUTES, MEAL_LOOKBACK_MINUTES } from './doseLog'
 import { DoseLogTable } from './DoseLogTable'
 
@@ -47,6 +48,9 @@ export const DoseLogPage = ({ period, days, hrefFor, startDate }: Props) => {
             beforeMinutes: BEFORE_MINUTES,
             unit: dictionary.glucoseUnit,
           })}
+        </p>
+        <p class={cx(noteClass, 'no-print')}>
+          <a href={EXAMPLES_PATH}>{dictionary.importCsv.examples.title}</a>
         </p>
       </Card>
     </>

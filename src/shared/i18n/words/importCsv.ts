@@ -37,4 +37,12 @@ export type ImportCsvWords = {
     figureNote: string
     figure: { login: string; download: string; notRobot: string; save: string }
   }
+  /** リブレのアプリでの入力例（使う人が決めた文言）。rows は head の順に、入力するもの・入力例・このサイトでの表示 */
+  examples: {
+    title: string
+    lead: string
+    head: readonly string[]
+    rows: readonly (readonly string[])[]
+    notes: readonly string[]
+  }
 }

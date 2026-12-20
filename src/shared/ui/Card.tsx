@@ -49,14 +49,25 @@ const noteClass = css`
   font-size: 13px;
 `
 
-type Props = { title?: string; note?: Child; allowPageBreak?: boolean; children: Child }
+type Props = {
+  title?: string
+  /** 題の id（ほかのページからここへ移るリンクの行き先） */
+  titleId?: string
+  note?: Child
+  allowPageBreak?: boolean
+  children: Child
+}
 
 /** ページの中のひとまとまり。枠で囲まず、題と余白で分ける */
-export const Card = ({ title, note, allowPageBreak, children }: Props) => (
+export const Card = ({ title, titleId, note, allowPageBreak, children }: Props) => (
   <section class={allowPageBreak ? cx(cardClass, splitClass) : cardClass}>
     {(title || note) && (
       <div class={title ? cx(headClass, titledClass) : headClass}>
-        {title && <h2 class={titleClass}>{title}</h2>}
+        {title && (
+          <h2 id={titleId} class={titleClass}>
+            {title}
+          </h2>
+        )}
         {note && <span class={noteClass}>{note}</span>}
       </div>
     )}

@@ -36,6 +36,18 @@ test('ケアガイドの出典リンクは、記録を保ったまま同じペ�
   await expect(page.getByRole('heading', { name: 'ダッシュボード' })).toBeVisible()
 })
 
+test('投与と食事の記録から、記録を保ったままリブレのアプリでの入力例へ移動する', async ({ page }) => {
+  await importCsv(page)
+  await page.locator('nav a[href="/doses"]').click()
+  await page.getByRole('link', { name: '食事・インスリンの入力例' }).click()
+  await expect(page).toHaveURL('/import#examples')
+  const heading = page.getByRole('heading', { name: '食事・インスリンの入力例' })
+  await expect(heading).toBeInViewport()
+  await expect(heading).toBeFocused()
+  await page.locator('nav a[href="/"]').click()
+  await expect(page.getByRole('heading', { name: 'ダッシュボード' })).toBeVisible()
+})
+
 test('前の日を別タブで開いても、日付と記録は元のタブだけに残る', async ({ page, context }) => {
   await importCsv(page)
   await page.locator('nav a[href="/daily"]').click()

@@ -84,7 +84,8 @@ describe('CSV を読み込む画面', () => {
   it('読めない理由は20件まで出し、残りは数だけ書く', async () => {
     const rows = Array.from({ length: 25 }, (_, i) => auto(`2026-04-10 07:${String(i).padStart(2, '0')}`, 'x'))
     const html = await (await createApp({ store: memoryCsvStore() }).request(post(withFile(csv(...rows))))).text()
-    expect(html.match(/<li>/g)).toHaveLength(20)
+    const alert = /<div class="[^"]+" role="alert">.*?<\/div>/.exec(html)?.[0] ?? ''
+    expect(alert.match(/<li>/g)).toHaveLength(20)
     expect(html).toContain('<li>22行目: 血糖値「x」を数として読めません。</li>')
     expect(html).toContain('<p>ほか 5 件</p>')
   })
