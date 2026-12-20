@@ -148,6 +148,16 @@ export const SCENES: Readonly<Record<string, Child>> = {
       <Boxed cat="hachiware" x={122} y={53} />
     </>
   ),
+  gitHub: (
+    <>
+      <Sleeping cat="saba" x={8} y={63} />
+      <Sitting cat="chatora" x={37} y={55} />
+      <Board x={54} y={37} width={42} height={27} />
+      <Sitting cat="cream" x={97} y={55} smile />
+      <Item rows={HEART} x={103} y={50} />
+      <Boxed cat="hachiware" x={122} y={53} />
+    </>
+  ),
   curve: (
     <>
       <Item rows={YARN} x={13} y={65} />

@@ -1,9 +1,10 @@
 // リンクを貼ったときの画像と、検索結果に出るアイコンを描き、src/first-page/images/ に PNG で置く。
+// GitHub のリポジトリに出す画像（.github/social-preview.png）も描く。これは GitHub の設定画面で、手で入れ直す。
 // 題・猫の絵・色を変えたときだけ、手元で走らせる（bun run images）。文字は Mac に入っているフォントで描くので、ビルドでは作らない
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 import { Hono } from 'hono'
-import { css, Style } from 'hono/css'
+import { css, cx, Style } from 'hono/css'
 import type { Child } from 'hono/jsx'
 import { searchArticles } from '../src/features/care-guide/navigation'
 import { articleImage, ICON, SITE_IMAGE } from '../src/first-page/images'
@@ -12,7 +13,8 @@ import { ja } from '../src/shared/i18n/ja'
 import { globalStyles } from '../src/shared/layout/theme'
 import { LAND, Landscape, SCENES } from './images/Scenes'
 
-const OUT = join(import.meta.dir, '../src/first-page/images')
+const ROOT = join(import.meta.dir, '..')
+const sitePath = (name: string) => `src/first-page/images/${name}.png`
 const bodyClass = css`
   width: ${SITE_IMAGE.width}px;
   height: ${SITE_IMAGE.height}px;
@@ -38,16 +40,32 @@ const bodyClass = css`
   }
 `
 
-const EyeCatch = ({ name, title, line }: { name: string; title: string; line: string }) => (
+/** GitHub のトピックのページは、PC の幅で上下を 87px ずつ切る。残る帯に収まるよう、題を1行にして絵を上げる */
+const gitHubClass = css`
+  & p {
+    margin-top: 104px;
+    font-size: 62px;
+  }
+  & p + p {
+    margin-top: 8px;
+  }
+`
+const GITHUB_LIFT = 7
+
+type EyeCatchProps = { name: string; title: string; line: string; gitHub?: boolean }
+
+const EyeCatch = ({ name, title, line, gitHub = false }: EyeCatchProps) => (
   <html lang="ja">
     <head>
       <Style />
     </head>
     <body class={globalStyles}>
-      <div class={bodyClass}>
+      <div class={gitHub ? cx(bodyClass, gitHubClass) : bodyClass}>
         <svg viewBox={`0 0 ${LAND.width} ${LAND.height}`} shape-rendering="crispEdges">
-          <Landscape />
-          {SCENES[name]}
+          <g transform={`translate(0 ${gitHub ? -GITHUB_LIFT : 0})`}>
+            <Landscape />
+            {SCENES[name]}
+          </g>
         </svg>
         <p>{title}</p>
         <p>{line}</p>
@@ -74,18 +92,24 @@ const Icon = () => (
 const browser = await chromium.launch()
 // 動きを減らす設定にして、しっぽとまばたきを止める
 const page = await browser.newPage({ reducedMotion: 'reduce' })
-const shoot = async (name: string, width: number, height: number, picture: Child) => {
+const shoot = async (path: string, width: number, height: number, picture: Child) => {
   await page.setViewportSize({ width, height })
   // hono/css の CSS は、Hono のレスポンスとして描いたときに <style> に入る
   const app = new Hono().get('/', (c) => c.html(<>{picture}</>))
   await page.setContent(await (await app.request('/')).text())
-  await page.screenshot({ path: join(OUT, `${name}.png`) })
+  await page.screenshot({ path: join(ROOT, path) })
 }
 const shootEyeCatch = (name: string, title: string, line: string) =>
-  shoot(name, SITE_IMAGE.width, SITE_IMAGE.height, <EyeCatch name={name} title={title} line={line} />)
+  shoot(sitePath(name), SITE_IMAGE.width, SITE_IMAGE.height, <EyeCatch name={name} title={title} line={line} />)
 
-await shoot(ICON.name, ICON.size, ICON.size, <Icon />)
+await shoot(sitePath(ICON.name), ICON.size, ICON.size, <Icon />)
 await shootEyeCatch(SITE_IMAGE.name, ja.brand.replace('ログ', '\nログ'), ja.firstPage.title)
 for (const { article } of searchArticles())
   await shootEyeCatch(articleImage(article).name, article.title, ja.careGuide.searchName)
+await shoot(
+  '.github/social-preview.png',
+  SITE_IMAGE.width,
+  SITE_IMAGE.height,
+  <EyeCatch name="gitHub" title={ja.brand} line={ja.firstPage.title} gitHub />,
+)
 await browser.close()
