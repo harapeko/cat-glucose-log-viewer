@@ -1,3 +1,6 @@
+/** 単位の文字（11px の mg/dL）の幅。左の余白が狭いグラフで、外にはみ出さないようにする */
+const UNIT_WIDTH = 38
+
 type Props = {
   /** 線を引く値の一覧 */
   values: number[]
@@ -21,7 +24,13 @@ export const ValueGrid = ({ values, y, x0, x1, unit }: Props) => (
       </g>
     ))}
     {unit && (
-      <text x={x0 - 8} y={y(values.at(-1) ?? 0) - 12} text-anchor="end" font-size="11" fill="var(--muted)">
+      <text
+        x={Math.max(x0 - 8, UNIT_WIDTH)}
+        y={y(values.at(-1) ?? 0) - 12}
+        text-anchor="end"
+        font-size="11"
+        fill="var(--muted)"
+      >
         {unit}
       </text>
     )}

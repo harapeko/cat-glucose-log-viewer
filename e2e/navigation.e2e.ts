@@ -77,7 +77,7 @@ test('スマホ幅でダッシュボードの開始日を日内グラフへ引�
   await page.locator('main a[href="/daily?view=period"]').click()
   await expect(page).toHaveURL('/daily')
   await expect(page.getByText(period, { exact: false }).first()).toBeVisible()
-  await expect(page.locator('main svg[role="img"]')).toHaveCount(7)
+  await expect(page.locator('main svg[role="img"]:visible')).toHaveCount(7)
   expect(requests).toEqual([])
 })
 

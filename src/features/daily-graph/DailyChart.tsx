@@ -1,7 +1,17 @@
 import { BAND_COLORS } from '../../shared/charts/bandColor'
+import { ByWidth } from '../../shared/charts/ByWidth'
 import { ChartSvg } from '../../shared/charts/ChartSvg'
 import { GUIDE_LABEL_MARGIN, GuideBands } from '../../shared/charts/GuideBands'
-import { ceilTo, type Frame, innerBox, linearScale, MINUTES_PER_DAY, ticks } from '../../shared/charts/scale'
+import {
+  ceilTo,
+  type Frame,
+  innerBox,
+  linearScale,
+  MINUTES_PER_DAY,
+  NARROW_TICK_HOURS,
+  NARROW_WIDTH,
+  ticks,
+} from '../../shared/charts/scale'
 import { MAX_GAP_MINUTES, splitByGap } from '../../shared/charts/segments'
 import { TimeAxis } from '../../shared/charts/TimeAxis'
 import { ValueGrid } from '../../shared/charts/ValueGrid'
@@ -22,6 +32,12 @@ const FRAMES = {
   standard: { width: 760, height: 330, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 46 },
   large: { width: 760, height: 460, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 46 },
 } as const satisfies Record<string, Frame>
+type Size = keyof typeof FRAMES
+// スマホの幅。左の余白は3けたの目盛りが入る分だけにする
+const NARROW_FRAMES: Record<Size, Frame> = {
+  standard: { width: NARROW_WIDTH, height: 270, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 34 },
+  large: { width: NARROW_WIDTH, height: 330, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 34 },
+}
 const VALUE_STEP = 50
 // 変動範囲の上限 300 の上に少し余白を残す
 const MIN_Y_MAX = 350
@@ -32,7 +48,7 @@ type Props = {
   /** 表示する範囲の記録（自動記録とスキャン。span を渡すなら、その24時間の2日分。渡さないなら1日分。どちらも時間の順） */
   readings: readonly Reading[]
   /** large は日内グラフのページ用。ダッシュボードは standard */
-  size?: keyof typeof FRAMES
+  size?: Size
   /** 表示する24時間。書かなければ記録の日の 0時〜24時 */
   span?: DayWindow
   /** 同じ範囲の値のない記録（インスリン・食事・メモ）。時刻に印を描く */
@@ -49,14 +65,14 @@ export const DailyChart = (props: Props) => {
   return props.readings.length === 0 ? (
     <EmptyState>{props.span && props.span.start !== 0 ? t.noRecordsWindow : t.noRecordsDay}</EmptyState>
   ) : (
-    <ChartBody {...props} />
+    <ByWidth wide={<ChartBody {...props} />} narrow={<ChartBody {...props} narrow />} />
   )
 }
 
 /** 記録が1件以上あるときのグラフ */
-const ChartBody = ({ readings, size = 'standard', span, notes = [] }: Props) => {
+const ChartBody = ({ readings, size = 'standard', span, notes = [], narrow = false }: Props & { narrow?: boolean }) => {
   const dictionary = useDictionary()
-  const frame = FRAMES[size]
+  const frame = (narrow ? NARROW_FRAMES : FRAMES)[size]
   const { x0, x1, y0, y1 } = innerBox(frame)
   const values = readings.map((r) => r.value)
   const yMax = Math.max(MIN_Y_MAX, ceilTo(Math.max(...values), VALUE_STEP))
@@ -75,7 +91,7 @@ const ChartBody = ({ readings, size = 'standard', span, notes = [] }: Props) => 
     <ChartSvg frame={frame} label={dictionary.daily.title}>
       <GuideBands y={y} x0={x0} x1={x1} />
       <ValueGrid values={ticks(VALUE_STEP, yMax, VALUE_STEP)} y={y} x0={x0} x1={x1} unit={dictionary.glucoseUnit} />
-      <TimeAxis x={x} y={y0} startHour={range.start} />
+      <TimeAxis x={x} y={y0} startHour={range.start} {...(narrow ? { everyHours: NARROW_TICK_HOURS } : {})} />
       {midnight !== null && <MidnightMarker x={x(midnight)} y0={y0} y1={y1} date={addDays(range.date, 1)} />}
 
       <NoteMarks notes={notes} xOf={(n) => x(minutesOf(n))} y0={y0} y1={y1} range={range} />

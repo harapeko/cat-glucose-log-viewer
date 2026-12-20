@@ -43,7 +43,7 @@ test('各ページを A4 で印刷すると決めた枚数に収まり、ナビ�
   // 日内パターンは、期間全体のグラフと数値を1枚目に収め、週ごとのグラフは2枚目から
   await openLink(page, '/pattern?days=14')
   // 3週分の図と注記が2枚目に収まり、週の見出しだけの紙を作らない。
-  await expect(page.locator('[data-weekly-patterns] svg[role="img"]')).toHaveCount(3)
+  await expect(page.locator('[data-weekly-patterns] svg[role="img"]:visible')).toHaveCount(3)
   expect(await pdfPageCount(page)).toBe(2)
   await page.locator('[data-weekly-patterns]').evaluate((el) => el.remove())
   expect(await pdfPageCount(page)).toBe(1)

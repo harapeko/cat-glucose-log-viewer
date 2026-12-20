@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openLink } from './support/navigation'
-import { FORTNIGHT } from './support/records'
+import { FORTNIGHT, importCsv } from './support/records'
 
 // A4 縦から左右の余白各 10 mm を引いた印刷幅を CSS px に換算。
 const A4_WIDTH = 718
@@ -25,7 +25,7 @@ test('日本語名の CSV を読み、日付を選び、表を印刷幅で表示
   expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth')).toBe(true)
 
   await openLink(page, '/daily?view=period&days=7')
-  await expect(page.locator('main svg[role="img"]')).toHaveCount(7)
+  await expect(page.locator('main svg[role="img"]:visible')).toHaveCount(7)
   await expect(page.locator('body > header nav')).toBeVisible()
   await page.emulateMedia({ media: 'print' })
   await page.setViewportSize({ width: A4_WIDTH, height: 1047 })
@@ -46,7 +46,7 @@ test('日本語名の CSV を読み、日付を選び、表を印刷幅で表示
   await expect(weekly).toHaveCSS('break-before', 'page')
   await expect(weekly.locator('li').first()).toHaveCSS('break-inside', 'avoid')
   // 全期間の1枚と、4月1〜14日にかかる3週分。どれも同じ縮尺で印刷する。
-  const graphs = page.locator('main svg[role="img"]')
+  const graphs = page.locator('main svg[role="img"]:visible')
   await expect(graphs).toHaveCount(4)
   const widths = await graphs.evaluateAll((items) => items.map((el) => el.getBoundingClientRect().width))
   expect(Math.min(...widths)).toBeGreaterThan(0)
@@ -56,4 +56,26 @@ test('日本語名の CSV を読み、日付を選び、表を印刷幅で表示
   await page.reload()
   await expect(page.getByText('まだ記録がありません')).toBeVisible()
   await expect(owner).toHaveCount(0)
+})
+
+test('グラフは、狭い幅ではスマホの形だけ、広い幅と印刷では広い形だけを見せる', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await importCsv(page)
+  for (const path of ['/', '/daily', '/pattern']) {
+    await page.emulateMedia({ media: 'screen' })
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openLink(page, path)
+    const wide = page.locator('[data-chart="wide"] svg').first()
+    const narrow = page.locator('[data-chart="narrow"] svg').first()
+    await expect(narrow, path).toBeVisible()
+    await expect(wide, path).toBeHidden()
+    // 印刷は、紙の幅が狭くても広い形のまま
+    await page.emulateMedia({ media: 'print' })
+    await expect(wide, path).toBeVisible()
+    await expect(narrow, path).toBeHidden()
+    await page.emulateMedia({ media: 'screen' })
+    await page.setViewportSize({ width: 1100, height: 844 })
+    await expect(wide, path).toBeVisible()
+    await expect(narrow, path).toBeHidden()
+  }
 })

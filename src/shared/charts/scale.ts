@@ -24,6 +24,11 @@ export type Frame = {
   left: number
 }
 
+/** スマホの幅で見せるグラフ（ByWidth の narrow）の座標の幅。iPhone の本文の幅（約 350px）に近くし、文字をほぼそのままの大きさで出す */
+export const NARROW_WIDTH = 360
+/** 同じく、時刻の目盛りの間隔（時間）。3時間ごとだと、時刻の文字が隣とくっつく */
+export const NARROW_TICK_HOURS = 6
+
 export const innerBox = (f: Frame) => ({
   x0: f.left,
   x1: f.width - f.right,

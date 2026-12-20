@@ -22,6 +22,10 @@ const get = async (path: string, store = memoryCsvStore(TEXT)) => {
   return { res, html: await res.text() }
 }
 
+/** グラフは、広い画面の形とスマホの形の2つを描く（ByWidth）。その片方だけを取り出す */
+const chartOf = (html: string, shape: 'wide' | 'narrow') =>
+  new RegExp(`data-chart="${shape}">(<svg .*?</svg>)`).exec(html)?.[1] ?? ''
+
 describe('トップ', () => {
   it('血糖値の記録があれば、ダッシュボードを出す', async () => {
     const { res, html } = await get('/')
@@ -75,19 +79,21 @@ describe('日内グラフ（1日）', () => {
   it('線は自動の記録だけで引き、3時間を超えてあいた所で区切る（スキャンの値は線に入れない）', async () => {
     const { html } = await get('/daily?date=2026-04-10')
     // 07:00・07:15 / 12:00 / 21:00。スキャンの 08:00 を入れると、最初の線が3点になる
-    const lines = [...html.matchAll(/<polyline points="([^"]*)"/g)].map((m) => (m[1] ?? '').split(' ').length)
-    expect(lines).toEqual([2, 1, 1])
+    for (const shape of ['wide', 'narrow'] as const) {
+      const lines = [...chartOf(html, shape).matchAll(/<polyline points="([^"]*)"/g)]
+      expect(lines.map((m) => (m[1] ?? '').split(' ').length)).toEqual([2, 1, 1])
+    }
   })
 
   it('最高がスキャンの値なら、その場所に点を置き、説明に時刻と値を書く', async () => {
     const { html } = await get('/daily?date=2026-04-10')
-    expect(html.match(/data-scan-extreme/g)).toHaveLength(1)
+    expect(chartOf(html, 'wide').match(/data-scan-extreme/g)).toHaveLength(1)
     expect(html).toContain('<title>08:00  340 mg/dL（スキャン）</title>')
   })
 
   it('インスリン・食事・メモを付けた時刻に印を置き、内容を説明に書く', async () => {
     const { html } = await get('/daily?date=2026-04-10')
-    expect(html.match(/data-note-mark/g)).toHaveLength(1)
+    expect(chartOf(html, 'wide').match(/data-note-mark/g)).toHaveLength(1)
     expect(html).toContain('<title>08:00  食事30g／缶詰</title>')
   })
 

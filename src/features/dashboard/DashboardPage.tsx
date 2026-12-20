@@ -107,7 +107,7 @@ export const DashboardPage = (props: Props) => {
           </div>
           <div class={orderClass(3)}>
             <Card title={t.slotTitle} note={t.slotNote}>
-              <SlotBarChart slots={slots} compact />
+              <SlotBarChart slots={slots} />
             </Card>
           </div>
         </div>
