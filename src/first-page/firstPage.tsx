@@ -3,6 +3,7 @@
 // Service Worker を使わない検索エンジンや、開けないブラウザには、ここに書いたサイトの説明だけが届く。
 import { CHECKED_ON } from '../content/care-guide/sources'
 import { EnglishNote } from '../features/about/EnglishNote'
+import { searchArticles } from '../features/care-guide/navigation'
 import { LIBREVIEW_URL } from '../features/import/paths'
 import type { Dictionary } from '../shared/i18n/dictionary'
 import { CANNOT_OPEN_ID, SITE_URL } from './paths'
@@ -49,6 +50,20 @@ const Pages = ({ words }: { words: Dictionary['firstPage']['pages'] }) => (
   </>
 )
 
+/** 検索から開ける記事へのリンク。検索ロボットが記事を見つけられるようにする */
+const ArticleLinks = ({ title }: { title: string }) => (
+  <>
+    <h2>{title}</h2>
+    <ul>
+      {searchArticles().map(({ href, article }) => (
+        <li>
+          <a href={href}>{article.title}</a>
+        </li>
+      ))}
+    </ul>
+  </>
+)
+
 /** 「このサイトについて」のうち、最初のページにも出すもの */
 const AboutSections = ({ dictionary }: { dictionary: Dictionary }) =>
   dictionary.about.sections
@@ -80,6 +95,7 @@ export const renderFirstPage = (dictionary: Dictionary): Promise<string> => {
         <p>{firstPage.limits}</p>
         <Download words={importCsv.download} />
         <Pages words={firstPage.pages} />
+        <ArticleLinks title={firstPage.articles} />
         <AboutSections dictionary={dictionary} />
         <hr />
         <p>{footer}</p>

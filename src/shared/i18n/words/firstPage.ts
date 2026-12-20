@@ -10,4 +10,6 @@ export type FirstPageWords = {
   limits: string
   /** 見られるページの名前と内容（README の表と同じ） */
   pages: { title: string; items: readonly { name: string; text: string }[] }
+  /** 検索から開ける記事へのリンクの見出し */
+  articles: string
 }

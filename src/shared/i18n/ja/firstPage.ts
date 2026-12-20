@@ -24,4 +24,5 @@ export const firstPage: Dictionary['firstPage'] = {
       { name: 'ケアガイド', text: '糖尿病の猫のお世話について、作者が調べてまとめたもの' },
     ],
   },
+  articles: 'ケアガイドの記事',
 }

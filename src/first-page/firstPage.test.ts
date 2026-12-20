@@ -47,9 +47,12 @@ describe('renderFirstPage（最初のページ）', () => {
     }
   })
 
-  it('ケアガイドは名前だけを載せ、記事の文章は載せない', async () => {
+  it('ケアガイドは、検索から開ける3つの記事へのリンクだけを載せ、記事の文章は載せない', async () => {
     const html = await renderFirstPage(ja)
-    expect(html.match(/ケアガイド/g)).toHaveLength(1)
+    expect(html).toContain(
+      '<h2>ケアガイドの記事</h2><ul><li><a href="/care/daily/glucose/libre">FreeStyle リブレ</a></li><li><a href="/care/daily/glucose/curve">血糖曲線の見方</a></li><li><a href="/care/vet/visit-info/glucose">診察で見せる血糖値の記録</a></li></ul>',
+    )
+    expect(html.match(/href="\/care/g)).toHaveLength(3)
     expect(html).not.toContain('mg/dL')
   })
 

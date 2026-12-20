@@ -12,8 +12,10 @@ test('Service Worker を使えないときは、記事の静的なページを�
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())
   })
-  const response = await page.goto(PATH)
-  expect(response?.status()).toBe(200)
+  // 最初のページのリンクから記事へ進める
+  await page.goto('/')
+  await page.getByRole('link', { name: '血糖曲線の見方' }).click()
+  await expect(page).toHaveURL(PATH)
   await expect(page).toHaveTitle('血糖曲線の見方 | 猫の糖尿病のケアガイド | ねこ血糖ログビューア')
   await expect(page.getByRole('heading', { name: '血糖曲線の見方', level: 1 })).toBeVisible()
   await expect(page.getByText(SIGNS)).toBeVisible()
