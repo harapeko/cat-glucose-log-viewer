@@ -1,5 +1,5 @@
 import { ChartSvg } from '../../shared/charts/ChartSvg'
-import { GuideBands } from '../../shared/charts/GuideBands'
+import { GUIDE_LABEL_MARGIN, GuideBands } from '../../shared/charts/GuideBands'
 import { ceilTo, type Frame, innerBox, linearScale, MINUTES_PER_DAY, ticks } from '../../shared/charts/scale'
 import { TimeAxis } from '../../shared/charts/TimeAxis'
 import { ValueGrid } from '../../shared/charts/ValueGrid'
@@ -12,8 +12,8 @@ import { type FilledHour, type HourStat, type Quantiles, runsOf } from './hourly
 // standard: 下の余白に、時刻の目盛りと、食事・インスリンの2段を置く
 // week: 週ごとに並べるグラフ。食事・インスリンの段だけを省き、グラフの部分の高さ（縦軸の縮尺）は standard と同じにする
 const FRAMES = {
-  standard: { width: 760, height: 400, top: 24, right: 14, bottom: 84, left: 64 },
-  week: { width: 760, height: 342, top: 24, right: 14, bottom: 26, left: 64 },
+  standard: { width: 760, height: 400, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 84, left: 64 },
+  week: { width: 760, height: 342, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 26, left: 64 },
 } as const satisfies Record<string, Frame>
 const VALUE_STEP = 50
 // 変動範囲の上限 300 の上に少し余白を残す（日内グラフと同じ）

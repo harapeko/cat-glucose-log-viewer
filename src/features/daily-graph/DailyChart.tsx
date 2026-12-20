@@ -1,6 +1,6 @@
 import { BAND_COLORS } from '../../shared/charts/bandColor'
 import { ChartSvg } from '../../shared/charts/ChartSvg'
-import { GuideBands } from '../../shared/charts/GuideBands'
+import { GUIDE_LABEL_MARGIN, GuideBands } from '../../shared/charts/GuideBands'
 import { ceilTo, type Frame, innerBox, linearScale, MINUTES_PER_DAY, ticks } from '../../shared/charts/scale'
 import { MAX_GAP_MINUTES, splitByGap } from '../../shared/charts/segments'
 import { TimeAxis } from '../../shared/charts/TimeAxis'
@@ -19,12 +19,14 @@ import { type DayWindow, midnightIn, offsetInWindow } from './window'
 
 // 幅は同じで、高さだけを変える（文字の大きさは変わらない）
 const FRAMES = {
-  standard: { width: 760, height: 330, top: 24, right: 14, bottom: 30, left: 46 },
-  large: { width: 760, height: 460, top: 24, right: 14, bottom: 30, left: 46 },
+  standard: { width: 760, height: 330, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 46 },
+  large: { width: 760, height: 460, top: 24, right: GUIDE_LABEL_MARGIN, bottom: 30, left: 46 },
 } as const satisfies Record<string, Frame>
 const VALUE_STEP = 50
 // 変動範囲の上限 300 の上に少し余白を残す
 const MIN_Y_MAX = 350
+/** 最高値・最低値の数字（13px の太字で3けた）の幅の半分 */
+const VALUE_HALF_WIDTH = 14
 
 type Props = {
   /** 表示する範囲の記録（自動記録とスキャン。span を渡すなら、その24時間の2日分。渡さないなら1日分。どちらも時間の順） */
@@ -93,10 +95,16 @@ const ChartBody = ({ readings, size = 'standard', span, notes = [] }: Props) => 
         const above = r === highest
         return (
           <text
-            x={p.cx}
+            // 端の時刻でも、グラフの外にある目盛りや「60 低血糖」と重ならない所に書く
+            x={Math.min(Math.max(p.cx, x0 + VALUE_HALF_WIDTH), x1 - VALUE_HALF_WIDTH)}
             y={above ? p.cy - 12 : p.cy + 22}
             text-anchor="middle"
             font-size="13"
+            // 数字の後ろを通る線（低血糖の破線や記録の時刻の点線）を、数字のまわりだけ背景の色で隠す
+            stroke="var(--surface)"
+            stroke-width="4"
+            stroke-linejoin="round"
+            paint-order="stroke"
             font-weight="700"
             fill="var(--ink)"
           >
