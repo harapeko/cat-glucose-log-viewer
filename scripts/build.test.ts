@@ -15,8 +15,18 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・登録のスクリプト・Service Worker と、ヘッダーの設定だけで、どれも直下に置く', async () => {
-    expect((await readdir(outdir)).toSorted()).toEqual(['_headers', 'index.html', 'register.js', 'sw.js'])
+  it('置くのは最初のページ・記録の見方の3記事・登録のスクリプト・Service Worker と、ヘッダーの設定だけ', async () => {
+    const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
+    const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
+    expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
+      '_headers',
+      'care/daily/glucose/curve.html',
+      'care/daily/glucose/libre.html',
+      'care/vet/visit-info/glucose.html',
+      'index.html',
+      'register.js',
+      'sw.js',
+    ])
   })
 
   it('ヘッダーの設定（_headers）は、どの URL にも CSP を付ける', async () => {

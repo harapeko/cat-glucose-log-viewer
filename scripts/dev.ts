@@ -8,11 +8,12 @@ import { build } from './build'
 const ROOT = join(import.meta.dir, '..')
 const HEADERS = { 'Cache-Control': 'no-store', ...STATIC_HEADERS }
 
-/** outdir の中のファイルを返す。なければ（/ のようにフォルダを指すときも）最初のページを返す */
+/** outdir の中のファイルか、.html を足したファイルを返す。なければ（/ のようにフォルダを指すときも）最初のページを返す */
 export const serveFile = async (outdir: string, pathname: string): Promise<Response> => {
   const file = Bun.file(join(outdir, pathname))
   if (await file.exists()) return new Response(file, { headers: HEADERS })
-  return new Response(Bun.file(join(outdir, 'index.html')), {
+  const page = Bun.file(join(outdir, `${pathname}.html`))
+  return new Response((await page.exists()) ? page : Bun.file(join(outdir, 'index.html')), {
     headers: { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8' },
   })
 }

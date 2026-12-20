@@ -11,6 +11,7 @@ describe('serveFile（開発サーバーの返し方）', () => {
     outdir = await mkdtemp(join(tmpdir(), 'cat-glucose-log-viewer-dev-'))
     await Bun.write(join(outdir, 'index.html'), '<p>first</p>')
     await Bun.write(join(outdir, 'sw.js'), 'self')
+    await Bun.write(join(outdir, 'care/daily/libre.html'), '<p>article</p>')
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
@@ -24,13 +25,23 @@ describe('serveFile（開発サーバーの返し方）', () => {
     expect(res.headers.get('x-content-type-options')).toBe('nosniff')
   })
 
-  it.each(['/', '/daily/2026-11-05', '/no-such-file.js'])('%s には最初のページを返す', async (pathname) => {
-    const res = await serveFile(outdir, pathname)
-    expect(await res.text()).toBe('<p>first</p>')
+  it('.html を付けない URL に、そのページのファイルを返す（Cloudflare と同じ）', async () => {
+    const res = await serveFile(outdir, '/care/daily/libre')
+    expect(await res.text()).toBe('<p>article</p>')
     expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8')
-    expect(res.headers.get('cache-control')).toBe('no-store')
     expect(res.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
-    expect(res.headers.get('referrer-policy')).toBe('no-referrer')
-    expect(res.headers.get('x-content-type-options')).toBe('nosniff')
   })
+
+  it.each(['/', '/care/daily', '/daily/2026-11-05', '/no-such-file.js'])(
+    '%s には最初のページを返す',
+    async (pathname) => {
+      const res = await serveFile(outdir, pathname)
+      expect(await res.text()).toBe('<p>first</p>')
+      expect(res.headers.get('content-type')).toBe('text/html; charset=utf-8')
+      expect(res.headers.get('cache-control')).toBe('no-store')
+      expect(res.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
+      expect(res.headers.get('referrer-policy')).toBe('no-referrer')
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff')
+    },
+  )
 })

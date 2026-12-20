@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { HYPOGLYCEMIA_SIGNS } from '../signs'
 
 export const beforeVisitTopic: Topic = {
   slug: 'before-visit',
@@ -58,19 +59,35 @@ export const visitInfoTopic: Topic = {
   articles: [
     {
       slug: 'glucose',
-      title: '血糖値の推移',
-      conclusion: f('血糖値は1回の値ではなく、数日〜2週間の流れで判断します。', 'aaha:faq'),
+      title: '診察で見せる血糖値の記録',
+      onSearchPage: true,
+      signs: HYPOGLYCEMIA_SIGNS,
+      conclusion: f(
+        '血糖値は1回の値ではなく、数日〜2週間の流れで判断します。ただし、低い値が出たときは、1回でも動物病院に相談します。',
+        'aaha:faq',
+        'icc:monitoring',
+      ),
       know: [
         f(
           'リブレのデータは 2〜3 日分でも役に立ち、従来の血糖曲線より多くの情報が得られるとされています。',
           'aaha:s11',
           'aaha:s7',
         ),
-        f('病院で測る血糖曲線は、日常のモニタリングには勧められていません。', 'aaha:s13'),
+        f(
+          'AAHA は、猫のふだんの確認の方法として、病院で測る血糖曲線を勧めていません。診察が要らないという意味ではなく、落ち着いたあとも 6〜12 か月ごとの診察を勧めています。',
+          'aaha:s7',
+          'aaha:s13',
+        ),
+        f(
+          '血糖値といっしょに、症状と体重の変化も伝えます。治療がうまくいっているかは、まず症状と体重で見るとされています。',
+          'aaha:s13',
+          'aaha:faq',
+        ),
       ],
       care: [
         'このサイトでは、選んだ期間の流れをダッシュボード・日内パターン・週別サマリで見られます。紙にするときは、それぞれのページを印刷します。',
       ],
+      askVet: ['どの期間の記録を見せるとよいか', '低い値や高い値が出たとき、いつ連絡するか'],
       links: [
         { href: '/', label: 'ダッシュボードを開く' },
         { href: '/pattern', label: '日内パターンを開く' },

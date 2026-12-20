@@ -7,7 +7,7 @@ import { CitationList } from './components/CitationList'
 import { GuideTable } from './components/GuideTable'
 import { LineList, LineText } from './components/LineText'
 import { AppLinks, RelatedLinks } from './components/LinkList'
-import { EmergencyNotice, GeneralNotice } from './components/Notices'
+import { EmergencyNotice, GeneralNotice, SignsNotice } from './components/Notices'
 import { OptionalList } from './components/OptionalList'
 import { PrevNext } from './components/PrevNext'
 import { paragraphClass, readableClass, stackClass } from './components/styles'
@@ -47,6 +47,7 @@ export const ArticlePage = ({ category, topic, article }: Props) => {
       />
       <PageHeader title={article.title} subtitle={`${category.title} › ${topic.title}`} />
       {article.emergency && <EmergencyNotice />}
+      {article.signs && <SignsNotice line={article.signs} citations={citations} />}
       <div class={stackClass}>
         <Conclusion article={article} citations={citations} />
         <Card title={t.know}>

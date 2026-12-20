@@ -1,11 +1,12 @@
-// サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・登録のスクリプト（register.js）・Service Worker（sw.js）。
-// それと、置き場所（Cloudflare）がその3つに付けるヘッダーの設定（_headers）
+// サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事のページ（care/…）・
+// 登録のスクリプト（register.js）・Service Worker（sw.js）。それと、置き場所（Cloudflare）がそれらに付けるヘッダーの設定（_headers）
 import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { createApp } from '../src/app'
-import { allGuideHrefs, GUIDE_ROOT } from '../src/features/care-guide/navigation'
+import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-guide/navigation'
 import { memoryCsvStore } from '../src/shared/store/csvStore'
 import { renderFirstPage } from '../src/first-page/firstPage'
+import { renderSearchPage } from '../src/first-page/searchPage'
 import { STATIC_HEADERS } from '../src/shared/http/csp'
 import { ja } from '../src/shared/i18n/ja'
 
@@ -47,6 +48,9 @@ export const build = async (outdir: string): Promise<void> => {
   })
   // 最初のページの文言は日本語の辞書から作る（画面の辞書を選ぶのは createApp）
   await Bun.write(join(outdir, 'index.html'), await renderFirstPage(ja))
+  // 置き場所は、.html を付けない URL にこのファイルを返す
+  for (const place of searchArticles())
+    await Bun.write(join(outdir, `${place.href}.html`), await renderSearchPage(ja, place))
   await Bun.write(join(outdir, '_headers'), HEADERS_FILE)
 }
 

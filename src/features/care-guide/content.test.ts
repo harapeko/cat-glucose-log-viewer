@@ -8,7 +8,7 @@ import type { Article, Line, Ref, Source } from './model'
 
 const articles: Article[] = CARE_GUIDE.flatMap((c) => c.topics.flatMap((t) => t.articles))
 const sources = SOURCES as Record<string, Source>
-const linesOf = (a: Article): Line[] => [a.conclusion, ...a.know, ...(a.care ?? [])]
+const linesOf = (a: Article): Line[] => [...(a.signs ? [a.signs] : []), a.conclusion, ...a.know, ...(a.care ?? [])]
 const textOf = (line: Line) => (typeof line === 'string' ? line : line.text)
 const refsOf = (a: Article): Ref[] => [
   ...linesOf(a).flatMap((line) => (typeof line === 'string' ? [] : line.refs)),

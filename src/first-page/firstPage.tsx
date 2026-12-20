@@ -1,12 +1,12 @@
-// 最初のページ（index.html）。置き場所はどの URL にもこれを返す。
+// 最初のページ（index.html）。置き場所は、ファイルのないどの URL にもこれを返す。
 // Service Worker を登録して同じ URL を開き直し、画面はタブの中で Hono が描く。
 // Service Worker を使わない検索エンジンや、開けないブラウザには、ここに書いたサイトの説明だけが届く。
 import { CHECKED_ON } from '../content/care-guide/sources'
 import { EnglishNote } from '../features/about/EnglishNote'
 import { LIBREVIEW_URL } from '../features/import/paths'
 import type { Dictionary } from '../shared/i18n/dictionary'
-import { Head } from '../shared/layout/Head'
-import { CANNOT_OPEN_ID, REGISTER_PATH, SITE_URL } from './paths'
+import { CANNOT_OPEN_ID, SITE_URL } from './paths'
+import { renderStaticPage } from './StaticPage'
 
 /** 開けないブラウザに見せる文。検索ロボットにも見えうるので、検索結果の抜き書きには使わせない */
 const CannotOpen = ({ text }: { text: string }) => (
@@ -63,17 +63,16 @@ const AboutSections = ({ dictionary }: { dictionary: Dictionary }) =>
     ))
 
 /** 最初のページの HTML。ビルドのときに辞書から作る */
-export const renderFirstPage = async (dictionary: Dictionary): Promise<string> => {
-  const { lang, brand, pageTitle, firstPage, cannotOpen, footer, about, importCsv } = dictionary
-  const page = (
-    <html lang={lang}>
-      <Head title={pageTitle(firstPage.title, brand)}>
-        <meta name="description" content={firstPage.description} />
-        {/* どの URL でも同じページが返るので、検索には正式な URL としてトップを伝える */}
-        <link rel="canonical" href={SITE_URL} />
-        <script src={REGISTER_PATH} defer />
-      </Head>
-      <body>
+export const renderFirstPage = (dictionary: Dictionary): Promise<string> => {
+  const { brand, firstPage, cannotOpen, footer, about, importCsv } = dictionary
+  return renderStaticPage({
+    dictionary,
+    title: firstPage.title,
+    description: firstPage.description,
+    // ファイルのないどの URL でも同じページが返るので、検索には正式な URL としてトップを伝える
+    url: SITE_URL,
+    children: (
+      <>
         <h1>{brand}</h1>
         <CannotOpen text={cannotOpen} />
         <p>{firstPage.description}</p>
@@ -85,8 +84,7 @@ export const renderFirstPage = async (dictionary: Dictionary): Promise<string> =
         <hr />
         <p>{footer}</p>
         <EnglishNote words={about.english} />
-      </body>
-    </html>
-  )
-  return `<!DOCTYPE html>${await page.toString()}`
+      </>
+    ),
+  })
 }

@@ -17,7 +17,7 @@
 - 画面の文言はコードに直接書かず、`src/shared/i18n/` の辞書から引く。今は日本語（`ja.ts`）だけで、言語を足すときは同じ形の辞書を1つ足す
 - 画面は Hono の JSX で描き、`src/app.tsx` の `createApp` で組み立てる。テストでは `app.request` で描いた HTML の文字列を確かめる（JSX の型は属性名のつづり間違いを見つけない）
 - Hono 5 は ESM で使う。Service Worker には `@hono/service-worker` の `handle(app, {})` を使い、404 を通信に回さない
-- 置くのは静的ファイルだけ（最初のページ・`register.js`・`sw.js`）。置き場所（Cloudflare。設定は `wrangler.jsonc`）はどの URL にも最初のページを返し、最初のページはサイトの説明（検索エンジンと開けないブラウザに届く文）を置き、Service Worker を登録して同じ URL を開き直す。ケアガイドの文章は置かない。Service Worker（`src/sw/`）は外枠と表示用スクリプトを返す。画面は各タブの Hono が描く（`src/page/viewer.ts`）。フォームを通信に回さない
+- 置くのは静的ファイルだけ（最初のページ・検索から開ける記事のページ・`register.js`・`sw.js`）。置き場所（Cloudflare。設定は `wrangler.jsonc`）は、ファイルのないどの URL にも最初のページを返し、最初のページはサイトの説明（検索エンジンと開けないブラウザに届く文）を置き、Service Worker を登録して同じ URL を開き直す。最初のページにケアガイドの文章は置かない。検索から開ける記事のページ（`src/first-page/searchPage.tsx`）は、`onSearchPage` を付けた記録の見方の3記事だけで、画面と同じ文のデータから作る。ほかの記事を足す前に使う人に確かめる。Service Worker（`src/sw/`）は外枠と表示用スクリプトを返す。画面は各タブの Hono が描く（`src/page/viewer.ts`）。フォームを通信に回さない
 - 元の CSV と置き換え待ちの CSV はタブのメモリだけに置く（`memoryCsvStore`）。日付を含むリンクの行き先もタブ内だけで扱う。再読み込みや別タブで復元しない
 - CSP は `src/shared/http/csp.ts` の1か所に書き、置き場所の `_headers`（ビルドで作る）と Hono のレスポンスの両方に付ける。表示画面では `connect-src` と `form-action` を両方とも `'none'` にする。`'unsafe-inline'` は使わない
 - CSS は `hono/css` で書く。外枠の `<style>` にはレスポンスごとに作る nonce を付け、CSP の `style-src` でそれだけを許す。`style` 属性は CSP で止まるので使わない（クラスにする）
