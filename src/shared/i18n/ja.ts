@@ -6,6 +6,7 @@ import { careGuide } from './ja/careGuide'
 import { dashboard } from './ja/dashboard'
 import { dates } from './ja/dates'
 import { doses } from './ja/doses'
+import { firstPage } from './ja/firstPage'
 import { importCsv } from './ja/importCsv'
 import { pattern, summary, tir } from './ja/review'
 
@@ -52,11 +53,7 @@ export const ja: Dictionary = {
   glucoseUnit: 'mg/dL',
   guidelineSource: '2026年 AAHA ガイドライン（インスリン治療中の猫）',
   lowValueNote: (below, hypo) => `${below}未満は色と印で示す（▽ ${hypo}〜${below - 1}、▼ ${hypo}未満）`,
-  firstPage: {
-    description:
-      'LibreView からダウンロードした CSV を読み込み、糖尿病の猫の血糖値の記録を個人で見返すためのビューアです。ブラウザの中だけで動き、記録の中身を外部へ送ることはありません。',
-    pages: '日内グラフ、日内パターン、週別・月別サマリ、投与と食事の記録などを見られます。',
-  },
+  firstPage,
   cannotOpen: 'このブラウザでは開けません。JavaScript を有効にするか、ほかのブラウザでお試しください。',
   range: {
     atLeast: (n) => `${n}以上`,

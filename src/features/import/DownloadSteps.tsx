@@ -55,7 +55,10 @@ export const DownloadSteps = () => {
             <SaveFigure />
           </li>
         </ol>
-        <p class={noteClass}>{t.note}</p>
+        <p class={noteClass}>
+          {t.asIs}
+          {t.figureNote}
+        </p>
       </Card>
     </div>
   )

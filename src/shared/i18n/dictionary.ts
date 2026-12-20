@@ -7,6 +7,7 @@ import type { CareGuideWords } from './words/careGuide'
 import type { DailyWords, HistoryWords } from './words/daily'
 import type { DashboardWords } from './words/dashboard'
 import type { DosesWords } from './words/doses'
+import type { FirstPageWords } from './words/firstPage'
 import type { ImportCsvWords } from './words/importCsv'
 import type { PatternWords, SummaryWords, TirWords } from './words/review'
 
@@ -65,13 +66,8 @@ export type Dictionary = {
   guidelineSource: string
   /** 低めの値の印の説明。below は目安の下限、hypo は低血糖の境目 */
   lowValueNote: (below: number, hypo: number) => string
-  /** 最初のページに出すサイトの説明（使う人が決めた文言） */
-  firstPage: {
-    /** README の日本語の最初の文と同じ。検索結果に出る説明にも使う */
-    description: string
-    /** 見られるページ */
-    pages: string
-  }
+  /** 最初のページ */
+  firstPage: FirstPageWords
   /** 最初のページで、Service Worker を使えないとき（JavaScript が切ってあるときも）の文 */
   cannotOpen: string
   /** 血糖値の範囲の書き方。数（mg/dL）は辞書に書かず、bands.ts の目安から渡す */

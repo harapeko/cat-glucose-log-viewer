@@ -2,28 +2,55 @@ import { describe, expect, it } from 'bun:test'
 import { ja } from '../shared/i18n/ja'
 import { renderFirstPage } from './firstPage'
 
+const DESCRIPTION =
+  'FreeStyle リブレで測った、糖尿病の猫の血糖値の記録を、個人で見返すためのビューアです。LibreView からダウンロードした CSV を読み込むと、グラフや表で見られます。ブラウザの中だけで動き、記録の中身を外部へ送ることはありません。'
+
 // Hono の JSX の型は属性名のつづり間違いを見つけないので、描いた HTML の文字列で確かめる
 describe('renderFirstPage（最初のページ）', () => {
   it('登録のスクリプトを / から始まる URL で読む（深い URL で開いても読める）', async () => {
     const html = await renderFirstPage(ja)
     expect(html.startsWith('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"/>')).toBe(true)
-    expect(html).toContain('<title>ねこ血糖ログビューア（cat-glucose-log-viewer）</title>')
     expect(html).toContain('<script src="/register.js" defer=""></script></head>')
   })
 
-  it('検索エンジンと開けないブラウザに届くよう、決めた説明・いちばん下の文・英語の一文を置く', async () => {
+  it('検索結果に出る題と説明に、決めた文を使う', async () => {
     const html = await renderFirstPage(ja)
-    const description =
-      'LibreView からダウンロードした CSV を読み込み、糖尿病の猫の血糖値の記録を個人で見返すためのビューアです。ブラウザの中だけで動き、記録の中身を外部へ送ることはありません。'
-    expect(html).toContain(`<meta name="description" content="${description}"/>`)
+    expect(html).toContain('<title>糖尿病の猫のリブレの記録をグラフで見返す | ねこ血糖ログビューア</title>')
+    expect(html).toContain(`<meta name="description" content="${DESCRIPTION}"/>`)
+  })
+
+  it('検索エンジンと開けないブラウザに届くよう、使いかた・公開した理由・決めた文を置く', async () => {
+    const html = await renderFirstPage(ja)
+    expect(html).toContain('<body><h1>ねこ血糖ログビューア</h1>')
+    expect(html).toContain(`<p>${DESCRIPTION}</p><p>このサイトへの登録やログインは要りません。`)
     expect(html).toContain(
-      `<body><h1>ねこ血糖ログビューア</h1><p>${description}</p><p>日内グラフ、日内パターン、週別・月別サマリ、投与と食事の記録などを見られます。</p>`,
+      '<h2>CSV のダウンロードのしかた</h2><ol><li><a href="https://www.libreview.com/">LibreView</a> にログインします。</li>',
+    )
+    expect(html).toContain('<p>表計算ソフトなどで保存し直さず、そのまま読み込んでください。</p>')
+    expect(html).toContain('<h2>公開した理由</h2><p>作者が使っているリブレでは、')
+    expect(html).toContain(
+      '<h2>商標</h2><p>FreeStyle リブレ・LibreView は Abbott の商標です。このサイトは Abbott とは関係ありません。</p>',
     )
     expect(html).toContain(
       '<p>作者が自分の猫の記録を見返すために作ったものを公開しています。医療機器ではなく、病気の診断・治療・予防を目的としたものではありません。治療についての判断は、かかりつけの獣医師にご相談ください。</p>',
     )
     expect(html).toContain('<p lang="en">This site currently reads Japanese LibreView CSV exports only.')
-    expect(await Bun.file('README.md').text()).toContain(description)
+  })
+
+  it('README と同じ説明と、同じページの一覧を載せる', async () => {
+    const html = await renderFirstPage(ja)
+    const readme = await Bun.file('README.md').text()
+    expect(readme).toContain(DESCRIPTION)
+    for (const { name, text } of ja.firstPage.pages.items) {
+      expect(html).toContain(`<li>${name}: ${text}</li>`)
+      expect(readme).toMatch(new RegExp(`\\| ${name} +\\| ${text} +\\|`))
+    }
+  })
+
+  it('ケアガイドは名前だけを載せ、記事の文章は載せない', async () => {
+    const html = await renderFirstPage(ja)
+    expect(html.match(/ケアガイド/g)).toHaveLength(1)
+    expect(html).not.toContain('mg/dL')
   })
 
   it('正式な URL は、置き場所の設定と同じドメインのトップにする', async () => {
@@ -32,10 +59,11 @@ describe('renderFirstPage（最初のページ）', () => {
     expect(html).toContain(`<link rel="canonical" href="https://${domain}/"/>`)
   })
 
-  it('開けないときの文は、隠しておく所と、JavaScript が切ってあるときの所の2か所に置く', async () => {
+  it('開けないときの文は、隠しておく所と、JavaScript が切ってあるときの所の2か所に置き、検索結果の抜き書きに使わせない', async () => {
     const html = await renderFirstPage(ja)
     const sentence = 'このブラウザでは開けません。JavaScript を有効にするか、ほかのブラウザでお試しください。'
-    expect(html).toContain(`<p id="cannot-open" hidden="">${sentence}</p>`)
-    expect(html).toContain(`<noscript><p>${sentence}</p></noscript>`)
+    expect(html).toContain(
+      `<div data-nosnippet="true"><p id="cannot-open" hidden="">${sentence}</p><noscript><p>${sentence}</p></noscript></div>`,
+    )
   })
 })

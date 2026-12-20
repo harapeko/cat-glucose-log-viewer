@@ -25,7 +25,7 @@ test('Service Worker を使えないときは、どの URL でもサイトの説
   await page.addInitScript("navigator.serviceWorker.register = () => Promise.reject(new Error('unavailable'))")
   await page.goto('/care/daily/emergency/hypoglycemia')
   await expect(page.getByRole('heading', { name: 'ねこ血糖ログビューア' })).toBeVisible()
-  await expect(page.getByText('糖尿病の猫の血糖値の記録を個人で見返すためのビューアです。')).toBeVisible()
+  await expect(page.getByText('糖尿病の猫の血糖値の記録を、個人で見返すためのビューアです。')).toBeVisible()
   await expect(page.getByText('このブラウザでは開けません。')).toBeVisible()
   await expect(page.getByText('低血糖')).toHaveCount(0)
 })

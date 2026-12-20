@@ -32,7 +32,9 @@ export type ImportCsvWords = {
     login: { link: string; after: string }
     open: string
     save: string
-    note: string
+    /** 最後の注意。figureNote は図を出す画面だけで、asIs に続けて出す */
+    asIs: string
+    figureNote: string
     figure: { login: string; download: string; notRobot: string; save: string }
   }
 }
