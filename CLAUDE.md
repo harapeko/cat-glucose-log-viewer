@@ -17,9 +17,10 @@
 - 画面の文言はコードに直接書かず、`src/shared/i18n/` の辞書から引く。今は日本語（`ja.ts`）だけで、言語を足すときは同じ形の辞書を1つ足す
 - 画面は Hono の JSX で描き、`src/app.tsx` の `createApp` で組み立てる。テストでは `app.request` で描いた HTML の文字列を確かめる（JSX の型は属性名のつづり間違いを見つけない）
 - Hono 5 は ESM で使う。Service Worker には `@hono/service-worker` の `handle(app, {})` を使い、404 を通信に回さない
-- 置くのは静的ファイルだけ（最初のページ・検索から開ける記事のページ・`register.js`・`sw.js`）。置き場所（Cloudflare。設定は `wrangler.jsonc`）は、ファイルのないどの URL にも最初のページを返し、最初のページはサイトの説明（検索エンジンと開けないブラウザに届く文）を置き、Service Worker を登録して同じ URL を開き直す。最初のページにケアガイドの文章は置かない。検索から開ける記事のページ（`src/first-page/searchPage.tsx`）は、`onSearchPage` を付けた記録の見方の3記事だけで、画面と同じ文のデータから作る。ほかの記事を足す前に使う人に確かめる。Service Worker（`src/sw/`）は外枠と表示用スクリプトを返す。画面は各タブの Hono が描く（`src/page/viewer.ts`）。フォームを通信に回さない
+- 置くのは静的ファイルだけ（最初のページ・検索から開ける記事のページ・`images/`・`register.js`・`sw.js`）。置き場所（Cloudflare。設定は `wrangler.jsonc`）は、ファイルのないどの URL にも最初のページを返し、最初のページはサイトの説明（検索エンジンと開けないブラウザに届く文）を置き、Service Worker を登録して同じ URL を開き直す。最初のページにケアガイドの文章は置かない。検索から開ける記事のページ（`src/first-page/searchPage.tsx`）は、`onSearchPage` を付けた記録の見方の3記事だけで、画面と同じ文のデータから作る。ほかの記事を足す前に使う人に確かめる。Service Worker（`src/sw/`）は外枠と表示用スクリプトを返す。画面は各タブの Hono が描く（`src/page/viewer.ts`）。フォームを通信に回さない
+- `images/` は、リンクを貼ったときの画像（サイトと、検索から開ける記事ごと）と検索結果に出るアイコンだけで、画面には出さない。絵は `scripts/images/Scenes.tsx` にあり、サイトの名前・題・記事の題を変えたら `bun run images` で描き直す。検索エンジンに伝えるデータ（`src/first-page/structuredData.ts`）には、評価や確かめていない日付を入れない
 - 元の CSV と置き換え待ちの CSV はタブのメモリだけに置く（`memoryCsvStore`）。日付を含むリンクの行き先もタブ内だけで扱う。再読み込みや別タブで復元しない
-- CSP は `src/shared/http/csp.ts` の1か所に書き、置き場所の `_headers`（ビルドで作る）と Hono のレスポンスの両方に付ける。表示画面では `connect-src` と `form-action` を両方とも `'none'` にする。`'unsafe-inline'` は使わない
+- CSP は `src/shared/http/csp.ts` の1か所に書き、置き場所の `_headers`（ビルドで作る）と Hono のレスポンスの両方に付ける。表示画面では `connect-src` と `form-action` を両方とも `'none'` にし、画像も許さない（`img-src 'self'` は、記録を置かない静的なページにだけ付ける）。`'unsafe-inline'` は使わない
 - CSS は `hono/css` で書く。外枠の `<style>` にはレスポンスごとに作る nonce を付け、CSP の `style-src` でそれだけを許す。`style` 属性は CSP で止まるので使わない（クラスにする）
 - 部品の見た目は猫のドット絵にそろえる。角丸・ぼかした影・枠で囲んだカードを使わない。押せる所は `--dot-edge` の縁（`src/shared/ui/buttons.ts`）、まとまりは題の下の草の線（`Card.tsx`）で示す
 - 猫のドット絵は `src/shared/cats/` の文字の絵から SVG を描く（画像ファイルは CSP で読めない）。飾りなので `aria-hidden` と `no-print` を付け、グラフと表の中には置かない。ケアガイドの緊急時の対応のページでは、見出しとページの下に出さない。ページごとの猫は `navItems.ts` で決め、README の表と合わせる
@@ -41,6 +42,7 @@
 - `bun run format`: 整形する
 - `bun test`: テストだけ走らせる
 - `bun run build`: `dist/` にサイトを作る
+- `bun run images`: `src/first-page/images/` の PNG を描き直す（Playwright の Chromium と、Mac のフォントを使う）
 - `bun run dev`: 開発サーバー（http://localhost:3100/）。`src` を書き換えると作り直す。作り直した直後は前の画面が出て、その裏で Service Worker が入れ替わり（数秒かかることがある）、そのあとの再読み込みから新しい画面になる（DevTools の Application → Service Workers の「Update on reload」を使うと、1回目から切り替わる）
 - `bun run e2e`: Chromium で、Service Worker を通したサイトを確かめる（Playwright。開発サーバーを 3200 で動かす）。テストのファイルは `e2e/*.e2e.ts`（`*.spec.ts` にすると `bun test` が拾う）
 - `bun run e2e:compat` は CSV・日付操作・印刷・再読み込みを Chromium、WebKit、iPhone・Android 相当で確認。初回は `bunx playwright install chromium webkit`。WebKit の印刷は CSS の表示までで、A4 の PDF と改ページは `check:full` の Chromium で確認する

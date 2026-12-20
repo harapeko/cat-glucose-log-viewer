@@ -1,0 +1,86 @@
+// リンクを貼ったときの画像と、検索結果に出るアイコンを描き、src/first-page/images/ に PNG で置く。
+// 題・猫の絵・色を変えたときだけ、手元で走らせる（bun run images）。文字は Mac に入っているフォントで描くので、ビルドでは作らない
+import { join } from 'node:path'
+import { chromium } from '@playwright/test'
+import { Hono } from 'hono'
+import { css, Style } from 'hono/css'
+import type { Child } from 'hono/jsx'
+import { searchArticles } from '../src/features/care-guide/navigation'
+import { articleImage, ICON, SITE_IMAGE } from '../src/first-page/images'
+import { Face } from '../src/shared/cats/Cat'
+import { ja } from '../src/shared/i18n/ja'
+import { globalStyles } from '../src/shared/layout/theme'
+import { LAND, Landscape, SCENES } from './images/Scenes'
+
+const OUT = join(import.meta.dir, '../src/first-page/images')
+const bodyClass = css`
+  width: ${SITE_IMAGE.width}px;
+  height: ${SITE_IMAGE.height}px;
+  background: var(--sky);
+  text-align: center;
+  & svg {
+    position: absolute;
+    inset: 0;
+  }
+  & p {
+    position: relative;
+    margin: 58px 0 0;
+    font: 700 84px/1.2 var(--title-font);
+  }
+  & p + p {
+    margin: 18px 0 0;
+    font-size: 40px;
+  }
+`
+
+const EyeCatch = ({ name, title, line }: { name: string; title: string; line: string }) => (
+  <html lang="ja">
+    <head>
+      <Style />
+    </head>
+    <body class={globalStyles}>
+      <div class={bodyClass}>
+        <svg viewBox={`0 0 ${LAND.width} ${LAND.height}`} shape-rendering="crispEdges">
+          <Landscape />
+          {SCENES[name]}
+        </svg>
+        <p>{title}</p>
+        <p>{line}</p>
+      </div>
+    </body>
+  </html>
+)
+
+/** 顔（14×11）を、16ドットの四角のまん中に置く。タブの大きさ（16px）では1ドットが1px になる */
+const Icon = () => (
+  <html lang="ja">
+    <head>
+      <Style />
+    </head>
+    <body class={globalStyles}>
+      <svg width={ICON.size} height={ICON.size} viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width={16} height={16} fill="var(--sky)" />
+        <Face cat="chatora" x={1} y={3} />
+      </svg>
+    </body>
+  </html>
+)
+
+const browser = await chromium.launch()
+// 動きを減らす設定にして、しっぽとまばたきを止める
+const page = await browser.newPage({ reducedMotion: 'reduce' })
+const shoot = async (name: string, width: number, height: number, picture: Child) => {
+  await page.setViewportSize({ width, height })
+  // hono/css の CSS は、Hono のレスポンスとして描いたときに <style> に入る
+  const app = new Hono().get('/', (c) => c.html(<>{picture}</>))
+  await page.setContent(await (await app.request('/')).text())
+  await page.screenshot({ path: join(OUT, `${name}.png`) })
+}
+const shootEyeCatch = (name: string, title: string, line: string) =>
+  shoot(name, SITE_IMAGE.width, SITE_IMAGE.height, <EyeCatch name={name} title={title} line={line} />)
+
+await shoot(ICON.name, ICON.size, ICON.size, <Icon />)
+await shootEyeCatch(SITE_IMAGE.name, ja.brand, ja.firstPage.title)
+for (const { article } of searchArticles())
+  await shootEyeCatch(articleImage(article).name, article.title, `${ja.careGuide.searchName}｜${ja.brand}`)
+await browser.close()

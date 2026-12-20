@@ -4,9 +4,11 @@ import type { Line } from '../features/care-guide/model'
 import { type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
 import { ja } from '../shared/i18n/ja'
 import { memoryCsvStore } from '../shared/store/csvStore'
+import { structuredData } from '../testing/structuredData'
 import { renderSearchPage } from './searchPage'
 
 const HREFS = ['/care/daily/glucose/libre', '/care/daily/glucose/curve', '/care/vet/visit-info/glucose']
+const SITE = 'https://cat-glucose-log-viewer.harapeko.dev'
 const SIGNS = 'ぐったりする、ふらつく、震える、けいれんするなどの様子があれば、すぐに動物病院に連絡してください。'
 
 const textOf = (line: Line) => (typeof line === 'string' ? line : line.text)
@@ -39,6 +41,38 @@ describe.each(HREFS)('renderSearchPage（%s）', (href) => {
     expect(html).toContain(`<meta name="description" content="${textOf(article.conclusion)}"/>`)
     expect(html).toContain(`<link rel="canonical" href="https://cat-glucose-log-viewer.harapeko.dev${href}"/>`)
     expect(html).toContain('<script src="/register.js" defer=""></script></head>')
+  })
+
+  it('リンクを貼ったときに、記事の題と、その記事の画像を出す', async () => {
+    const { article } = place(href)
+    const html = await render(href)
+    expect(html).toContain('<meta property="og:type" content="article"/>')
+    expect(html).toContain(`<meta property="og:title" content="${article.title} | 猫の糖尿病のケアガイド"/>`)
+    expect(html).toContain(`<meta property="og:url" content="${SITE}${href}"/>`)
+    expect(html).toContain(`<meta property="og:image" content="${SITE}/images/${article.slug}.png"/>`)
+  })
+
+  it('検索エンジンに、記事の題・説明・画像・作者と、サイトの中での場所を伝える', async () => {
+    const { article } = place(href)
+    expect(structuredData(await render(href))).toEqual([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.title,
+        description: textOf(article.conclusion),
+        image: `${SITE}/images/${article.slug}.png`,
+        author: { '@type': 'Person', name: 'harapeko', url: 'https://github.com/harapeko' },
+        mainEntityOfPage: `${SITE}${href}`,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'ねこ血糖ログビューア', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: article.title },
+        ],
+      },
+    ])
   })
 
   it('すぐに連絡する様子を、結論より前に出す', async () => {

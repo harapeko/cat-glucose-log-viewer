@@ -12,8 +12,10 @@ import {
 import type { Article, Line } from '../features/care-guide/model'
 import { type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
 import type { Dictionary } from '../shared/i18n/dictionary'
+import { articleImage } from './images'
 import { SITE_URL } from './paths'
 import { renderStaticPage } from './StaticPage'
+import { articleData } from './structuredData'
 
 type Words = Dictionary['careGuide']
 type CitedProps = { words: Words; citations: readonly Citation[] }
@@ -129,11 +131,16 @@ export const renderSearchPage = (dictionary: Dictionary, place: ArticlePlace): P
   // 表は描けない。落としたまま公開しないよう、表のある記事を選んだらビルドを止める
   if (article.table) throw new Error(`表のある記事は検索用のページにできません: ${href}`)
   const cited = { words, citations: numberCitations(articleRefs(article)) }
+  const description = textOf(article.conclusion)
+  const url = new URL(href, SITE_URL).href
   return renderStaticPage({
     dictionary,
-    title: words.searchTitle(article.title),
-    description: textOf(article.conclusion),
-    url: new URL(href, SITE_URL).href,
+    type: 'article',
+    title: `${article.title} | ${words.searchName}`,
+    description,
+    url,
+    image: articleImage(article),
+    structuredData: articleData({ brand: dictionary.brand, article, description, url }),
     children: (
       <>
         <p>

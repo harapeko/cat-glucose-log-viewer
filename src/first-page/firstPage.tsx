@@ -6,8 +6,10 @@ import { EnglishNote } from '../features/about/EnglishNote'
 import { searchArticles } from '../features/care-guide/navigation'
 import { LIBREVIEW_URL } from '../features/import/paths'
 import type { Dictionary } from '../shared/i18n/dictionary'
+import { SITE_IMAGE } from './images'
 import { CANNOT_OPEN_ID, SITE_URL } from './paths'
 import { renderStaticPage } from './StaticPage'
+import { siteData } from './structuredData'
 
 /** 開けないブラウザに見せる文。検索ロボットにも見えうるので、検索結果の抜き書きには使わせない */
 const CannotOpen = ({ text }: { text: string }) => (
@@ -82,10 +84,13 @@ export const renderFirstPage = (dictionary: Dictionary): Promise<string> => {
   const { brand, firstPage, cannotOpen, footer, about, importCsv } = dictionary
   return renderStaticPage({
     dictionary,
+    type: 'website',
     title: firstPage.title,
     description: firstPage.description,
     // ファイルのないどの URL でも同じページが返るので、検索には正式な URL としてトップを伝える
     url: SITE_URL,
+    image: SITE_IMAGE,
+    structuredData: siteData(brand),
     children: (
       <>
         <h1>{brand}</h1>

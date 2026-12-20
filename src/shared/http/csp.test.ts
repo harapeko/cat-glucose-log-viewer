@@ -2,15 +2,15 @@ import { describe, expect, it } from 'bun:test'
 import { CONTENT_SECURITY_POLICY, createNonce, pagePolicy } from './csp'
 
 describe('CONTENT_SECURITY_POLICY', () => {
-  it('ほかのサイトへは送らず読まない。許すのは自分のサイトのスクリプト（Service Worker も）と送り先だけ', () => {
+  it('ほかのサイトへは送らず読まない。許すのは自分のサイトのスクリプト（Service Worker も）・送り先・画像だけ', () => {
     expect(CONTENT_SECURITY_POLICY).toBe(
-      "default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'",
     )
   })
 })
 
 describe('pagePolicy', () => {
-  it('ページでは、フォーム送信と外部接続を禁止し、nonce の付いた <style> だけを許す', () => {
+  it('記録を見るページでは、画像も含めて通信とフォーム送信を禁止し、nonce の付いた <style> だけを許す', () => {
     expect(pagePolicy('abc')).toBe(
       "default-src 'none'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; style-src 'nonce-abc'",
     )

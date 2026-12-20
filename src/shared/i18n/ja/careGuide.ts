@@ -5,7 +5,7 @@ export const careGuide: Dictionary['careGuide'] = {
   title: 'ケアガイド',
   subtitle: '猫の糖尿病の毎日のお世話・通院・病気の基礎',
   pageTitle: (page) => `${page} | ケアガイド`,
-  searchTitle: (page) => `${page} | 猫の糖尿病のケアガイド`,
+  searchName: '猫の糖尿病のケアガイド',
   emergencyTitle: '緊急時の対応',
   emergencyLead: '様子がおかしいときは、迷わず動物病院に連絡してください。',
   topicPages: 'このテーマのページ',

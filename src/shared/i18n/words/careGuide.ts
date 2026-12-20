@@ -5,8 +5,8 @@ export type CareGuideWords = {
   subtitle: string
   /** ページの title（ページの名前とケアガイド） */
   pageTitle: (page: string) => string
-  /** 検索から開ける記事のページの題。サイトの名前の前に付く */
-  searchTitle: (page: string) => string
+  /** 検索と SNS に出るケアガイドの名前。記事の題と、サイトの名前の間に付く */
+  searchName: string
   /** トップの緊急時の入口 */
   emergencyTitle: string
   emergencyLead: string

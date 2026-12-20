@@ -1,4 +1,5 @@
 // サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事のページ（care/…）・
+// リンクを貼ったときの画像とアイコン（images/…）・
 // 登録のスクリプト（register.js）・Service Worker（sw.js）。それと、置き場所（Cloudflare）がそれらに付けるヘッダーの設定（_headers）
 import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -6,6 +7,7 @@ import { createApp } from '../src/app'
 import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-guide/navigation'
 import { memoryCsvStore } from '../src/shared/store/csvStore'
 import { renderFirstPage } from '../src/first-page/firstPage'
+import { articleImage, ICON, imagePath, SITE_IMAGE } from '../src/first-page/images'
 import { renderSearchPage } from '../src/first-page/searchPage'
 import { STATIC_HEADERS } from '../src/shared/http/csp'
 import { ja } from '../src/shared/i18n/ja'
@@ -51,6 +53,12 @@ export const build = async (outdir: string): Promise<void> => {
   // 置き場所は、.html を付けない URL にこのファイルを返す
   for (const place of searchArticles())
     await Bun.write(join(outdir, `${place.href}.html`), await renderSearchPage(ja, place))
+  // 中身を読んでから書く。ファイルのままコピーすると、元の画像にも書き換えの知らせが出て、開発サーバーが作り直し続ける
+  for (const { name } of [SITE_IMAGE, ICON, ...searchArticles().map(({ article }) => articleImage(article))])
+    await Bun.write(
+      join(outdir, imagePath(name)),
+      await Bun.file(join(ROOT, `src/first-page/images/${name}.png`)).bytes(),
+    )
   await Bun.write(join(outdir, '_headers'), HEADERS_FILE)
 }
 

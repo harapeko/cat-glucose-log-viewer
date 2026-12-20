@@ -15,7 +15,7 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・記録の見方の3記事・登録のスクリプト・Service Worker と、ヘッダーの設定だけ', async () => {
+  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker と、ヘッダーの設定だけ', async () => {
     const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
     const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
     expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
@@ -23,6 +23,11 @@ describe('build（サイトを作る）', () => {
       'care/daily/glucose/curve.html',
       'care/daily/glucose/libre.html',
       'care/vet/visit-info/glucose.html',
+      'images/curve.png',
+      'images/glucose.png',
+      'images/icon.png',
+      'images/libre.png',
+      'images/site.png',
       'index.html',
       'register.js',
       'sw.js',

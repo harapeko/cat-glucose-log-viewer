@@ -12,4 +12,6 @@ export type FirstPageWords = {
   pages: { title: string; items: readonly { name: string; text: string }[] }
   /** 検索から開ける記事へのリンクの見出し */
   articles: string
+  /** リンクを貼ったときの画像の説明 */
+  imageAlt: string
 }

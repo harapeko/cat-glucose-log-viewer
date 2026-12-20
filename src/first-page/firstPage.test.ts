@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { ja } from '../shared/i18n/ja'
+import { structuredData } from '../testing/structuredData'
 import { renderFirstPage } from './firstPage'
 
 const DESCRIPTION =
@@ -60,6 +61,38 @@ describe('renderFirstPage（最初のページ）', () => {
     const html = await renderFirstPage(ja)
     const [, domain] = /"pattern": "([^"]+)"/.exec(await Bun.file('wrangler.jsonc').text()) ?? []
     expect(html).toContain(`<link rel="canonical" href="https://${domain}/"/>`)
+  })
+
+  it('SNS などにリンクを貼ったときの題・説明・画像を置く（画像の URL は https から書く）', async () => {
+    const html = await renderFirstPage(ja)
+    expect(html).toContain(
+      [
+        '<meta property="og:type" content="website"/>',
+        '<meta property="og:site_name" content="ねこ血糖ログビューア"/>',
+        '<meta property="og:title" content="糖尿病の猫のリブレの記録をグラフで見返す"/>',
+        `<meta property="og:description" content="${DESCRIPTION}"/>`,
+        '<meta property="og:url" content="https://cat-glucose-log-viewer.harapeko.dev/"/>',
+        '<meta property="og:image" content="https://cat-glucose-log-viewer.harapeko.dev/images/site.png"/>',
+        '<meta property="og:image:width" content="1200"/>',
+        '<meta property="og:image:height" content="630"/>',
+        '<meta property="og:image:alt" content="ドット絵の猫たちと、血糖値のグラフの絵"/>',
+        '<meta name="twitter:card" content="summary_large_image"/>',
+      ].join(''),
+    )
+  })
+
+  it('検索結果に出る、サイトの名前とアイコンを伝える', async () => {
+    const html = await renderFirstPage(ja)
+    expect(html).toContain('<link rel="icon" type="image/png" sizes="192x192" href="/images/icon.png"/>')
+    expect(structuredData(html)).toEqual([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'ねこ血糖ログビューア',
+        alternateName: ['cat-glucose-log-viewer', 'cat-glucose-log-viewer.harapeko.dev'],
+        url: 'https://cat-glucose-log-viewer.harapeko.dev/',
+      },
+    ])
   })
 
   it('開けないときの文は、隠しておく所と、JavaScript が切ってあるときの所の2か所に置き、検索結果の抜き書きに使わせない', async () => {

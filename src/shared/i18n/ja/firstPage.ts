@@ -25,4 +25,5 @@ export const firstPage: Dictionary['firstPage'] = {
     ],
   },
   articles: 'ケアガイドの記事',
+  imageAlt: 'ドット絵の猫たちと、血糖値のグラフの絵',
 }

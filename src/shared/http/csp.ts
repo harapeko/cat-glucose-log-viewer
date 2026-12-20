@@ -3,7 +3,8 @@
 const policy = (connect: string) =>
   `default-src 'none'; script-src 'self'; connect-src ${connect}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
 
-export const CONTENT_SECURITY_POLICY = policy("'self'")
+/** 記録を置かない静的なページ。画像は、検索結果とタブに出るアイコンのためだけに、このサイトのものを許す */
+export const CONTENT_SECURITY_POLICY = `${policy("'self'")}; img-src 'self'`
 
 // 初回の静的配信と Service Worker からの応答で、参照元と MIME 型の扱いを揃える。
 export const COMMON_HEADERS = {
