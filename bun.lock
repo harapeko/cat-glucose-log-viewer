@@ -13,6 +13,7 @@
         "@playwright/test": "1.66.0",
         "@stryker-mutator/core": "10.1.1",
         "@types/bun": "1.5.0",
+        "maigo-no-koneko": "github:harapeko/maigo-no-koneko#b8aed18ef7a79905618496f974ec585f85198287",
         "oxfmt": "0.83.0",
         "oxlint": "1.98.0",
         "typescript": "7.1.2",
@@ -413,6 +414,8 @@
     "json5": ["json5@2.2.3", "", { "bin": { "json5": "lib/cli.js" } }, "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg=="],
 
     "lodash.groupby": ["lodash.groupby@4.6.0", "", {}, "sha512-5dcWxm23+VAoz+awKmBaiBvzox8+RqMgFhi7UvX9DHZr2HdxHXM/Wrf8cfKpsW37RNrvtPn6hSwNqurSILbmJw=="],
+
+    "maigo-no-koneko": ["maigo-no-koneko@github:harapeko/maigo-no-koneko#b8aed18", {}, "harapeko-maigo-no-koneko-b8aed18", "sha512-Bn06R4IH0koPaTY2IrdZ/LFYOZufI+JxsOtRMVv5SexgekslBox5zj3cSIhOTsp6oP245fMlQxYdPQHEtaAIcg=="],
 
     "math-intrinsics": ["math-intrinsics@1.1.0", "", {}, "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g=="],
 

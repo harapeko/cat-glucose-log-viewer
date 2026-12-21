@@ -1,5 +1,6 @@
 // 開発サーバー。src を書き換えるたびに dist/ を作り直し、この PC の中（localhost）だけに配る。
 // 置き場所（Cloudflare）と同じく、ないファイルの URL には最初のページを返し、どれにも _headers と同じ保護ヘッダー を付ける。
+// 扉（_redirects）はまねない。手元で開いた分が、飛ばし先の「迷子の子猫」に届かないようにする。
 import { watch } from 'node:fs'
 import { join } from 'node:path'
 import { STATIC_HEADERS } from '../src/shared/http/csp'

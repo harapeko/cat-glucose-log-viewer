@@ -1,8 +1,10 @@
 // サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事のページ（care/…）・
 // リンクを貼ったときの画像とアイコン（images/…）・
-// 登録のスクリプト（register.js）・Service Worker（sw.js）。それと、置き場所（Cloudflare）がそれらに付けるヘッダーの設定（_headers）
+// 登録のスクリプト（register.js）・Service Worker（sw.js）。それと、置き場所（Cloudflare）への設定が2つ: それらに付けるヘッダー（_headers）と、
+// ないファイルを探しに来た相手を別のサイト「迷子の子猫」へ飛ばす扉（_redirects）
 import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
+import { probeRedirects } from 'maigo-no-koneko/probes'
 import { createApp } from '../src/app'
 import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-guide/navigation'
 import { memoryCsvStore } from '../src/shared/store/csvStore'
@@ -63,6 +65,9 @@ export const build = async (outdir: string): Promise<void> => {
   for (const { name } of [SITE_IMAGE, ICON, ...searchArticles().map(({ article }) => articleImage(article))])
     await Bun.write(join(outdir, imagePath(name)), await readImage(name))
   await Bun.write(join(outdir, '_headers'), HEADERS_FILE)
+  // 扉はページやファイルより先に効く。このサイトの URL とぶつかるときは、probeRedirects がビルドを止める
+  const files = await Array.fromAsync(new Bun.Glob('**').scan(outdir))
+  await Bun.write(join(outdir, '_redirects'), probeRedirects([...pagePaths(), ...files.map((file) => `/${file}`)]))
 }
 
 if (import.meta.main) await build(join(ROOT, 'dist'))

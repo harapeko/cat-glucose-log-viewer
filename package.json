@@ -25,6 +25,7 @@
     "@playwright/test": "1.66.0",
     "@stryker-mutator/core": "10.1.1",
     "@types/bun": "1.5.0",
+    "maigo-no-koneko": "github:harapeko/maigo-no-koneko#b8aed18ef7a79905618496f974ec585f85198287",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "typescript": "7.1.2"

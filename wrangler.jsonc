@@ -4,7 +4,8 @@
   "name": "cat-glucose-log-viewer",
   "compatibility_date": "2026-11-28",
   "assets": {
-    // dist/_headers（ビルドで作る CSP）は、ファイルとしては配られず、ヘッダーとして付く
+    // dist/_headers（ビルドで作る CSP）は、ファイルとしては配られず、ヘッダーとして付く。
+    // dist/_redirects（ビルドで作る扉）も配られず、ないファイルを探しに来た相手を「迷子の子猫」へ飛ばす
     "directory": "./dist/",
     // ないファイルの URL には、最初のページ（index.html）を 200 で返す。最初のページが Service Worker を登録して開き直す
     "not_found_handling": "single-page-application",

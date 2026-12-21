@@ -15,11 +15,12 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker と、ヘッダーの設定だけ', async () => {
+  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker と、ヘッダーと扉の設定だけ', async () => {
     const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
     const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
     expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
       '_headers',
+      '_redirects',
       'care/daily/glucose/curve.html',
       'care/daily/glucose/libre.html',
       'care/vet/visit-info/glucose.html',
@@ -38,6 +39,14 @@ describe('build（サイトを作る）', () => {
     expect(await Bun.file(join(outdir, '_headers')).text()).toBe(
       `/*\n  Content-Security-Policy: ${CONTENT_SECURITY_POLICY}\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n`,
     )
+  })
+
+  it('扉の設定（_redirects）は、ないファイルを探しに来た相手だけを「迷子の子猫」へ飛ばす', async () => {
+    const lines = (await Bun.file(join(outdir, '_redirects')).text()).trimEnd().split('\n')
+    expect(lines).toContain('/login https://maigo-no-koneko.harapeko.dev/ura 302')
+    expect(lines.filter((line) => !line.endsWith(' https://maigo-no-koneko.harapeko.dev/ura 302'))).toEqual([])
+    // 全部の URL を飛ばす行があると、サイトが開かなくなる
+    expect(lines.filter((line) => line.startsWith('/* ') || line.startsWith('/ '))).toEqual([])
   })
 
   it('最初のページは日本語の辞書から作る', async () => {
