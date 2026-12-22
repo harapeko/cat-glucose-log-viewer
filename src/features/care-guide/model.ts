@@ -27,8 +27,6 @@ export type Article = {
   /** URL の一部（例: 'insulin/before'） */
   slug: string
   title: string
-  /** 受診を遅らせないため、記事の先頭に出す文 */
-  signs?: Line
   conclusion: Line
   know: readonly Line[]
   care?: readonly Line[]

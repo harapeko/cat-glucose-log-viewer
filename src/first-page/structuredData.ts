@@ -1,6 +1,6 @@
 // 検索エンジンに、サイトの名前と記事の題・画像を伝えるデータ（schema.org の JSON-LD）。
 // ページに書いてあることだけを伝える。評価や、確かめていない日付は入れない
-import { articleImage } from './images'
+import type { EyeCatch } from './images'
 import { SITE_URL } from './paths'
 
 type Data = Readonly<Record<string, unknown>>
@@ -20,16 +20,16 @@ export const siteData = (name: string): Data[] => [
   },
 ]
 
-type ArticleProps = { brand: string; article: { slug: string; title: string }; description: string; url: string }
+type ArticleProps = { brand: string; title: string; description: string; image: EyeCatch; url: string }
 
 /** 記事の題・画像と、サイトの中での場所。間のケアガイドの目次は検索に出していないので、場所に入れない */
-export const articleData = ({ brand, article, description, url }: ArticleProps): Data[] => [
+export const articleData = ({ brand, title, description, image, url }: ArticleProps): Data[] => [
   {
     '@context': CONTEXT,
     '@type': 'Article',
-    headline: article.title,
+    headline: title,
     description,
-    image: articleImage(article).url,
+    image: image.url,
     author: AUTHOR,
     mainEntityOfPage: url,
   },
@@ -38,7 +38,7 @@ export const articleData = ({ brand, article, description, url }: ArticleProps):
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: brand, item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: article.title },
+      { '@type': 'ListItem', position: 2, name: title },
     ],
   },
 ]

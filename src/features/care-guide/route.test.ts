@@ -61,9 +61,15 @@ describe('ケアガイドの画面', () => {
     expect(html).toContain('それぞれの猫の治療（インスリンの量・回数・打つかどうか）は、主治医の指示に従ってください。')
   })
 
-  it('緊急時のページの先頭に、受診を遅らせないための一文を出す', async () => {
-    const { html } = await get('/care/daily/emergency/hypoglycemia')
-    expect(html).toContain('様子がおかしいときは、このページを読み終えるのを待たずに、動物病院に連絡してください。')
+  it('記事の先頭に、すぐに連絡する様子を出す。緊急時のページには、読み終えるのを待たずに連絡する文を出す', async () => {
+    const signs = 'けいれんするなどの様子があれば、すぐに動物病院に連絡してください。'
+    const notice = '様子がおかしいときは、このページを読み終えるのを待たずに、動物病院に連絡してください。'
+    const insulin = (await get('/care/daily/insulin/before')).html
+    expect(insulin).toContain(signs)
+    expect(insulin).not.toContain(notice)
+    const emergency = (await get('/care/daily/emergency/hypoglycemia')).html
+    expect(emergency).toContain(notice)
+    expect(emergency).not.toContain(signs)
   })
 
   it('ないページは 404。外のサイトへのリンクは別のタブで開く', async () => {

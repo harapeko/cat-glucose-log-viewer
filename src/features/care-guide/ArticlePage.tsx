@@ -1,7 +1,7 @@
 import { useDictionary } from '../../shared/i18n/useDictionary'
 import { Card } from '../../shared/ui/Card'
 import { PageHeader } from '../../shared/ui/PageHeader'
-import { articleRefs, type Citation, numberCitations } from './citations'
+import { articleRefs, type Citation, numberCitations, signsOf } from './citations'
 import { Breadcrumbs } from './components/Breadcrumbs'
 import { CitationList } from './components/CitationList'
 import { GuideTable } from './components/GuideTable'
@@ -39,6 +39,7 @@ const Care = ({ lines, citations }: { lines?: Article['care'] | undefined; citat
 export const ArticlePage = ({ category, topic, article }: Props) => {
   const t = useDictionary().careGuide
   const citations = numberCitations(articleRefs(article))
+  const signs = signsOf(article)
   return (
     <div class={readableClass}>
       <Breadcrumbs
@@ -46,8 +47,7 @@ export const ArticlePage = ({ category, topic, article }: Props) => {
         current={article.title}
       />
       <PageHeader title={article.title} subtitle={`${category.title} › ${topic.title}`} />
-      {article.emergency && <EmergencyNotice />}
-      {article.signs && <SignsNotice line={article.signs} citations={citations} />}
+      {signs ? <SignsNotice line={signs} citations={citations} /> : <EmergencyNotice />}
       <div class={stackClass}>
         <Conclusion article={article} citations={citations} />
         <Card title={t.know}>

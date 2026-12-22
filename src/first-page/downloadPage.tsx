@@ -31,12 +31,7 @@ export const renderDownloadPage = (dictionary: Dictionary): Promise<string> => {
     description: words.lead,
     url,
     image: DOWNLOAD_IMAGE,
-    structuredData: articleData({
-      brand,
-      article: { slug: DOWNLOAD_IMAGE.name, title: words.title },
-      description: words.lead,
-      url,
-    }),
+    structuredData: articleData({ brand, title: words.title, description: words.lead, image: DOWNLOAD_IMAGE, url }),
     children: (
       <>
         <p>

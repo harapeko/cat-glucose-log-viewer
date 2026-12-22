@@ -18,8 +18,12 @@ export const SITE_IMAGE = eyeCatch('site')
 /** CSV をダウンロードする手順のページの画像 */
 export const DOWNLOAD_IMAGE = eyeCatch('download')
 
-/** 検索から開ける記事の画像。名前は記事の slug と同じ */
-export const articleImage = (article: { slug: string }) => eyeCatch(article.slug)
+/** 画像を描いてある記事（slug）。画像の名前も同じ */
+const DRAWN_ARTICLES: ReadonlySet<string> = new Set(['libre', 'curve', 'glucose'])
+
+/** 検索から開ける記事の画像。描いていない記事は、サイトの画像を使う */
+export const articleImage = ({ slug }: { slug: string }): EyeCatch =>
+  DRAWN_ARTICLES.has(slug) ? eyeCatch(slug) : SITE_IMAGE
 
 /** Google の検索結果とタブに出るアイコン。SVG は使えず、48px より大きい正方形が勧められている */
 export const ICON = { name: 'icon', size: 192 }

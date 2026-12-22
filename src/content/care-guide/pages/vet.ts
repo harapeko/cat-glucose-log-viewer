@@ -1,6 +1,5 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
-import { HYPOGLYCEMIA_SIGNS } from '../signs'
 
 export const beforeVisitTopic: Topic = {
   slug: 'before-visit',
@@ -61,7 +60,6 @@ export const visitInfoTopic: Topic = {
       slug: 'glucose',
       title: '診察で見せる血糖値の記録',
       onSearchPage: true,
-      signs: HYPOGLYCEMIA_SIGNS,
       conclusion: f(
         '血糖値は1回の値ではなく、数日〜2週間の流れで判断します。ただし、低い値が出たときは、1回でも動物病院に相談します。',
         'aaha:faq',

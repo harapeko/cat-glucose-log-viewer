@@ -87,7 +87,7 @@ export const build = async (outdir: string): Promise<void> => {
   await Bun.write(join(outdir, 'index.html'), await renderFirstPage(ja))
   // 置き場所は、.html を付けない URL にこのファイルを返す
   for (const { href, render } of searchPages()) await Bun.write(join(outdir, `${href}.html`), await render())
-  for (const { name } of [SITE_IMAGE, ICON, ...searchPages().map(({ image }) => image)])
+  for (const name of new Set([SITE_IMAGE, ICON, ...searchPages().map(({ image }) => image)].map((image) => image.name)))
     await Bun.write(join(outdir, imagePath(name)), await readImage(name))
   await Bun.write(join(outdir, 'robots.txt'), ROBOTS_FILE)
   await Bun.write(join(outdir, 'sitemap.xml'), SITEMAP_FILE)

@@ -7,11 +7,13 @@ import {
   numberCitations,
   numbersFor,
   refsOf,
+  signsOf,
   sourcesOf,
 } from '../features/care-guide/citations'
-import type { Article, Line } from '../features/care-guide/model'
+import type { Article, Line, Ref, Table } from '../features/care-guide/model'
 import { type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
 import type { Dictionary } from '../shared/i18n/dictionary'
+import { TableRows } from '../shared/ui/TableRows'
 import { articleImage } from './images'
 import { SITE_URL } from './paths'
 import { renderStaticPage } from './StaticPage'
@@ -22,18 +24,33 @@ type CitedProps = { words: Words; citations: readonly Citation[] }
 
 const textOf = (line: Line) => (typeof line === 'string' ? line : line.text)
 
-/** 1文と、その出典の番号（下の「出典」へのリンク） */
-const Sentence = ({ line, words, citations }: CitedProps & { line: Line }) => (
+/** 出典の番号（下の「出典」へのリンク） */
+const Marks = ({ refs, words, citations }: CitedProps & { refs: readonly Ref[] }) =>
+  numbersFor(refs, citations).map((n) => (
+    <sup>
+      <a href={`#cite-${n}`} aria-label={words.citation(n)}>
+        [{n}]
+      </a>
+    </sup>
+  ))
+
+/** 1文と、その出典の番号 */
+const Sentence = ({ line, ...cited }: CitedProps & { line: Line }) => (
   <>
     {textOf(line)}
-    {numbersFor(refsOf(line), citations).map((n) => (
-      <sup>
-        <a href={`#cite-${n}`} aria-label={words.citation(n)}>
-          [{n}]
-        </a>
-      </sup>
-    ))}
+    <Marks refs={refsOf(line)} {...cited} />
   </>
+)
+
+/** 記事の表。CSS を使えないので、列の境目が分かるように border を付ける */
+const ArticleTable = ({ table, ...cited }: CitedProps & { table: Table }) => (
+  <table border={1}>
+    <caption>
+      {table.caption}
+      <Marks refs={table.refs} {...cited} />
+    </caption>
+    <TableRows head={table.head} rows={table.rows} />
+  </table>
 )
 
 const Section = ({ title, lines, ...cited }: CitedProps & { title: string; lines?: readonly Line[] | undefined }) =>
@@ -105,17 +122,16 @@ const ArticleBody = ({ article, ...cited }: CitedProps & { article: Article }) =
   return (
     <>
       <h1>{article.title}</h1>
-      {article.signs && (
-        <p>
-          <strong>
-            <Sentence line={article.signs} {...cited} />
-          </strong>
-        </p>
-      )}
+      <p>
+        <strong>
+          <Sentence line={signsOf(article) ?? words.emergencyNotice} {...cited} />
+        </strong>
+      </p>
       <h2>{words.conclusion}</h2>
       <p>
         <Sentence line={article.conclusion} {...cited} />
       </p>
+      {article.table && <ArticleTable table={article.table} {...cited} />}
       <Section title={words.know} lines={article.know} {...cited} />
       <Section title={words.care} lines={article.care} {...cited} />
       <Section title={words.askVet} lines={article.askVet} {...cited} />
@@ -128,19 +144,18 @@ const ArticleBody = ({ article, ...cited }: CitedProps & { article: Article }) =
 export const renderSearchPage = (dictionary: Dictionary, place: ArticlePlace): Promise<string> => {
   const { category, topic, article, href } = place
   const words = dictionary.careGuide
-  // 表は描けない。落としたまま公開しないよう、表のある記事を選んだらビルドを止める
-  if (article.table) throw new Error(`表のある記事は検索用のページにできません: ${href}`)
   const cited = { words, citations: numberCitations(articleRefs(article)) }
   const description = textOf(article.conclusion)
   const url = new URL(href, SITE_URL).href
+  const image = articleImage(article)
   return renderStaticPage({
     dictionary,
     type: 'article',
     title: `${article.title} | ${words.searchName}`,
     description,
     url,
-    image: articleImage(article),
-    structuredData: articleData({ brand: dictionary.brand, article, description, url }),
+    image,
+    structuredData: articleData({ brand: dictionary.brand, title: article.title, description, image, url }),
     children: (
       <>
         <p>

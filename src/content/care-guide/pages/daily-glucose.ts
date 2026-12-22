@@ -1,6 +1,5 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
-import { HYPOGLYCEMIA_SIGNS } from '../signs'
 
 export const glucoseTopic: Topic = {
   slug: 'glucose',
@@ -11,7 +10,6 @@ export const glucoseTopic: Topic = {
       slug: 'libre',
       title: 'FreeStyle リブレ',
       onSearchPage: true,
-      signs: HYPOGLYCEMIA_SIGNS,
       conclusion: f(
         'リブレは人用の機器で、皮下の液（間質液）のブドウ糖を測り、15 分ごとの平均値を記録します。付けていられるのは最長 14 日間です。猫用に調整されていないので、1回の数値より「流れ（傾向）」を見ます。',
         'aaha:s13',
@@ -81,7 +79,6 @@ export const glucoseTopic: Topic = {
       slug: 'curve',
       title: '血糖曲線の見方',
       onSearchPage: true,
-      signs: HYPOGLYCEMIA_SIGNS,
       conclusion: f(
         '血糖曲線では、まず「最低血糖値（ナディア）」が目安に入っているかを見ます。AAHA では最低値の理想は 80〜150 mg/dL、曲線全体は 80〜300 mg/dL に収まるのが理想です。獣医師が治療を考えるときの目安なので、この数値に合わせてインスリンの量や回数を自分で変えないでください。',
         'aaha:s11',

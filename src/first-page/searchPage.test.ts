@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { createApp } from '../app'
-import type { Line } from '../features/care-guide/model'
-import { type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
+import type { Article, Line } from '../features/care-guide/model'
+import { allArticles, type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
 import { ja } from '../shared/i18n/ja'
 import { memoryCsvStore } from '../shared/store/csvStore'
 import { structuredData } from '../testing/structuredData'
@@ -12,6 +12,11 @@ const SITE = 'https://cat-glucose-log-viewer.harapeko.dev'
 const SIGNS = 'ぐったりする、ふらつく、震える、けいれんするなどの様子があれば、すぐに動物病院に連絡してください。'
 
 const textOf = (line: Line) => (typeof line === 'string' ? line : line.text)
+/** 記事に書いてある文と、表の文字のすべて */
+const textsOf = ({ conclusion, know, care = [], askVet = [], unverified = [], table }: Article): string[] => [
+  ...[conclusion, ...know, ...care, ...askVet, ...unverified].map(textOf),
+  ...(table ? [table.caption, ...table.head, ...table.rows.flat()] : []),
+]
 const place = (href: string): ArticlePlace => {
   const found = searchArticles().find((p) => p.href === href)
   if (!found) throw new Error(`検索用のページにない記事です: ${href}`)
@@ -81,24 +86,6 @@ describe.each(HREFS)('renderSearchPage（%s）', (href) => {
     expect(html.indexOf(SIGNS)).toBeLessThan(html.indexOf('<h2>結論</h2>'))
   })
 
-  it('画面のケアガイドと同じ文を、落とさずに載せる', async () => {
-    const { article } = place(href)
-    const html = await render(href)
-    const screen = await (await createApp({ store: memoryCsvStore() }).request(href)).text()
-    const lines = [
-      ...(article.signs ? [article.signs] : []),
-      article.conclusion,
-      ...article.know,
-      ...(article.care ?? []),
-      ...(article.askVet ?? []),
-      ...(article.unverified ?? []),
-    ]
-    for (const text of lines.map(textOf)) {
-      expect(html).toContain(text)
-      expect(screen).toContain(text)
-    }
-  })
-
   it('出典の番号はどれも一覧の行につながり、iCatCare の使用条件と、照らし合わせた日を書く', async () => {
     const html = await render(href)
     const ids = new Set([...html.matchAll(/<li id="(cite-\d+)">/g)].map(([, id]) => id))
@@ -120,8 +107,30 @@ describe.each(HREFS)('renderSearchPage（%s）', (href) => {
   })
 })
 
-it('表のある記事は、表を落としたまま公開しないようビルドを止める', () => {
-  const source = place('/care/daily/glucose/curve')
-  const table = { caption: '表', head: ['a'], rows: [['b']], refs: ['aaha:s13'] as const }
-  expect(() => renderSearchPage(ja, { ...source, article: { ...source.article, table } })).toThrow('表のある記事')
+// 検索に出していない記事も、同じ仕組みで描ける。出す記事を増やしたときに、文や表が落ちないようにする
+describe('どの記事も検索用のページにできる', () => {
+  it.each(allArticles().map((p) => [p.href, p] as const))(
+    '%s は、画面と同じ文と表を落とさずに載せ、受診を遅らせない文を結論より前に出す',
+    async (href, found) => {
+      const { article } = found
+      const html = await renderSearchPage(ja, found)
+      const screen = await (await createApp({ store: memoryCsvStore() }).request(href)).text()
+      const opening = article.emergency ? ja.careGuide.emergencyNotice : SIGNS
+      for (const page of [html, screen]) {
+        for (const text of [opening, ...textsOf(article)]) expect(page).toContain(text)
+        expect(page.indexOf(opening)).toBeLessThan(page.indexOf('結論</h2>'))
+      }
+    },
+  )
+
+  it('表は、見出しに出典の番号を付け、行と列のまま描く', async () => {
+    const found = allArticles().find((p) => p.href === '/care/learn/management/goals')
+    if (!found) throw new Error('表のある記事がありません')
+    const html = await renderSearchPage(ja, found)
+    expect(html).toMatch(
+      /<table border="1"><caption>インスリン治療中の猫の血糖の目安（AAHA 2026）<sup><a href="#cite-\d+"/,
+    )
+    expect(html).toContain('<th scope="col">指標</th><th scope="col">目安</th>')
+    expect(html).toContain('<tr><td>明らかな低血糖</td><td>60 mg/dL 未満</td></tr>')
+  })
 })

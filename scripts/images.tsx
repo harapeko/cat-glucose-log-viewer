@@ -126,7 +126,7 @@ await shoot(
     long
   />,
 )
-for (const { article } of searchArticles())
+for (const { article } of searchArticles().filter((place) => articleImage(place.article) !== SITE_IMAGE))
   await shootEyeCatch(articleImage(article).name, article.title, ja.careGuide.searchName)
 await shoot(
   '.github/social-preview.png',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { CARE_GUIDE } from '../../content/care-guide'
 import { GLOSSARY } from '../../content/care-guide/glossary'
+import { HYPOGLYCEMIA_SIGNS } from '../../content/care-guide/signs'
 import { CHECKED_ON, SOURCES } from '../../content/care-guide/sources'
 import type { Article, Line, Ref, Source } from './model'
 
@@ -8,7 +9,7 @@ import type { Article, Line, Ref, Source } from './model'
 
 const articles: Article[] = CARE_GUIDE.flatMap((c) => c.topics.flatMap((t) => t.articles))
 const sources = SOURCES as Record<string, Source>
-const linesOf = (a: Article): Line[] => [...(a.signs ? [a.signs] : []), a.conclusion, ...a.know, ...(a.care ?? [])]
+const linesOf = (a: Article): Line[] => [a.conclusion, ...a.know, ...(a.care ?? [])]
 const textOf = (line: Line) => (typeof line === 'string' ? line : line.text)
 const refsOf = (a: Article): Ref[] => [
   ...linesOf(a).flatMap((line) => (typeof line === 'string' ? [] : line.refs)),
@@ -68,6 +69,7 @@ const plainTexts = (): string[] => [
 
 /** ガイドに出てくる文をすべて（出典の有無によらない） */
 const allTexts = (): string[] => [
+  HYPOGLYCEMIA_SIGNS.text,
   ...articles.flatMap((a) => [
     a.title,
     ...linesOf(a).map(textOf),
@@ -83,6 +85,7 @@ describe('ケアガイドの文章', () => {
   it('出典はすべて、内容を確かめた資料（AAHA 2026・iCatCare 2025）の実在する部分を指している', () => {
     expect(Object.keys(sources)).toEqual(['aaha', 'icc'])
     const allRefs = [
+      ...HYPOGLYCEMIA_SIGNS.refs,
       ...articles.flatMap(refsOf),
       ...GLOSSARY.flatMap((g) => (typeof g.description === 'string' ? [] : g.description.refs)),
     ]
