@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { LOW_READING, NO_SELF_ADJUSTMENT } from '../cautions'
 
 export const managementTopic: Topic = {
   slug: 'management',
@@ -36,6 +37,7 @@ export const managementTopic: Topic = {
           'aaha:s7',
           'aaha:s13',
         ),
+        NO_SELF_ADJUSTMENT,
       ],
       related: ['learn/management/nadir', 'daily/glucose/curve'],
     },
@@ -76,7 +78,9 @@ export const managementTopic: Topic = {
         f('必要な量は時間とともに変わります。', 'aaha:s11'),
         f('NPH インスリンは猫では効き目が短すぎる（8 時間未満）ため、適さないとされています。', 'aaha:s7'),
       ],
-      care: ['使う製品と量は、主治医に確かめます。表の区分は一般的な目安で、それぞれの猫への指示ではありません。'],
+      care: [
+        '使う製品・量・回数は、自分で変えずに、主治医に確かめます。表の区分は一般的な目安で、それぞれの猫への指示ではありません。',
+      ],
       unverified: [
         '日本で販売されている製品名（「ランタス」「ランタスXR」など）と、表の海外の製品との対応（確認していない）',
       ],
@@ -106,6 +110,7 @@ export const managementTopic: Topic = {
           'aaha:s13',
         ),
       ],
+      care: [NO_SELF_ADJUSTMENT, LOW_READING],
       related: ['daily/glucose/curve', 'learn/complications/hypoglycemia'],
     },
   ],

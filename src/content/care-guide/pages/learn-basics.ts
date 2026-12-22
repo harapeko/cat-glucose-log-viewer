@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { KEEP_MEDICINE } from '../cautions'
 
 export const basicsTopic: Topic = {
   slug: 'basics',
@@ -25,6 +26,7 @@ export const basicsTopic: Topic = {
           'icc:s4',
         ),
       ],
+      care: [KEEP_MEDICINE],
       related: ['learn/basics/risk', 'learn/remission/definition'],
     },
     {
@@ -49,6 +51,10 @@ export const basicsTopic: Topic = {
           'icc:s6',
           'aaha:sheet',
         ),
+      ],
+      care: [
+        'こうした症状に気づいたら、動物病院で診てもらいます。',
+        f('食べない・吐く・ぐったりしているときは、すぐに動物病院に連絡します。', 'aaha:s12', 'aaha:faq'),
       ],
       related: ['learn/basics/mechanism', 'daily/observation/appetite'],
     },
@@ -77,6 +83,7 @@ export const basicsTopic: Topic = {
           'icc:s2',
           'aaha:s8',
         ),
+        KEEP_MEDICINE,
       ],
       related: ['learn/basics/mechanism', 'daily/food/carbs'],
     },

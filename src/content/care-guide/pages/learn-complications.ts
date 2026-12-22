@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { KEEP_MEDICINE, LOW_READING } from '../cautions'
 
 export const complicationsTopic: Topic = {
   slug: 'complications',
@@ -26,12 +27,12 @@ export const complicationsTopic: Topic = {
           'icc:complications',
         ),
         f(
-          '尿糖が出なくなったときは、とても良いコントロールの場合と、低血糖が続いている場合があります。',
+          '尿糖が出なくなったときは、とても良いコントロールの場合と、低血糖が続いている場合があります。どちらかを家で決めずに、すぐに獣医師に相談します。',
           'aaha:s9',
           'aaha:s7',
         ),
       ],
-      care: ['低血糖のサインと家での対応は「緊急時の対応 › 低血糖」を見てください。'],
+      care: [LOW_READING, '低血糖のサインと家での対応は「緊急時の対応 › 低血糖」を見てください。'],
       related: ['daily/emergency/hypoglycemia', 'learn/management/nadir'],
     },
     {
@@ -64,7 +65,7 @@ export const complicationsTopic: Topic = {
       know: [
         f('新しく糖尿病になった猫にも、治療中の猫にも起こります。', 'aaha:s12'),
         f(
-          '元気な猫で尿にケトンが出ることもあり、その場合はケトアシドーシスとして扱わないとされています（判断は獣医師）。',
+          '元気な猫で尿にケトンが出ることもあり、その場合はケトアシドーシスとして扱わないとされています。判断するのは獣医師なので、ケトンが出たら、元気に見えても動物病院に連絡します。',
           'aaha:s12',
         ),
         f(
@@ -97,7 +98,10 @@ export const complicationsTopic: Topic = {
         f('歯の病気などは、血糖が落ち着くのを待たずに早めに治療するよう勧められています。', 'aaha:s9'),
         f('膵炎は糖尿病とよく一緒にみられますが、膵炎があっても良いコントロールや寛解は可能とされています。', 'icc:s4'),
       ],
-      care: [f('インスリンの効きを悪くする薬は、可能なら中止を検討するとされています（判断は獣医師）。', 'aaha:s10')],
+      care: [
+        f('インスリンの効きを悪くする薬は、可能なら中止を検討するとされています。決めるのは獣医師です。', 'aaha:s10'),
+        KEEP_MEDICINE,
+      ],
       askVet: ['この子に、ほかの病気がないか（検査の結果）'],
       related: ['learn/basics/mechanism', 'learn/complications/dka'],
     },

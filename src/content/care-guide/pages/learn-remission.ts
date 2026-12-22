@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { KEEP_MEDICINE, REMISSION_CHECK } from '../cautions'
 
 export const remissionTopic: Topic = {
   slug: 'remission',
@@ -32,6 +33,7 @@ export const remissionTopic: Topic = {
         ),
         f('SGLT2 阻害薬で治療している猫の寛解は、まだ十分に調べられていません。', 'aaha:s9', 'icc:s3'),
       ],
+      care: [REMISSION_CHECK],
       related: ['learn/remission/rates', 'learn/remission/relapse'],
     },
     {
@@ -68,7 +70,7 @@ export const remissionTopic: Topic = {
         ),
         f('先端巨大症（成長ホルモンの過剰）の猫は、その病気の治療なしには寛解が期待できません。', 'aaha:s9'),
       ],
-      care: ['これらは集団での数字で、この子が寛解するかどうかを示すものではありません。'],
+      care: ['これらは集団での数字で、この子が寛解するかどうかを示すものではありません。', KEEP_MEDICINE],
       related: ['learn/remission/timing', 'learn/drugs/compare'],
     },
     {
@@ -92,6 +94,7 @@ export const remissionTopic: Topic = {
           '寛解に気づかずにインスリンを続けると低血糖の危険があります。必要な量が減ってきた、低血糖が出るといったときは獣医師に相談します。',
           'aaha:s9',
         ),
+        REMISSION_CHECK,
       ],
       related: ['learn/remission/relapse', 'learn/drugs/cautions'],
     },
@@ -113,7 +116,10 @@ export const remissionTopic: Topic = {
         f('iCatCare は、寛解中の体型をボディコンディションスコア 4〜5/9 に保つことを勧めています。', 'icc:s3'),
         f('6 か月ごとの診察で症状・体重・検査を確かめると、再発を早く見つけられる可能性があります。', 'aaha:s9'),
       ],
-      care: [f('たくさん飲む・尿が多いなど、診断前と同じ症状が戻ってきたら獣医師に相談します。', 'aaha:s9', 'aaha:s2')],
+      care: [
+        f('たくさん飲む・尿が多いなど、診断前と同じ症状が戻ってきたら獣医師に相談します。', 'aaha:s9', 'aaha:s2'),
+        '前に使っていたインスリンを、自分の判断で打ち始めないでください。',
+      ],
       related: ['learn/remission/definition', 'daily/observation/appetite'],
     },
   ],

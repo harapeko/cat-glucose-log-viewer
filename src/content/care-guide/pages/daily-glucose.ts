@@ -1,5 +1,6 @@
 import { f } from '../../../features/care-guide/model'
 import type { Topic } from '../../../features/care-guide/model'
+import { LOW_READING } from '../cautions'
 
 export const glucoseTopic: Topic = {
   slug: 'glucose',
@@ -146,7 +147,7 @@ export const glucoseTopic: Topic = {
       ],
       care: [
         'ぐったりする、ふらつくなどの様子があれば、リブレの値にかかわらず、すぐに動物病院に連絡してください。',
-        '低い値が出たら、猫がふだんどおりに見えても、動物病院に相談します。',
+        LOW_READING,
         f(
           '猫がふだんどおりのとき、AAHA の FAQ は、様子を見ながら動物用の血糖測定器で確かめるとしています。低血糖が確かなら、ふだんのフードを少し与えて様子を見て、次のインスリンをどうするかを獣医師に確かめます。',
           'aaha:faq',
