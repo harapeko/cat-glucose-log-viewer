@@ -15,7 +15,7 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker・robots.txt・サイトマップと、ヘッダーと扉の設定だけ', async () => {
+  it('置くのは最初のページ・CSV の手順・記録の見方の3記事・その画像・登録のスクリプト・Service Worker・robots.txt・サイトマップと、ヘッダーと扉の設定だけ', async () => {
     const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
     const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
     expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
@@ -25,10 +25,12 @@ describe('build（サイトを作る）', () => {
       'care/daily/glucose/libre.html',
       'care/vet/visit-info/glucose.html',
       'images/curve.png',
+      'images/download.png',
       'images/glucose.png',
       'images/icon.png',
       'images/libre.png',
       'images/site.png',
+      'import/download.html',
       'index.html',
       'register.js',
       'robots.txt',
@@ -51,10 +53,11 @@ describe('build（サイトを作る）', () => {
     expect(lines.filter((line) => line.startsWith('/* ') || line.startsWith('/ '))).toEqual([])
   })
 
-  it('サイトマップには、検索に出す最初のページと3記事だけを書く。robots.txt はその場所を伝える', async () => {
+  it('サイトマップには、検索に出す最初のページ・CSV の手順・3記事だけを書く。robots.txt はその場所を伝える', async () => {
     const sitemap = await Bun.file(join(outdir, 'sitemap.xml')).text()
     expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)).toEqual([
       'https://cat-glucose-log-viewer.harapeko.dev/',
+      'https://cat-glucose-log-viewer.harapeko.dev/import/download',
       'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/libre',
       'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/curve',
       'https://cat-glucose-log-viewer.harapeko.dev/care/vet/visit-info/glucose',

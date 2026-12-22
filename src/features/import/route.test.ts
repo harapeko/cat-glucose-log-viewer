@@ -47,6 +47,22 @@ describe('CSV を読み込む画面', () => {
     expect(html.match(/<svg [^>]*viewBox="0 0 240 140" aria-hidden="true"/g)).toHaveLength(3)
   })
 
+  it('手順のページへのリンクを、CSV を選ぶ画面の手順に出す。手順のページには、同じ手順と図を出してリンクは付けない', async () => {
+    const app = createApp({ store: memoryCsvStore() })
+    const link = '<a href="/import/download">LibreView から CSV をダウンロードする手順</a>'
+    expect(await (await app.request('/import')).text()).toContain(link)
+    expect(await top()).toContain(link)
+
+    const res = await app.request('/import/download')
+    const html = await res.text()
+    expect(res.status).toBe(200)
+    expect(html).toContain('<title>LibreView から CSV をダウンロードする手順 | ねこ血糖ログビューア')
+    expect(html).toContain('「ダウンロード」を押します。CSV ファイルが保存されます。')
+    expect(html.match(/<svg [^>]*viewBox="0 0 240 140" aria-hidden="true"/g)).toHaveLength(3)
+    expect(html).toContain('<a href="/import">CSV を読み込む</a>')
+    expect(html).not.toContain(link)
+  })
+
   it('記録がないときのトップにも、同じフォームとダウンロードの手順を出す。記録があれば出さない', async () => {
     const empty = await top()
     expect(empty).toMatch(/<form method="post" action="\/import" enctype="multipart\/form-data"/)

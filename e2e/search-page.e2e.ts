@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// 検索から開ける記事の静的なページと、同じ URL の画面への切り替わり
+// 検索から開ける静的なページ（記事と CSV の手順）と、同じ URL の画面への切り替わり
 const PATH = '/care/daily/glucose/curve'
 const SIGNS = 'ぐったりする、ふらつく、震える、けいれんするなどの様子があれば、すぐに動物病院に連絡してください。'
 
@@ -34,4 +34,29 @@ test('はじめて記事を開くと、同じ URL のまま、メニューのあ
   await page.getByRole('link', { name: '日内グラフを開く' }).click()
   // 記録がないので、日内グラフの代わりに CSV を選ぶ画面が出る
   await expect(page.getByText('まだ記録がありません')).toBeVisible()
+})
+
+test('CSV の手順は、Service Worker を使えなくても読め、使えると図のある画面に切り替わって CSV を選ぶ画面へ進める', async ({
+  browser,
+}) => {
+  const TITLE = 'LibreView から CSV をダウンロードする手順'
+  const URL = '/import/download'
+  const crawler = await browser.newPage()
+  await crawler.addInitScript("navigator.serviceWorker.register = () => Promise.reject(new Error('unavailable'))")
+  await crawler.goto('/')
+  await crawler.getByRole('link', { name: TITLE }).click()
+  await expect(crawler).toHaveURL(URL)
+  await expect(crawler.getByRole('heading', { name: TITLE, level: 1 })).toBeVisible()
+  await expect(crawler.getByText('右上の「グルコースデータのダウンロード」を押します。')).toBeVisible()
+  await crawler.close()
+
+  const page = await browser.newPage()
+  await page.goto(URL)
+  await expect(page.locator('body')).toHaveAttribute('data-status', '200')
+  await expect(page).toHaveURL(URL)
+  await expect(page.getByRole('heading', { name: TITLE, level: 1 })).toBeVisible()
+  await expect(page.locator('main svg[viewBox="0 0 240 140"]')).toHaveCount(3)
+  await page.getByRole('main').getByRole('link', { name: 'CSV を読み込む' }).click()
+  await expect(page.locator('input[type="file"]')).toBeVisible()
+  await page.close()
 })

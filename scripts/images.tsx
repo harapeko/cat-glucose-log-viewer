@@ -7,7 +7,7 @@ import { Hono } from 'hono'
 import { css, cx, Style } from 'hono/css'
 import type { Child } from 'hono/jsx'
 import { searchArticles } from '../src/features/care-guide/navigation'
-import { articleImage, ICON, SITE_IMAGE } from '../src/first-page/images'
+import { articleImage, DOWNLOAD_IMAGE, ICON, SITE_IMAGE } from '../src/first-page/images'
 import { Face } from '../src/shared/cats/Cat'
 import { ja } from '../src/shared/i18n/ja'
 import { globalStyles } from '../src/shared/layout/theme'
@@ -52,15 +52,26 @@ const gitHubClass = css`
 `
 const GITHUB_LIFT = 7
 
-type EyeCatchProps = { name: string; title: string; line: string; gitHub?: boolean }
+/** CSV の手順の長い題を、まん中の正方形に2行で収める */
+const longClass = css`
+  & p {
+    margin-top: 84px;
+    font-size: 54px;
+  }
+  & p + p {
+    margin-top: 16px;
+  }
+`
 
-const EyeCatch = ({ name, title, line, gitHub = false }: EyeCatchProps) => (
+type EyeCatchProps = { name: string; title: string; line: string; gitHub?: boolean; long?: boolean }
+
+const EyeCatch = ({ name, title, line, gitHub = false, long = false }: EyeCatchProps) => (
   <html lang="ja">
     <head>
       <Style />
     </head>
     <body class={globalStyles}>
-      <div class={gitHub ? cx(bodyClass, gitHubClass) : bodyClass}>
+      <div class={cx(bodyClass, gitHub && gitHubClass, long && longClass)}>
         <svg viewBox={`0 0 ${LAND.width} ${LAND.height}`} shape-rendering="crispEdges">
           <g transform={`translate(0 ${gitHub ? -GITHUB_LIFT : 0})`}>
             <Landscape />
@@ -104,6 +115,17 @@ const shootEyeCatch = (name: string, title: string, line: string) =>
 
 await shoot(sitePath(ICON.name), ICON.size, ICON.size, <Icon />)
 await shootEyeCatch(SITE_IMAGE.name, ja.brand.replace('ログ', '\nログ'), ja.firstPage.title)
+await shoot(
+  sitePath(DOWNLOAD_IMAGE.name),
+  DOWNLOAD_IMAGE.width,
+  DOWNLOAD_IMAGE.height,
+  <EyeCatch
+    name={DOWNLOAD_IMAGE.name}
+    title={ja.importCsv.downloadPage.title.replace('ダウンロード', '\nダウンロード')}
+    line={ja.brand}
+    long
+  />,
+)
 for (const { article } of searchArticles())
   await shootEyeCatch(articleImage(article).name, article.title, ja.careGuide.searchName)
 await shoot(

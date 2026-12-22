@@ -1,9 +1,9 @@
 // アイキャッチ画像の絵。サイトと同じ猫と野原を、大きいドットで描く
 import type { Child } from 'hono/jsx'
-import { SITE_IMAGE } from '../../src/first-page/images'
+import { DOWNLOAD_IMAGE, SITE_IMAGE } from '../../src/first-page/images'
 import { Cloud } from '../../src/shared/cats/Banners'
 import { Boxed, Face, Item, Part, Sitting, Sleeping } from '../../src/shared/cats/Cat'
-import { FISH, FLOWER, HEART, YARN } from '../../src/shared/cats/items'
+import { FISH, FLOWER, HEART, PAPER, YARN } from '../../src/shared/cats/items'
 import { colorPaths, grid } from '../../src/shared/cats/pixels'
 import { LEGS_A, WALK } from '../../src/shared/cats/shapes'
 import { IDEAL_NADIR, TARGET_RANGE } from '../../src/shared/readings/bands'
@@ -108,6 +108,20 @@ const Phone = ({ x, y }: { x: number; y: number }) => (
   </>
 )
 
+/** 開いたパソコン。画面に、下向きの矢印（ダウンロード）と受け皿を出す */
+const Laptop = ({ x, y }: { x: number; y: number }) => (
+  <>
+    <path fill="var(--outline)" d={`M${x + 4} ${y}h34v24h-34zM${x + 3} ${y + 1}h36v22h-36z`} />
+    <rect x={x + 5} y={y + 2} width={32} height={19} fill="#ffffff" />
+    <path
+      fill="var(--pattern-line)"
+      d={`M${x + 19} ${y + 4}h4v6h3v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-1h-1v-1h3zM${x + 12} ${y + 14}h2v3h14v-3h2v5h-18z`}
+    />
+    <path fill="var(--outline)" d={`M${x + 1} ${y + 24}h40v1h1v3h-42v-3h1z`} />
+    <path fill="var(--line)" d={`M${x + 2} ${y + 25}h38v1h-38z`} />
+  </>
+)
+
 /** 印刷した記録。グラフの下に、文字の代わりの線を引く */
 const Print = ({ x, y }: { x: number; y: number }) => (
   <>
@@ -156,6 +170,16 @@ export const SCENES: Readonly<Record<string, Child>> = {
       <Sitting cat="cream" x={97} y={55} smile />
       <Item rows={HEART} x={103} y={50} />
       <Boxed cat="hachiware" x={122} y={53} />
+    </>
+  ),
+  [DOWNLOAD_IMAGE.name]: (
+    <>
+      <Sleeping cat="mike" x={8} y={63} />
+      <Sitting cat="kuro" x={36} y={55} />
+      <Laptop x={54} y={43} />
+      <Sitting cat="chatora" x={97} y={55} smile />
+      <Item rows={PAPER} x={122} y={62} />
+      <Item rows={YARN} x={136} y={66} />
     </>
   ),
   curve: (

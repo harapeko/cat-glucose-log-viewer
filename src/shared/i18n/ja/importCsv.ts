@@ -46,11 +46,53 @@ export const importCsv: Dictionary['importCsv'] = {
     save: 'ロボットではないことの確認にチェックを入れて、「ダウンロード」を押します。CSV ファイルが保存されます。',
     asIs: '表計算ソフトなどで保存し直さず、そのまま読み込んでください。',
     figureNote: '図は説明のために描いたもので、実際の画面とは見た目が違います。',
+    more: { before: 'ログインするアカウントや、リーダーで測っているときのことは、「', after: '」をご覧ください。' },
     figure: {
       login: 'ログイン',
       download: 'グルコースデータのダウンロード',
       notRobot: 'ロボットではないことの確認',
       save: 'ダウンロード',
+    },
+  },
+  downloadPage: {
+    title: 'LibreView から CSV をダウンロードする手順',
+    lead: 'FreeStyle リブレの血糖値の記録を、LibreView（リブレView）から CSV ファイルでダウンロードする手順です。ログインするアカウント、リーダーで測っているときの準備、CSV に入っているものも書いています。',
+    device:
+      'パソコンのブラウザで操作してください。アボットの資料（2020年10月）では、LibreView はスマートフォンに対応していません。',
+    before: {
+      title: 'ダウンロードの前に',
+      items: [
+        'リブレのアプリで測っているとき: アプリをはじめて使うときに登録したアカウントで、LibreView にログインします。アプリの記録は、LibreView に自動で送られます。',
+        'リーダーで測っているとき: 先に、記録を LibreView に送ります。リーダーをケーブルでパソコンにつなぎ、LibreView の画面左上の「測定器のアップロード」から「押してアップロードを開始」を選びます。はじめてのときは、同じ画面からデバイスドライバーを入れておきます。',
+      ],
+    },
+    contents: {
+      title: 'CSV に入っているもの',
+      items: [
+        '15分ごとの血糖値と、スキャンしたときの血糖値',
+        'リブレのアプリで入力した食事・インスリン・メモ',
+        '生成者の名前（1行目）。CSV を人に渡すときは、名前が入っていることに気をつけてください。',
+      ],
+    },
+    after: {
+      title: 'ダウンロードしたあと',
+      text: 'このサイトで CSV を選ぶと、糖尿病の猫の血糖値の記録を、1日ごとのグラフや、週・月の表で見返せます。読み込んだ記録は、ブラウザの中で表示するだけで、外部へは送りません。',
+    },
+    sources: {
+      title: '参考にしたアボットの資料',
+      items: [
+        {
+          label: 'リブレView 患者さん向けご利用資料（PDF、2020年10月）',
+          url: 'https://www.freestyle.abbott/content/dam/adc/webu/japan/manuals/materials-libreview.pdf',
+        },
+        { label: 'FreeStyleリブレLink 使用方法', url: 'https://www.freestyle.abbott/ja-jp/how-to-fsl.html' },
+        {
+          label: '「FreeStyle リブレLink」の提供を開始（2021年2月）',
+          url: 'https://www.abbott.co.jp/media-center/press-releases/02-10-2021.html',
+        },
+      ],
+      checkedOn: '2026-12-23',
+      checked: (date) => `資料を確かめた日: ${date}。LibreView の画面は変わることがあります。`,
     },
   },
   examples: {

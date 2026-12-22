@@ -28,6 +28,9 @@ describe('renderFirstPage（最初のページ）', () => {
       '<h2>CSV のダウンロードのしかた</h2><ol><li><a href="https://www.libreview.com/">LibreView</a> にログインします。</li>',
     )
     expect(html).toContain('<p>表計算ソフトなどで保存し直さず、そのまま読み込んでください。</p>')
+    expect(html).toContain(
+      '「<a href="/import/download">LibreView から CSV をダウンロードする手順</a>」をご覧ください。</p>',
+    )
     expect(html).toContain('<h2>公開した理由</h2><p>作者が使っているリブレでは、')
     expect(html).toContain(
       '<h2>商標</h2><p>FreeStyle リブレ・LibreView は Abbott の商標です。このサイトは Abbott とは関係ありません。</p>',

@@ -35,7 +35,27 @@ export type ImportCsvWords = {
     /** 最後の注意。figureNote は図を出す画面だけで、asIs に続けて出す */
     asIs: string
     figureNote: string
+    /** 手順のページへのリンク（リンクの文は downloadPage.title）の前とうしろ */
+    more: { before: string; after: string }
     figure: { login: string; download: string; notRobot: string; save: string }
+  }
+  /** LibreView から CSV をダウンロードする手順のページ（検索からも開ける）。手順の文は download を使う */
+  downloadPage: {
+    title: string
+    /** 検索結果に出る説明にも使う */
+    lead: string
+    device: string
+    /** ダウンロードの前に確かめること（LibreView に記録があるか） */
+    before: { title: string; items: readonly string[] }
+    contents: { title: string; items: readonly string[] }
+    after: { title: string; text: string }
+    /** もとにしたアボットの資料と、確かめた日（YYYY-MM-DD） */
+    sources: {
+      title: string
+      items: readonly { label: string; url: string }[]
+      checkedOn: string
+      checked: (date: string) => string
+    }
   }
   /** リブレのアプリでの入力例（使う人が決めた文言）。rows は head の順に、入力するもの・入力例・このサイトでの表示 */
   examples: {

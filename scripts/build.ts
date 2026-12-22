@@ -1,4 +1,4 @@
-// サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事のページ（care/…）・
+// サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事と CSV の手順のページ（care/…・import/download）・
 // リンクを貼ったときの画像とアイコン（images/…）・
 // 登録のスクリプト（register.js）・Service Worker（sw.js）・検索エンジンに渡す robots.txt とサイトマップ（sitemap.xml）。それと、置き場所（Cloudflare）への設定が2つ: それらに付けるヘッダー（_headers）と、
 // ないファイルを探しに来た相手を別のサイト「迷子の子猫」へ飛ばす扉（_redirects）
@@ -7,9 +7,11 @@ import { join } from 'node:path'
 import { probeRedirects } from 'maigo-no-koneko/probes'
 import { createApp } from '../src/app'
 import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-guide/navigation'
+import { DOWNLOAD_PATH } from '../src/features/import/paths'
 import { memoryCsvStore } from '../src/shared/store/csvStore'
+import { renderDownloadPage } from '../src/first-page/downloadPage'
 import { renderFirstPage } from '../src/first-page/firstPage'
-import { articleImage, ICON, imagePath, SITE_IMAGE } from '../src/first-page/images'
+import { articleImage, DOWNLOAD_IMAGE, ICON, imagePath, SITE_IMAGE } from '../src/first-page/images'
 import { SITE_URL } from '../src/first-page/paths'
 import { renderSearchPage } from '../src/first-page/searchPage'
 import { STATIC_HEADERS } from '../src/shared/http/csp'
@@ -24,13 +26,22 @@ export const HEADERS_FILE = [
   '',
 ].join('\n')
 
-/** 検索に出すページ（最初のページと、記録の見方の3記事）。ほかの URL は、最初のページと同じ中身になる */
-const searchUrls = () => [SITE_URL, ...searchArticles().map(({ href }) => new URL(href, SITE_URL).href)]
+/** 最初のページのほかに、検索に出すページ（CSV の手順と、記録の見方の3記事）。ほかの URL は、最初のページと同じ中身になる */
+const searchPages = () => [
+  { href: DOWNLOAD_PATH, image: DOWNLOAD_IMAGE, render: () => renderDownloadPage(ja) },
+  ...searchArticles().map((place) => ({
+    href: place.href,
+    image: articleImage(place.article),
+    render: () => renderSearchPage(ja, place),
+  })),
+]
 
 export const SITEMAP_FILE = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...searchUrls().map((url) => `  <url><loc>${url}</loc></url>`),
+  ...['/', ...searchPages().map(({ href }) => href)].map(
+    (href) => `  <url><loc>${new URL(href, SITE_URL).href}</loc></url>`,
+  ),
   '</urlset>',
   '',
 ].join('\n')
@@ -75,9 +86,8 @@ export const build = async (outdir: string): Promise<void> => {
   // 最初のページの文言は日本語の辞書から作る（画面の辞書を選ぶのは createApp）
   await Bun.write(join(outdir, 'index.html'), await renderFirstPage(ja))
   // 置き場所は、.html を付けない URL にこのファイルを返す
-  for (const place of searchArticles())
-    await Bun.write(join(outdir, `${place.href}.html`), await renderSearchPage(ja, place))
-  for (const { name } of [SITE_IMAGE, ICON, ...searchArticles().map(({ article }) => articleImage(article))])
+  for (const { href, render } of searchPages()) await Bun.write(join(outdir, `${href}.html`), await render())
+  for (const { name } of [SITE_IMAGE, ICON, ...searchPages().map(({ image }) => image)])
     await Bun.write(join(outdir, imagePath(name)), await readImage(name))
   await Bun.write(join(outdir, 'robots.txt'), ROBOTS_FILE)
   await Bun.write(join(outdir, 'sitemap.xml'), SITEMAP_FILE)

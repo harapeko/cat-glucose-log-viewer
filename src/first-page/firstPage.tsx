@@ -4,8 +4,9 @@
 import { CHECKED_ON } from '../content/care-guide/sources'
 import { EnglishNote } from '../features/about/EnglishNote'
 import { searchArticles } from '../features/care-guide/navigation'
-import { LIBREVIEW_URL } from '../features/import/paths'
+import { DOWNLOAD_PATH } from '../features/import/paths'
 import type { Dictionary } from '../shared/i18n/dictionary'
+import { DownloadList } from './DownloadList'
 import { SITE_IMAGE } from './images'
 import { CANNOT_OPEN_ID, SITE_URL } from './paths'
 import { renderStaticPage } from './StaticPage'
@@ -23,19 +24,15 @@ const CannotOpen = ({ text }: { text: string }) => (
   </div>
 )
 
-/** CSV のダウンロードのしかた（図のない、取り込みの画面と同じ文） */
-const Download = ({ words }: { words: Dictionary['importCsv']['download'] }) => (
+/** CSV のダウンロードのしかたと、手順のページへのリンク */
+const Download = ({ words }: { words: Dictionary['importCsv'] }) => (
   <>
-    <h2>{words.title}</h2>
-    <ol>
-      <li>
-        <a href={LIBREVIEW_URL}>{words.login.link}</a>
-        {words.login.after}
-      </li>
-      <li>{words.open}</li>
-      <li>{words.save}</li>
-    </ol>
-    <p>{words.asIs}</p>
+    <DownloadList words={words.download} />
+    <p>
+      {words.download.more.before}
+      <a href={DOWNLOAD_PATH}>{words.downloadPage.title}</a>
+      {words.download.more.after}
+    </p>
   </>
 )
 
@@ -98,7 +95,7 @@ export const renderFirstPage = (dictionary: Dictionary): Promise<string> => {
         <p>{firstPage.description}</p>
         <p>{firstPage.start}</p>
         <p>{firstPage.limits}</p>
-        <Download words={importCsv.download} />
+        <Download words={importCsv} />
         <Pages words={firstPage.pages} />
         <ArticleLinks title={firstPage.articles} />
         <AboutSections dictionary={dictionary} />

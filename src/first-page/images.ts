@@ -15,6 +15,9 @@ export type EyeCatch = ReturnType<typeof eyeCatch>
 /** サイトの画像。ファイルのないどの URL でも、これが出る */
 export const SITE_IMAGE = eyeCatch('site')
 
+/** CSV をダウンロードする手順のページの画像 */
+export const DOWNLOAD_IMAGE = eyeCatch('download')
+
 /** 検索から開ける記事の画像。名前は記事の slug と同じ */
 export const articleImage = (article: { slug: string }) => eyeCatch(article.slug)
 

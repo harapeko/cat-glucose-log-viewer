@@ -3,6 +3,7 @@ import type { AppEnv } from '../../shared/http/env'
 import type { CsvStore } from '../../shared/store/csvStore'
 import { type Records, recordsFromText } from '../../shared/store/records'
 import { ConfirmReplacePage } from './ConfirmReplacePage'
+import { DownloadPage } from './DownloadPage'
 import type { ImportError } from './ImportCard'
 import { ImportPage } from './ImportPage'
 import { IMPORT_PATH } from './paths'
@@ -40,6 +41,7 @@ export const createImportRoute = (store: CsvStore) => {
   }
   return new Hono<AppEnv>()
     .get('/', (c) => renderImport(c))
+    .get('/download', (c) => c.render(<DownloadPage />, { title: c.var.dictionary.importCsv.downloadPage.title }))
     .post('/', async (c) => {
       const upload = await readUpload(c)
       if (upload.kind !== 'ok') return renderImport(c, upload)
