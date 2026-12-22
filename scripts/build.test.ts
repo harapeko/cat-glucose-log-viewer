@@ -45,7 +45,7 @@ describe('build（サイトを作る）', () => {
 
   it('扉の設定（_redirects）は、ないファイルを探しに来た相手だけを「迷子の子猫」へ飛ばす', async () => {
     const lines = (await Bun.file(join(outdir, '_redirects')).text()).trimEnd().split('\n')
-    expect(lines).toContain('/login https://maigo-no-koneko.harapeko.dev/ura 302')
+    expect(lines).toContain('/login* https://maigo-no-koneko.harapeko.dev/ura 302')
     expect(lines.filter((line) => !line.endsWith(' https://maigo-no-koneko.harapeko.dev/ura 302'))).toEqual([])
     // 全部の URL を飛ばす行があると、サイトが開かなくなる
     expect(lines.filter((line) => line.startsWith('/* ') || line.startsWith('/ '))).toEqual([])
