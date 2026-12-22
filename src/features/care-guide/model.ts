@@ -38,8 +38,6 @@ export type Article = {
   related: readonly string[]
   /** 緊急時のページ（トップから直接たどれるようにし、目立たせる） */
   emergency?: boolean
-  /** 検索から開ける静的なページ（src/first-page/searchPage.tsx）も作る。作る記事を増やすときは、使う人に確かめる */
-  onSearchPage?: true
   /** このサイトの別の画面へのリンク（例: 投与と食事の記録） */
   links?: readonly { href: string; label: string }[]
 }

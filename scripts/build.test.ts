@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test'
 import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { allArticles } from '../src/features/care-guide/navigation'
 import { renderFirstPage } from '../src/first-page/firstPage'
 import { CONTENT_SECURITY_POLICY } from '../src/shared/http/csp'
 import { ja } from '../src/shared/i18n/ja'
@@ -15,15 +16,15 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・CSV の手順・記録の見方の3記事・その画像・登録のスクリプト・Service Worker・robots.txt・サイトマップと、ヘッダーと扉の設定だけ', async () => {
+  it('置くのは最初のページ・CSV の手順・ケアガイドの記事・画像・登録のスクリプト・Service Worker・robots.txt・サイトマップと、ヘッダーと扉の設定だけ', async () => {
     const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
     const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
     expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
       '_headers',
       '_redirects',
-      'care/daily/glucose/curve.html',
-      'care/daily/glucose/libre.html',
-      'care/vet/visit-info/glucose.html',
+      ...allArticles()
+        .map(({ href }) => `${href.slice(1)}.html`)
+        .toSorted(),
       'images/curve.png',
       'images/download.png',
       'images/glucose.png',
@@ -53,14 +54,12 @@ describe('build（サイトを作る）', () => {
     expect(lines.filter((line) => line.startsWith('/* ') || line.startsWith('/ '))).toEqual([])
   })
 
-  it('サイトマップには、検索に出す最初のページ・CSV の手順・3記事だけを書く。robots.txt はその場所を伝える', async () => {
+  it('サイトマップには、検索に出す最初のページ・CSV の手順・ケアガイドの記事だけを書く。robots.txt はその場所を伝える', async () => {
     const sitemap = await Bun.file(join(outdir, 'sitemap.xml')).text()
     expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)).toEqual([
       'https://cat-glucose-log-viewer.harapeko.dev/',
       'https://cat-glucose-log-viewer.harapeko.dev/import/download',
-      'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/libre',
-      'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/curve',
-      'https://cat-glucose-log-viewer.harapeko.dev/care/vet/visit-info/glucose',
+      ...allArticles().map(({ href }) => `https://cat-glucose-log-viewer.harapeko.dev${href}`),
     ])
     expect(await Bun.file(join(outdir, 'robots.txt')).text()).toBe(
       'User-agent: *\nAllow: /\n\nSitemap: https://cat-glucose-log-viewer.harapeko.dev/sitemap.xml\n',

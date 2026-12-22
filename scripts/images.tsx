@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test'
 import { Hono } from 'hono'
 import { css, cx, Style } from 'hono/css'
 import type { Child } from 'hono/jsx'
-import { searchArticles } from '../src/features/care-guide/navigation'
+import { allArticles } from '../src/features/care-guide/navigation'
 import { articleImage, DOWNLOAD_IMAGE, ICON, SITE_IMAGE } from '../src/first-page/images'
 import { Face } from '../src/shared/cats/Cat'
 import { ja } from '../src/shared/i18n/ja'
@@ -126,7 +126,7 @@ await shoot(
     long
   />,
 )
-for (const { article } of searchArticles().filter((place) => articleImage(place.article) !== SITE_IMAGE))
+for (const { article } of allArticles().filter((place) => articleImage(place.article) !== SITE_IMAGE))
   await shootEyeCatch(articleImage(article).name, article.title, ja.careGuide.searchName)
 await shoot(
   '.github/social-preview.png',

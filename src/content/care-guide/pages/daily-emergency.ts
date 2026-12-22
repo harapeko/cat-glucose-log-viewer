@@ -8,7 +8,7 @@ export const emergencyTopic: Topic = {
   articles: [
     {
       slug: 'hypoglycemia',
-      title: '低血糖',
+      title: '低血糖のときの対応',
       emergency: true,
       conclusion: f(
         'ぐったりする、ふらつく、震える、けいれんするなどの低血糖のサインがあれば、すぐに獣医師に連絡します。インスリンを自分の判断で増やすことは決してしません。',

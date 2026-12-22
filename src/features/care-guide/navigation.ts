@@ -96,16 +96,13 @@ export const emergencyArticles = (): Leaf[] =>
 /** 記事と、その置き場所 */
 export type ArticlePlace = { category: Category; topic: Topic; article: Article; href: string }
 
-/** すべての記事 */
+/** すべての記事。どれも、検索から開ける静的なページ（src/first-page/searchPage.tsx）も作る */
 export const allArticles = (): ArticlePlace[] =>
   CARE_GUIDE.flatMap((category) =>
     category.topics.flatMap((topic) =>
       topic.articles.map((article) => ({ category, topic, article, href: articleHref(category, topic, article) })),
     ),
   )
-
-/** 検索から開ける静的なページも作る記事 */
-export const searchArticles = (): ArticlePlace[] => allArticles().filter(({ article }) => article.onSearchPage)
 
 /** すべてのページの URL（テストとサイトの巡回用） */
 export const allGuideHrefs = (): string[] => [

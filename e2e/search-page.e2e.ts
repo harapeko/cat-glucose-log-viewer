@@ -20,8 +20,11 @@ test('Service Worker を使えないときは、記事の静的なページを�
   await expect(page.getByRole('heading', { name: '血糖曲線の見方', level: 1 })).toBeVisible()
   await expect(page.getByText(SIGNS)).toBeVisible()
   await expect(page.getByText('このブラウザでは開けません。')).toHaveCount(0)
-  await page.getByRole('link', { name: 'FreeStyle リブレ', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'FreeStyle リブレ', level: 1 })).toBeVisible()
+  // 関連ページのリンクから、ほかの記事へも進める。緊急時の記事には、すぐに連絡する文が出る
+  await page.getByRole('link', { name: '測定誤差と注意点' }).click()
+  await page.getByRole('link', { name: '低血糖のときの対応' }).click()
+  await expect(page.getByRole('heading', { name: '低血糖のときの対応', level: 1 })).toBeVisible()
+  await expect(page.getByText('読み終えるのを待たずに、動物病院に連絡してください。')).toBeVisible()
   expect(errors).toEqual([])
 })
 

@@ -37,7 +37,7 @@ describe('ダッシュボード', () => {
     expect(html).toContain('<a href="/daily?date=2026-04-10">4月10日（金）</a>')
     expect(text(html)).toContain('▼58')
     expect(text(html)).toContain('21:00（スキャン）')
-    expect(html).toContain('<a href="/care/daily/emergency/hypoglycemia">ケアガイド「低血糖」</a>')
+    expect(html).toContain('<a href="/care/daily/emergency/hypoglycemia">ケアガイド「低血糖のときの対応」</a>')
   })
 
   it('くわしく見るページへの入口は、選んでいる期間を引き継ぐ', async () => {

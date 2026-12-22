@@ -1,4 +1,4 @@
-// 検索から開ける記事のページ（記録の見方の記事だけ）。文章は画面のケアガイドと同じデータから作る。
+// 検索から開けるケアガイドの記事のページ。文章は画面のケアガイドと同じデータから作る。
 // Service Worker を登録できるブラウザでは、同じ URL の画面（ArticlePage）に切り替わる
 import { CHECKED_ON } from '../content/care-guide/sources'
 import {
@@ -11,7 +11,7 @@ import {
   sourcesOf,
 } from '../features/care-guide/citations'
 import type { Article, Line, Ref, Table } from '../features/care-guide/model'
-import { type ArticlePlace, searchArticles } from '../features/care-guide/navigation'
+import { allArticles, type ArticlePlace, requireLink } from '../features/care-guide/navigation'
 import type { Dictionary } from '../shared/i18n/dictionary'
 import { TableRows } from '../shared/ui/TableRows'
 import { articleImage } from './images'
@@ -101,21 +101,25 @@ const Sources = ({ words, citations }: CitedProps) => (
   </>
 )
 
-/** 検索から開けるほかの記事。ほかのページは Service Worker がないと開けないので、リンクしない */
-const Related = ({ words, href }: { words: Words; href: string }) => (
-  <>
-    <h2>{words.related}</h2>
-    <ul>
-      {searchArticles()
-        .filter((place) => place.href !== href)
-        .map((place) => (
-          <li>
-            <a href={place.href}>{place.article.title}</a>
-          </li>
-        ))}
-    </ul>
-  </>
-)
+/** 関連ページ。記事のほかのページは Service Worker がないと開けないので、リンクしない */
+const Related = ({ words, slugs }: { words: Words; slugs: readonly string[] }) => {
+  const hrefs = new Set(allArticles().map(({ href }) => href))
+  return (
+    <>
+      <h2>{words.related}</h2>
+      <ul>
+        {slugs
+          .map(requireLink)
+          .filter(({ href }) => hrefs.has(href))
+          .map(({ href, title, context }) => (
+            <li>
+              <a href={href}>{title}</a>（{context}）
+            </li>
+          ))}
+      </ul>
+    </>
+  )
+}
 
 const ArticleBody = ({ article, ...cited }: CitedProps & { article: Article }) => {
   const { words } = cited
@@ -164,7 +168,7 @@ export const renderSearchPage = (dictionary: Dictionary, place: ArticlePlace): P
         <ArticleBody article={article} {...cited} />
         <Sources {...cited} />
         <p>{words.checkedOn(dictionary.dates.date(CHECKED_ON))}</p>
-        <Related words={words} href={href} />
+        <Related words={words} slugs={article.related} />
         <p>{words.generalNotice}</p>
         <hr />
         <p>{dictionary.firstPage.description}</p>

@@ -23,11 +23,13 @@ test('はじめて開くと、Service Worker を登録して開き直し、記�
 test('Service Worker を使えないときは、どの URL でもサイトの説明と、開けないことの文を出す', async ({ page }) => {
   // 検索エンジンや、Service Worker を止めているブラウザの代わり
   await page.addInitScript("navigator.serviceWorker.register = () => Promise.reject(new Error('unavailable'))")
-  await page.goto('/care/daily/emergency/hypoglycemia')
+  // 記事の一覧のページは、静的なファイルを置いていない
+  await page.goto('/care/daily/emergency')
   await expect(page.getByRole('heading', { name: 'ねこ血糖ログビューア' })).toBeVisible()
   await expect(page.getByText('糖尿病の猫の血糖値の記録を、個人で見返すためのビューアです。')).toBeVisible()
   await expect(page.getByText('このブラウザでは開けません。')).toBeVisible()
-  await expect(page.getByText('低血糖')).toHaveCount(0)
+  // 記事はリンクだけで、文章は出さない
+  await expect(page.getByText('様子がおかしいときは')).toHaveCount(0)
 })
 
 test('CSV の取り込みと日内グラフの表示はタブ内で完結し、再読み込みで記録がなくなる', async ({ page }) => {

@@ -3,7 +3,8 @@
 // Service Worker を使わない検索エンジンや、開けないブラウザには、ここに書いたサイトの説明だけが届く。
 import { CHECKED_ON } from '../content/care-guide/sources'
 import { EnglishNote } from '../features/about/EnglishNote'
-import { searchArticles } from '../features/care-guide/navigation'
+import { CARE_GUIDE } from '../content/care-guide'
+import { articleHref } from '../features/care-guide/navigation'
 import { DOWNLOAD_PATH } from '../features/import/paths'
 import type { Dictionary } from '../shared/i18n/dictionary'
 import { DownloadList } from './DownloadList'
@@ -49,17 +50,30 @@ const Pages = ({ words }: { words: Dictionary['firstPage']['pages'] }) => (
   </>
 )
 
-/** 検索から開ける記事へのリンク。検索ロボットが記事を見つけられるようにする */
+/** 検索から開ける記事へのリンクを、話題ごとに並べる。検索ロボットが記事を見つけられるようにする */
 const ArticleLinks = ({ title }: { title: string }) => (
   <>
     <h2>{title}</h2>
-    <ul>
-      {searchArticles().map(({ href, article }) => (
-        <li>
-          <a href={href}>{article.title}</a>
-        </li>
-      ))}
-    </ul>
+    {CARE_GUIDE.map((category) => (
+      <>
+        <h3>{category.title}</h3>
+        <ul>
+          {category.topics
+            .filter((topic) => topic.articles.length > 0)
+            .map((topic) => (
+              <li>
+                {topic.title}:{' '}
+                {topic.articles.map((article, i) => (
+                  <>
+                    {i > 0 && ' / '}
+                    <a href={articleHref(category, topic, article)}>{article.title}</a>
+                  </>
+                ))}
+              </li>
+            ))}
+        </ul>
+      </>
+    ))}
   </>
 )
 

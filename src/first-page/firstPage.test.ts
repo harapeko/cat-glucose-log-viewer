@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import { allArticles } from '../features/care-guide/navigation'
 import { ja } from '../shared/i18n/ja'
 import { structuredData } from '../testing/structuredData'
 import { renderFirstPage } from './firstPage'
@@ -51,12 +52,14 @@ describe('renderFirstPage（最初のページ）', () => {
     }
   })
 
-  it('ケアガイドは、検索から開ける3つの記事へのリンクだけを載せ、記事の文章は載せない', async () => {
+  it('ケアガイドは、すべての記事へのリンクを話題ごとに並べ、記事の文章は載せない', async () => {
     const html = await renderFirstPage(ja)
+    expect(html).toContain('<h2>ケアガイドの記事</h2><h3>毎日のお世話</h3><ul><li>インスリン注射: <a href="/care/')
     expect(html).toContain(
-      '<h2>ケアガイドの記事</h2><ul><li><a href="/care/daily/glucose/libre">FreeStyle リブレ</a></li><li><a href="/care/daily/glucose/curve">血糖曲線の見方</a></li><li><a href="/care/vet/visit-info/glucose">診察で見せる血糖値の記録</a></li></ul>',
+      '<li>血糖測定: <a href="/care/daily/glucose/libre">FreeStyle リブレ</a> / <a href="/care/daily/glucose/curve">血糖曲線の見方</a> / ',
     )
-    expect(html.match(/href="\/care/g)).toHaveLength(3)
+    const links = [...html.matchAll(/href="(\/care[^"]*)"/g)].map(([, link]) => link)
+    expect(links).toEqual(allArticles().map(({ href }) => href))
     expect(html).not.toContain('mg/dL')
   })
 

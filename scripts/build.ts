@@ -6,7 +6,7 @@ import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { probeRedirects } from 'maigo-no-koneko/probes'
 import { createApp } from '../src/app'
-import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-guide/navigation'
+import { allArticles, allGuideHrefs, GUIDE_ROOT } from '../src/features/care-guide/navigation'
 import { DOWNLOAD_PATH } from '../src/features/import/paths'
 import { memoryCsvStore } from '../src/shared/store/csvStore'
 import { renderDownloadPage } from '../src/first-page/downloadPage'
@@ -26,10 +26,10 @@ export const HEADERS_FILE = [
   '',
 ].join('\n')
 
-/** 最初のページのほかに、検索に出すページ（CSV の手順と、記録の見方の3記事）。ほかの URL は、最初のページと同じ中身になる */
+/** 最初のページのほかに、検索に出すページ（CSV の手順と、ケアガイドの記事）。ほかの URL は、最初のページと同じ中身になる */
 const searchPages = () => [
   { href: DOWNLOAD_PATH, image: DOWNLOAD_IMAGE, render: () => renderDownloadPage(ja) },
-  ...searchArticles().map((place) => ({
+  ...allArticles().map((place) => ({
     href: place.href,
     image: articleImage(place.article),
     render: () => renderSearchPage(ja, place),

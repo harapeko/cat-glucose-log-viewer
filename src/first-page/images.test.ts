@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { allArticles, searchArticles } from '../features/care-guide/navigation'
+import { allArticles } from '../features/care-guide/navigation'
 import { articleImage, DOWNLOAD_IMAGE, ICON, SITE_IMAGE } from './images'
 import { toJsonLd } from './structuredData'
 
@@ -15,7 +15,7 @@ describe('リンクを貼ったときの画像とアイコン', () => {
     for (const { name, width, height } of [
       SITE_IMAGE,
       DOWNLOAD_IMAGE,
-      ...searchArticles().map((p) => articleImage(p.article)),
+      ...allArticles().map((p) => articleImage(p.article)),
     ])
       expect({ name, ...(await sizeOf(name)) }).toEqual({ name, width, height })
   })

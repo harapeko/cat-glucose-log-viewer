@@ -9,7 +9,7 @@ export const complicationsTopic: Topic = {
   articles: [
     {
       slug: 'hypoglycemia',
-      title: '低血糖',
+      title: '低血糖の原因',
       conclusion: f(
         '低血糖は、インスリン治療で起こり、命に関わることもある合併症です。AAHA は 60 mg/dL 未満を低血糖として扱っています。',
         'aaha:s9',
@@ -32,7 +32,7 @@ export const complicationsTopic: Topic = {
           'aaha:s7',
         ),
       ],
-      care: [LOW_READING, '低血糖のサインと家での対応は「緊急時の対応 › 低血糖」を見てください。'],
+      care: [LOW_READING, 'サインと家での対応は「低血糖のときの対応」を見てください。'],
       related: ['daily/emergency/hypoglycemia', 'learn/management/nadir'],
     },
     {
@@ -57,7 +57,7 @@ export const complicationsTopic: Topic = {
     },
     {
       slug: 'dka',
-      title: 'ケトアシドーシス',
+      title: 'ケトアシドーシスの仕組み',
       conclusion: f(
         '糖尿病性ケトアシドーシスは、インスリン不足で脂肪の分解からケトン体が増え、血液が酸性に傾き、脱水や電解質の乱れが起こる、命に関わる状態です。',
         'aaha:s12',
@@ -74,7 +74,7 @@ export const complicationsTopic: Topic = {
         ),
         f('過去にケトアシドーシスがあった猫でも寛解することがあり、2024 年の研究では 9.8% でした。', 'aaha:s9'),
       ],
-      care: ['サインと受診の目安は「緊急時の対応 › 糖尿病性ケトアシドーシス」を見てください。'],
+      care: ['サインと受診の目安は「糖尿病性ケトアシドーシス」を見てください。'],
       related: ['daily/emergency/dka', 'learn/complications/comorbidities'],
     },
     {
