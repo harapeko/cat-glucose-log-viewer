@@ -1,6 +1,6 @@
 // サイトを作る。置くのは静的ファイルだけ: 最初のページ（index.html）・検索から開ける記事のページ（care/…）・
 // リンクを貼ったときの画像とアイコン（images/…）・
-// 登録のスクリプト（register.js）・Service Worker（sw.js）。それと、置き場所（Cloudflare）への設定が2つ: それらに付けるヘッダー（_headers）と、
+// 登録のスクリプト（register.js）・Service Worker（sw.js）・検索エンジンに渡す robots.txt とサイトマップ（sitemap.xml）。それと、置き場所（Cloudflare）への設定が2つ: それらに付けるヘッダー（_headers）と、
 // ないファイルを探しに来た相手を別のサイト「迷子の子猫」へ飛ばす扉（_redirects）
 import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,6 +10,7 @@ import { allGuideHrefs, GUIDE_ROOT, searchArticles } from '../src/features/care-
 import { memoryCsvStore } from '../src/shared/store/csvStore'
 import { renderFirstPage } from '../src/first-page/firstPage'
 import { articleImage, ICON, imagePath, SITE_IMAGE } from '../src/first-page/images'
+import { SITE_URL } from '../src/first-page/paths'
 import { renderSearchPage } from '../src/first-page/searchPage'
 import { STATIC_HEADERS } from '../src/shared/http/csp'
 import { ja } from '../src/shared/i18n/ja'
@@ -22,6 +23,20 @@ export const HEADERS_FILE = [
   ...Object.entries(STATIC_HEADERS).map(([name, value]) => `  ${name}: ${value}`),
   '',
 ].join('\n')
+
+/** 検索に出すページ（最初のページと、記録の見方の3記事）。ほかの URL は、最初のページと同じ中身になる */
+const searchUrls = () => [SITE_URL, ...searchArticles().map(({ href }) => new URL(href, SITE_URL).href)]
+
+export const SITEMAP_FILE = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...searchUrls().map((url) => `  <url><loc>${url}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n')
+
+/** どのロボットにも全部を許す。ないと、この URL にも最初のページ（HTML）が返る */
+export const ROBOTS_FILE = `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', SITE_URL).href}\n`
 
 // 外枠の HTTP ステータスも画面と合わせる。URL を二重管理せず、実際のルートと目次から作る。
 const pagePaths = () => {
@@ -64,6 +79,8 @@ export const build = async (outdir: string): Promise<void> => {
     await Bun.write(join(outdir, `${place.href}.html`), await renderSearchPage(ja, place))
   for (const { name } of [SITE_IMAGE, ICON, ...searchArticles().map(({ article }) => articleImage(article))])
     await Bun.write(join(outdir, imagePath(name)), await readImage(name))
+  await Bun.write(join(outdir, 'robots.txt'), ROBOTS_FILE)
+  await Bun.write(join(outdir, 'sitemap.xml'), SITEMAP_FILE)
   await Bun.write(join(outdir, '_headers'), HEADERS_FILE)
   // 扉はページやファイルより先に効く。このサイトの URL とぶつかるときは、probeRedirects がビルドを止める
   const files = await Array.fromAsync(new Bun.Glob('**').scan(outdir))

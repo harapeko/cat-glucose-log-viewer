@@ -15,7 +15,7 @@ describe('build（サイトを作る）', () => {
   })
   afterAll(() => rm(outdir, { recursive: true, force: true }))
 
-  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker と、ヘッダーと扉の設定だけ', async () => {
+  it('置くのは最初のページ・記録の見方の3記事・その画像・登録のスクリプト・Service Worker・robots.txt・サイトマップと、ヘッダーと扉の設定だけ', async () => {
     const entries = await readdir(outdir, { recursive: true, withFileTypes: true })
     const files = entries.filter((entry) => entry.isFile()).map((entry) => join(entry.parentPath, entry.name))
     expect(files.map((file) => file.slice(outdir.length + 1)).toSorted()).toEqual([
@@ -31,6 +31,8 @@ describe('build（サイトを作る）', () => {
       'images/site.png',
       'index.html',
       'register.js',
+      'robots.txt',
+      'sitemap.xml',
       'sw.js',
     ])
   })
@@ -47,6 +49,19 @@ describe('build（サイトを作る）', () => {
     expect(lines.filter((line) => !line.endsWith(' https://maigo-no-koneko.harapeko.dev/ura 302'))).toEqual([])
     // 全部の URL を飛ばす行があると、サイトが開かなくなる
     expect(lines.filter((line) => line.startsWith('/* ') || line.startsWith('/ '))).toEqual([])
+  })
+
+  it('サイトマップには、検索に出す最初のページと3記事だけを書く。robots.txt はその場所を伝える', async () => {
+    const sitemap = await Bun.file(join(outdir, 'sitemap.xml')).text()
+    expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc)).toEqual([
+      'https://cat-glucose-log-viewer.harapeko.dev/',
+      'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/libre',
+      'https://cat-glucose-log-viewer.harapeko.dev/care/daily/glucose/curve',
+      'https://cat-glucose-log-viewer.harapeko.dev/care/vet/visit-info/glucose',
+    ])
+    expect(await Bun.file(join(outdir, 'robots.txt')).text()).toBe(
+      'User-agent: *\nAllow: /\n\nSitemap: https://cat-glucose-log-viewer.harapeko.dev/sitemap.xml\n',
+    )
   })
 
   it('最初のページは日本語の辞書から作る', async () => {
